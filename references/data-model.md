@@ -242,7 +242,7 @@ updated: 2026-12-11
 
 ## 4. Course
 
-课程级与章节级辅助文件统一用 `type: course` 或 `type: chapter`，并用 `component` 区分：`objectives`、`syllabus`、`plan`、`source_map`、`outline`、`teaching_material`、`questions`、`exercises`、`review`、`diagnostic`、`final`。这样 `type` 保持有限枚举，组件仍可机器识别。
+课程级与章节级辅助文件统一用 `type: course` 或 `type: chapter`，并用 `component` 区分：`info`、`objectives`、`syllabus`、`plan`、`source_map`、`outline`、`teaching_material`、`questions`、`exercises`、`review`、`diagnostic`、`final`。这样 `type` 保持有限枚举，组件仍可机器识别。
 
 ### 4.1 `COURSE_INFO.md`
 
@@ -324,7 +324,7 @@ course: COURSE-CHEM-2026-01
 chapter: CH-03
 kind: chapter
 conditions: closed-book
-result: partial
+result: partial                # pending | pass | partial | fail
 evidence: [EV-20261211-02]
 ---
 ```

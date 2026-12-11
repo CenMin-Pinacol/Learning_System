@@ -82,7 +82,7 @@
   note: "能写出机理，但速率方程漏了稳态近似"
 ```
 
-`result`：`pass` / `partial` / `fail`。
+`result`：`pending` / `pass` / `partial` / `fail`。未施测时为 `pending`，不要提前填结果。
 
 ## 7. 掌握度变更建议
 

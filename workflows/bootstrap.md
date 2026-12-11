@@ -68,6 +68,7 @@
 - `05_System_Logs/initialization.log.md` ← `templates/workspace/INITIALIZATION_LOG.md`
 - `05_System_Logs/update.log.md` ← `templates/workspace/UPDATE_LOG.md`
 - `03_Learning_History/INDEX.md` ← `templates/workspace/HISTORY_INDEX.md`
+- `04_Generated_Materials/MANIFEST.md` ← `templates/workspace/MANIFEST.md`
 - `00_Learner/PROFILE.md` ← `templates/learner/PROFILE.md`（`initialization_status: not_started`）
 - 其他 learner 文件可先不建，等 initialization 时生成；也可以先建空模板。
 - `01_Knowledge/INDEX.md` ← `templates/knowledge/INDEX.md`
@@ -91,7 +92,7 @@
 ```markdown
 | 时间 | 事件 | 路径/结果 | 备注 |
 |---|---|---|---|
-| 2026-12-11T20:15+08:00 | workspace.bootstrap | <workspace> | 创建 9 个目录；config 已生成 |
+| 2026-12-11T20:15+08:00 | workspace.bootstrap | <workspace> | 创建学习目录结构；config 已生成 |
 | 2026-12-11T20:16+08:00 | source.validate | TB-001 | OK（只读） |
 ```
 
