@@ -1,0 +1,34 @@
+# Example workspace configuration (synthetic data)
+schema_version: 1
+language: zh-CN
+timezone: Asia/Shanghai
+
+learner:
+  display_name: "Alex（虚构）"
+  workspace_name: "Minimal Example Workspace"
+
+source_libraries:
+  textbooks:
+    - id: TB-001
+      label: "Mini Textbook: Memory & Retrieval（虚构）"
+      path: "./sources/mini-textbook.md"
+      kind: file
+      format: md
+  papers: []
+  notes: []
+
+learning:
+  default_mode: adaptive
+  max_questions_per_interview: 12
+  confirm_profile_updates: true
+  confirm_mastery_updates: true
+  record_sessions: true
+
+assessment:
+  require_evidence: true
+  min_independent_evidence_for_proficiency: 2
+  stale_after_days: 90
+
+safety:
+  source_libraries_read_only: true
+  allow_web: false

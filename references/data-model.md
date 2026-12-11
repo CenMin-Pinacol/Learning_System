@@ -1,0 +1,436 @@
+# 数据模型 v1
+
+所有文件是 UTF-8 Markdown；元数据放 YAML frontmatter。字段名、ID、目录名用 ASCII；正文可用用户语言。
+
+## 1. 公共 frontmatter
+
+```yaml
+---
+schema_version: 1
+id: SES-20261211-01
+type: session
+created: 2026-12-11
+updated: 2026-12-11
+status: draft
+skill_version: 0.1.0
+sources: []
+---
+```
+
+- `type` 取值：`learner_profile`、`objectives`、`preferences`、`knowledge_overview`、`validation_report`、`knowledge_node`、`course`、`chapter`、`session`、`assessment`、`review`、`index`。
+- `status`：`draft`、`active`、`complete`、`superseded`、`archived`。
+- `sources`：来源 ID（`TB-001` 等）或相对路径；没有来源时写 `[]`，不要省略。
+- 日期用 ISO 8601；需要时间时带时区，如 `2026-12-11T20:15+08:00`。
+- `schema_version` 是数据格式；`skill_version` 是生成它的 skill 版本。
+
+## 2. Learner 文件
+
+### 2.1 `PROFILE.md`
+
+```yaml
+---
+schema_version: 1
+id: LEARNER-001
+type: learner_profile
+created: 2026-12-11
+updated: 2026-12-11
+status: active
+skill_version: 0.1.0
+sources: []
+initialization_status: not_started   # not_started | in_progress | partial | complete
+initialization_updated: 2026-12-11
+---
+```
+
+正文建议：
+
+```markdown
+## 基本信息
+## 教育背景
+## 学科基础
+## 科研/实践经历
+## 当前学习任务
+## 关键陈述（主张表）
+## Agent 备注
+```
+
+主张表：
+
+| ID | 陈述 | 状态 | 置信度 | 依据 | 证据 | 最后核对 |
+|---|---|---|---|---|---|---|
+| CL-001 | 学过单变量微积分 | explicit | high | 2026-12-11 访谈 | — | 2026-12-11 |
+| CL-002 | 能独立完成分部积分 | inferred | low | 由 CL-001 推断 | 待诊断 | 2026-12-11 |
+| CL-003 | 能解释极限的 ε-δ 定义 | verified | medium | 诊断题 D-03 | EV-20261211-03 | 2026-12-11 |
+
+状态规则：
+
+- `explicit`：用户明确说过；不等于掌握。
+- `inferred`：Agent 推断；必须可纠正，不得静默升级。
+- `verified`：经诊断/评估；必须链接证据 ID。
+- `disputed`：用户不同意；暂停据此做教学决策。
+
+### 2.2 `OBJECTIVES.md`
+
+```yaml
+---
+schema_version: 1
+id: OBJ-LIST-001
+type: objectives
+created: 2026-12-11
+updated: 2026-12-11
+status: active
+skill_version: 0.1.0
+sources: []
+---
+```
+
+正文表格：
+
+| ID | 目标 | 类型 | 优先级 | 成功标准 | 状态 | 目标日期 |
+|---|---|---|---|---|---|---|
+| OBJ-001 | 能独立分析有机反应机理 | long_term | high | 能对新反应写出合理机理并说明依据 | active | 2027-06 |
+
+`类型`：`long_term` / `current` / `course`。目标应可观察；不要写“学好化学”这类不可验证目标。
+
+### 2.3 `PREFERENCES.md`
+
+```yaml
+---
+schema_version: 1
+id: PREF-001
+type: preferences
+created: 2026-12-11
+updated: 2026-12-11
+status: active
+skill_version: 0.1.0
+sources: []
+---
+```
+
+正文表格：
+
+| 维度 | 偏好 | 状态 | 置信度 | 依据 |
+|---|---|---|---|---|
+| 讲解顺序 | 先整体框架，再进入细节 | explicit | high | 访谈 |
+| 证明风格 | 偏好直观解释 + 关键推导 | inferred | medium | 观察 |
+| 不喜欢 | 一次性给大段结论 | explicit | high | 访谈 |
+
+### 2.4 `KNOWLEDGE_OVERVIEW.md`
+
+跨学科总览，不是节点正文的副本。
+
+```markdown
+| 学科 | 节点数 | Level 0–1 | Level 2 | Level 3–4 | 待复验 | 备注 |
+|---|---|---|---|---|---|---|
+| CHEM | 12 | 5 | 4 | 3 | 2 | 有机进展较快 |
+```
+
+### 2.5 `VALIDATION_REPORT.md`
+
+```markdown
+## Agent 的推断
+| ID | 推断 | 依据 | 置信度 | 用户确认？ |
+|---|---|---|---|---|
+
+## 用户已纠正
+| 原推断 | 用户纠正 | 处理 | 日期 |
+|---|---|---|---|
+
+## 未回答/不确定
+| 问题 | 当前处理 |
+|---|---|
+
+## 待验证假设
+| 假设 | 验证方式 | 状态 |
+|---|---|---|
+
+## 确认记录
+| 日期 | 用户确认内容 | 版本 |
+|---|---|---|
+```
+
+## 3. Knowledge 节点
+
+路径：`01_Knowledge/<SUBJECT>/<NODE_ID>.md`。
+
+```yaml
+---
+schema_version: 1
+id: CHEM-ORG-NS-001
+type: knowledge_node
+name: 亲核取代反应
+subject: CHEM
+tags: [organic-chemistry, reaction-mechanism]
+prerequisites: [CHEM-ORG-001]
+related: [CHEM-ORG-002]
+courses: [COURSE-CHEM-2026-01]
+sources:
+  - source_id: TB-001
+    kind: textbook
+    locator: "第5章 5.2节；印刷页 123-130；PDF 页 140-147"
+    locator_confidence: high
+mastery:
+  level: 2
+  label: Understanding
+  confidence: medium
+  last_verified: 2026-12-11
+  stale_after: 2027-03-11
+  disputed: false
+  dimensions:
+    concept: 3
+    explanation: 2
+    derivation: 3
+    problem_solving: 3
+    transfer: 1
+  evidence:
+    - evidence_id: EV-20261211-01
+      type: explanation
+      result: pass
+      conditions: closed-book
+      session_id: SES-20261211-01
+      date: 2026-12-11
+      note: "能解释 SN1/SN2 差异；速率方程推导仍需提示"
+misconceptions: []
+created: 2026-12-11
+updated: 2026-12-11
+---
+```
+
+正文固定小节：
+
+```markdown
+## 核心概念
+## 前置知识
+## 与相邻节点的关系
+## 来源与定位
+## 教学笔记
+## 待解决问题
+```
+
+### 3.1 掌握度等级
+
+| Level | 名称 | 可观察证据 | 可支撑的最高证据类型 |
+|---|---|---|---|
+| 0 | Unfamiliar 未接触 | 无法回答/未接触 | 无 |
+| 1 | Awareness 初步认知 | 能认出术语、在提示下说出定义 | `self_report` / `recognition` |
+| 2 | Understanding 基本理解 | 能用自己的话解释、说明为什么、连接前置 | `explanation` |
+| 3 | Proficiency 熟练掌握 | 能独立解决未见过的常规问题、完成关键推导 | `derivation` / `problem`（≥2 条独立证据） |
+| 4 | Transfer 迁移应用 | 能迁移到新情境/其他学科、批判或生成例子 | `transfer` / `project`（≥2 条独立证据） |
+
+规则：
+
+- 自我描述最多支撑 Level 1。
+- Level 3/4 需要至少 2 条独立证据，且不在同一次会话连续取得。
+- 单次优秀表现只标 `provisional`；可作为证据，但不单独升级。
+- `stale_after` 到期只标记“需复验”，不自动降级；降级需要新的失败证据。
+- 用户争议时 `disputed: true`，冻结自动更新。
+- `dimensions` 可选；有则必须列出维度差距，不用一个总分掩盖短板。
+
+### 3.2 证据类型
+
+| 类型 | 含义 | 典型场景 |
+|---|---|---|
+| `self_report` | 用户自述 | “我学过” |
+| `recognition` | 认出/匹配 | 选择题、术语配对 |
+| `explanation` | 用自己的话解释 | 复述原理、说明为什么 |
+| `derivation` | 完成推导 | 数学/机制推导 |
+| `problem` | 独立解题 | 未见过的常规题 |
+| `transfer` | 迁移到新情境 | 新领域应用、反例 |
+| `project` | 综合项目 | 小项目、作品 |
+
+`conditions`：`closed-book`、`open-book`、`hints`、`timed`、`untimed`；可组合，如 `closed-book, timed`。
+
+## 4. Course
+
+课程级与章节级辅助文件统一用 `type: course` 或 `type: chapter`，并用 `component` 区分：`objectives`、`syllabus`、`plan`、`source_map`、`outline`、`teaching_material`、`questions`、`exercises`、`review`、`diagnostic`、`final`。这样 `type` 保持有限枚举，组件仍可机器识别。
+
+### 4.1 `COURSE_INFO.md`
+
+```yaml
+---
+schema_version: 1
+id: COURSE-CHEM-2026-01
+type: course
+title: 有机化学（示例）
+subject: CHEM
+status: active
+created: 2026-12-11
+updated: 2026-12-11
+source_ids: [TB-001, TB-002, NT-001]
+primary_source: TB-001
+target: "掌握有机反应机理的基础分析框架"
+---
+```
+
+### 4.2 `SYLLABUS.md`
+
+| 课程章节 | 标题 | 教材来源 | 目标 | 前置节点 | 预计会话 | 状态 |
+|---|---|---|---|---|---|---|
+| CH-01 | 结构与成键 | TB-001 ch.1 | 能解释杂化与键角 | CHEM-ORG-BOND-001 | 2 | draft |
+
+### 4.3 `Sources/TEXTBOOK_MAP.md`
+
+| 来源 ID | 教材/版本 | 章节 | 印刷页 | PDF 页 | 对应课程章节 | 定位置信度 |
+|---|---|---|---|---|---|---|
+| TB-001 | 示例教材 第X版 | 5.2 | 123-130 | 140-147 | CH-03 | high |
+
+规则：
+
+- 印刷页与 PDF 页分开；不知道写 `unknown`。
+- 两本教材指定 primary/secondary；冲突在 `SYLLABUS.md` 标注。
+- 不把 AI 生成解释标成原文。
+
+### 4.4 章节文件
+
+`02_Courses/<course>/Chapters/CH-NN/`：
+
+- `OUTLINE.md`：本章结构、目标、前置节点、来源定位。
+- `TEACHING_MATERIAL.md`：课程专属讲解、例子、推导；引用节点 ID，不复制节点全文。
+- `QUESTIONS.md`：检查理解的问题/苏格拉底问题。
+- `EXERCISES.md`：练习题/项目。
+- `REVIEW.md`：本章复习要点、评估摘要、待复验项。
+
+## 5. History
+
+### 5.1 Session
+
+```yaml
+---
+schema_version: 1
+id: SES-20261211-01
+type: session
+course: COURSE-CHEM-2026-01
+chapter: CH-03
+date: 2026-12-11
+mode: adaptive
+duration_min: 45
+topics: [CHEM-ORG-NS-001]
+objectives: [OBJ-003]
+evidence: [EV-20261211-01]
+status: complete
+---
+```
+
+正文：本次目标、讨论内容、新理解、未解决问题、用户反馈、证据、后续建议。
+
+### 5.2 Assessment
+
+```yaml
+---
+schema_version: 1
+id: ASM-20261211-01
+type: assessment
+course: COURSE-CHEM-2026-01
+chapter: CH-03
+kind: chapter
+conditions: closed-book
+result: partial
+evidence: [EV-20261211-02]
+---
+```
+
+正文：蓝图（目标→题目→证据类型）、题目与作答、评分 rubric、错误类型、误解、掌握度建议变更。
+
+### 5.3 Review
+
+```yaml
+---
+schema_version: 1
+id: REV-20261211-01
+type: review
+scope: chapter
+course: COURSE-CHEM-2026-01
+chapter: CH-03
+period: 2026-12-11
+---
+```
+
+正文：覆盖度、掌握度分布、证据缺口、待复验节点、下一步。
+
+## 6. ID 约定
+
+| 对象 | 格式 | 示例 |
+|---|---|---|
+| 学科 | 3–5 位大写字母 | `CHEM` |
+| 知识节点 | `SUBJ-DOMAIN-TOPIC-NNN` | `CHEM-ORG-NS-001` |
+| 课程 | `COURSE-SUBJ-YYYY-NN` | `COURSE-CHEM-2026-01` |
+| 章节 | `CH-NN`（课程内） | `CH-03` |
+| 会话 | `SES-YYYYMMDD-NN` | `SES-20261211-01` |
+| 评估 | `ASM-YYYYMMDD-NN` | `ASM-20261211-01` |
+| 复习 | `REV-YYYYMMDD-NN` | `REV-20261211-01` |
+| 证据 | `EV-YYYYMMDD-NN` | `EV-20261211-01` |
+| 来源 | `TB-NNN` / `PP-NNN` / `NT-NNN` | `TB-001` |
+| 目标 | `OBJ-NNN` | `OBJ-003` |
+| 主张 | `CL-NNN` | `CL-002` |
+
+规则：ID 一律 ASCII 大写；创建前查索引；同一 ID 不复用；显示名可用中文。
+
+## 7. 日志
+
+`05_System_Logs/update.log.md`：
+
+| 时间 | 操作 | 目标 | 变更摘要 | 证据/依据 | Skill 版本 |
+|---|---|---|---|---|---|
+| 2026-12-11T20:15+08:00 | mastery.update | CHEM-ORG-NS-001 | Level 1→2 | EV-20261211-01 | 0.1.0 |
+
+- 只追加，不改历史行；更正用新行 + `correction`。
+- 不写敏感全文；用文件/主张/证据 ID 引用。
+- 覆盖用户可能手改过的档案前，先备份到 `05_System_Logs/backups/<timestamp>/`。
+
+## 8. `config.yaml`
+
+```yaml
+schema_version: 1
+language: zh-CN
+timezone: Asia/Shanghai
+
+learner:
+  display_name: ""
+  workspace_name: "My Learning Workspace"
+
+source_libraries:
+  textbooks: []
+  papers: []
+  notes: []
+
+learning:
+  default_mode: adaptive
+  max_questions_per_interview: 12
+  confirm_profile_updates: true
+  confirm_mastery_updates: true
+  record_sessions: true
+
+assessment:
+  require_evidence: true
+  min_independent_evidence_for_proficiency: 2
+  stale_after_days: 90
+
+safety:
+  source_libraries_read_only: true
+  allow_web: false
+```
+
+源资料条目：
+
+```yaml
+textbooks:
+  - id: TB-001
+    label: "有机化学（第X版）"
+    path: "D:/Library/organic-chemistry.pdf"
+    kind: file          # file | folder
+    format: pdf         # pdf | md | docx | mixed | unknown
+```
+
+- 相对路径相对 `config.yaml` 所在目录。
+- 空列表 = 未配置；不要用 `enabled: false`。
+- 源资料只读；skill 不得创建/替换/移动/写入。
+- 路径存在性/可读性在 bootstrap 与课程接入时检查；不存在就报告，不创建。
+
+## 9. 更新后的校验
+
+- frontmatter 可解析；`schema_version`/`type` 存在。
+- ID 唯一；引用存在。
+- 没有把绝对路径写进节点/课程/会话（`config.yaml` 的源资料路径除外）。
+- 没有把源资料全文粘进工作区。
+- 掌握度变更都有证据 ID。
+- 日志已追加。

@@ -1,0 +1,38 @@
+# Learning System workspace configuration
+# 相对路径相对本文件所在目录解析；源资料只读。
+
+schema_version: 1
+language: zh-CN
+timezone: Asia/Shanghai
+
+learner:
+  display_name: ""
+  workspace_name: "My Learning Workspace"
+
+source_libraries:
+  textbooks: []
+  papers: []
+  notes: []
+  # 示例：
+  # textbooks:
+  #   - id: TB-001
+  #     label: "有机化学（第X版）"
+  #     path: "D:/Library/organic-chemistry.pdf"   # 绝对路径或相对本文件
+  #     kind: file                                  # file | folder
+  #     format: pdf                                 # pdf | md | docx | mixed | unknown
+
+learning:
+  default_mode: adaptive          # direct | deep | socratic | review | adaptive
+  max_questions_per_interview: 12
+  confirm_profile_updates: true
+  confirm_mastery_updates: true
+  record_sessions: true
+
+assessment:
+  require_evidence: true
+  min_independent_evidence_for_proficiency: 2
+  stale_after_days: 90
+
+safety:
+  source_libraries_read_only: true
+  allow_web: false

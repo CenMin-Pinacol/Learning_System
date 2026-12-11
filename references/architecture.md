@@ -1,0 +1,136 @@
+# 架构：两个产物与边界
+
+## 1. 两个产物
+
+**Skill 包**（本目录）：可复制、可发布、可迁移的通用能力。
+
+- 只含协议、schema、工作流、模板、合成示例。
+- 不含任何真实学习者档案、教材路径、会话记录。
+- 对用户数据只读；不把工作区内容写回 skill 目录。
+
+**User Learning Workspace**：每个学习者独立的个人数据空间。
+
+- 含 `config.yaml`、`00_Learner/` … `05_System_Logs/`。
+- 所有生成物默认写在这里。
+- 源教材/论文/笔记通常在工作区外，只读。
+
+## 2. 推荐拓扑
+
+```text
+Learning_Workspace/                 # 会话 cwd 应指向这里
+├── AGENTS.md                       # 可选：提醒 Agent 加载 learning-system
+├── config.yaml
+├── .dsh/skills/learning-system/    # skill 安装副本或 junction
+├── 00_Learner/
+├── 01_Knowledge/
+├── 02_Courses/
+├── 03_Learning_History/
+├── 04_Generated_Materials/
+└── 05_System_Logs/
+```
+
+Skill 的发现规则（DeepSeek Harness）：
+
+- `<projectRoot>/.dsh/skills/<name>/SKILL.md`
+- `<projectRoot>/.agents/skills/<name>/SKILL.md`
+- `~/.dsh/skills/<name>/SKILL.md`
+- `~/.agents/skills/<name>/SKILL.md`
+
+`projectRoot` 是最近的含 `.git` 祖先；没有 `.git` 时是会话 cwd。因此：
+
+- 把工作区根目录作为 cwd 打开；
+- 或在工作区根目录 `git init` 固定 project root；
+- 不要把 skill 放在子目录里，否则从根目录打开时发现不了。
+
+## 3. 工作区目录职责
+
+| 目录 | 回答的问题 | 不该放什么 |
+|---|---|---|
+| `00_Learner/` | 我是谁、目标、偏好、总览、验证记录 | 课程笔记、会话原文、教材摘录 |
+| `01_Knowledge/` | 原子概念、前置、来源、掌握度/证据 | 整章教材、课程大纲、重复节点 |
+| `02_Courses/` | 这门课怎么学、章节顺序、教材映射、章节材料 | 全局知识节点全文、历史会话 |
+| `03_Learning_History/` | 某次会话/评估发生了什么、证据 | 被重写的旧记录、未授权的隐私全文 |
+| `04_Generated_Materials/` | 导出物、跨课程材料 | 第二份课程正文、无来源的复制 |
+| `05_System_Logs/` | 系统操作、变更审计、备份 | 学习内容、敏感全文 |
+
+根文件：
+
+- `AGENTS.md`：工作区指令，提示 Agent 先加载 `learning-system`。
+- `config.yaml`：语言、时区、源资料路径、学习偏好、评估阈值。不含学习内容。
+
+## 4. 数据流
+
+```text
+初始化
+  config.yaml + 访谈/诊断
+    → 00_Learner/{PROFILE,OBJECTIVES,PREFERENCES,KNOWLEDGE_OVERVIEW,VALIDATION_REPORT}
+    → 01_Knowledge/INDEX.md（可先空）
+    → 05_System_Logs/initialization.log.md
+
+建课
+  源资料目录/索引
+    → 02_Courses/<course>/Sources/TEXTBOOK_MAP.md
+    → 02_Courses/<course>/SYLLABUS.md / LEARNING_PLAN.md
+    → 01_Knowledge/<subject>/<node>.md（只建缺的）
+    → 05_System_Logs/update.log.md
+
+教学
+  00 + 02 + 01 + 03 最近记录
+    → 教学/提问/练习
+    → 03_Learning_History/Sessions/<session>.md
+    → 01_Knowledge 掌握度建议（带证据）
+    → 05_System_Logs/update.log.md
+
+评估
+  02 目标 + 01 节点
+    → 03_Learning_History/Assessments/<assessment>.md
+    → 掌握度变更（用户确认）
+    → 02_Courses/<course>/Chapters/.../REVIEW.md
+    → 05_System_Logs/update.log.md
+```
+
+## 5. 掌握度的单一事实来源
+
+- 节点文件的 `mastery` 是**当前状态**。
+- `03_Learning_History/` 里的会话/评估是**证据来源**。
+- `00_Learner/KNOWLEDGE_OVERVIEW.md` 是**摘要**，不是事实来源。
+- `01_Knowledge/INDEX.md` 是**注册表**，不是完整内容。
+- `05_System_Logs/update.log.md` 是**变更审计**，不替代当前状态。
+
+更新顺序：先写证据文件 → 再更新节点 → 再更新摘要/索引 → 最后追加日志。不要只改摘要。
+
+## 6. 设计原则
+
+1. **Skill 不含用户数据**：发布前检查 `config.yaml`、`00_Learner/`、`02_Courses/` 等是否误入。
+2. **源资料只读**：skill 不创建、替换、移动、写入源路径；需要修改时复制到工作区。
+3. **课程与知识分离**：节点是原子事实，课程是教学编排；课程引用节点 ID，不复制节点全文。
+4. **历史只追加**：会话/评估/复习是时间线；更正用新记录，不覆盖旧记录。
+5. **证据先于结论**：掌握度变更必须有证据 ID；没有证据就保持原级别或 `provisional`。
+6. **简单优先**：v1 只用 Markdown + YAML frontmatter；向量库/图数据库/Zotero/Obsidian 都是可选。
+7. **可降级**：PDF 解析、外部工具、网络不可用时，核心教学仍能运行。
+8. **用户可纠正**：`explicit/inferred/verified/disputed` 是正常状态，不是异常。
+
+## 7. 失败与降级
+
+| 情况 | 行为 |
+|---|---|
+| `config.yaml` 缺失 | 走 bootstrap，先确认工作区；不要猜路径 |
+| `config.yaml` 损坏 | 报告错误，请用户修复/确认重建；不要覆盖 |
+| 源路径缺失/不可读 | 报告；使用可用资料；不要创建源目录 |
+| PDF 不可解析 | 请用户给目录/页码/笔记，或用页面图像；不编页码 |
+| 没有 Zotero/Obsidian | 只用本地文件；不调用专有接口 |
+| 用户拒绝回答 | 标 `unknown`；不推断 |
+| 证据冲突 | 保留双方，标 `disputed`，安排复验 |
+| 用户说“不要记录” | 不写会话/证据/日志 |
+| 工作区在 skill 目录内 | 拒绝写入；要求用户指定独立工作区 |
+
+## 8. 相关文件
+
+- `references/data-model.md`：字段、ID、证据、日志
+- `references/quality-gates.md`：不编造、版权、隐私、注入
+- `workflows/bootstrap.md`：创建工作区
+- `workflows/initialization.md`：建立档案
+- `workflows/course-setup.md`：建课
+- `workflows/learning-session.md`：教学
+- `workflows/chapter-review.md`：评估
+- `workflows/course-review.md`：课程总结
