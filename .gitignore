@@ -1,0 +1,22 @@
+# OS metadata
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Editor / local scratch
+.vscode/
+.idea/
+*.swp
+*~
+*.tmp
+
+# Safety net: learner data must never be committed to the skill package.
+# These paths belong to a user workspace, not to the reusable skill.
+/00_Learner/
+/01_Knowledge/
+/02_Courses/
+/03_Learning_History/
+/04_Generated_Materials/
+/05_System_Logs/
+/config.yaml
+/.dsh/
