@@ -40,7 +40,8 @@ Skill 的发现规则（DeepSeek Harness）：
 
 - 把工作区根目录作为 cwd 打开；
 - 或在工作区根目录 `git init` 固定 project root；
-- 不要把 skill 放在子目录里，否则从根目录打开时发现不了。
+- 不要把 skill 放在子目录里，否则从根目录打开时发现不了；
+- **不要把学习工作区建在 skill 仓库内部**：skill 仓库的 `.git` 会成为 project root，工作区的 `.dsh/skills` 不会被扫描。
 
 ## 3. 工作区目录职责
 

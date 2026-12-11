@@ -43,6 +43,8 @@ New-Item -ItemType Junction `
 
 然后确保工作区根目录有 `AGENTS.md`，内容见 `templates/workspace/AGENTS.md`。把工作区根目录作为会话 cwd 打开；否则 `.dsh/skills` 与 `AGENTS.md` 可能不在 project root 链上。
 
+**不要把学习工作区建在 `Learning_System/` 仓库内部。** 该仓库自带 `.git`，会话 cwd 在它内部时 project root 会变成 `Learning_System/`，工作区的 `.dsh/skills` 就不会被扫描。学习工作区应是 skill 仓库之外的独立目录。
+
 ### 方式 B：用户级安装
 
 复制到 `~/.dsh/skills/learning-system/`。这种方式在任意 cwd 都可见，但 Skill 仍需要知道当前学习工作区；v1 建议配合工作区 `AGENTS.md` 和“打开工作区根目录”使用。
