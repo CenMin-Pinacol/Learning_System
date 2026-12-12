@@ -359,7 +359,7 @@ period: 2026-12-11
 | 评估 | `ASM-YYYYMMDD-NN` | `ASM-20261211-01` |
 | 复习 | `REV-YYYYMMDD-NN` | `REV-20261211-01` |
 | 证据 | `EV-YYYYMMDD-NN` | `EV-20261211-01` |
-| 来源 | `TB-NNN` / `PP-NNN` / `NT-NNN` | `TB-001` |
+| 来源 | `TB-NNN` / `CM-NNN` / `PP-NNN` / `NT-NNN` | `TB-001` |
 | 目标 | `OBJ-NNN` | `OBJ-003` |
 | 主张 | `CL-NNN` | `CL-002` |
 
@@ -390,8 +390,20 @@ learner:
 
 source_libraries:
   textbooks: []
+  course_materials: []
   papers: []
   notes: []
+
+integrations:
+  zotero:
+    library_path: ""
+    export_path: ""
+    mode: "filesystem"
+  obsidian:
+    vault_path: ""
+    mode: "filesystem"
+  onedrive:
+    path: ""
 
 learning:
   default_mode: adaptive
@@ -418,13 +430,20 @@ textbooks:
     label: "有机化学（第X版）"
     path: "D:/Library/organic-chemistry.pdf"
     kind: file          # file | folder
-    format: pdf         # pdf | md | docx | mixed | unknown
+    format: pdf         # pdf | pptx | docx | md | mixed | unknown
+course_materials:
+  - id: CM-001
+    label: "课程 PPT/讲义/作业"
+    path: "D:/Course/Organic"
+    kind: folder
+    format: mixed
 ```
 
 - 相对路径相对 `config.yaml` 所在目录。
 - 空列表 = 未配置；不要用 `enabled: false`。
 - 源资料只读；skill 不得创建/替换/移动/写入。
 - 路径存在性/可读性在 bootstrap 与课程接入时检查；不存在就报告，不创建。
+- `integrations` 是可选扩展：`zotero.library_path` / `obsidian.vault_path` 在 v1 只作为**只读文件系统根**使用，不调用 Zotero API、不解析 `zotero.sqlite`；`zotero.export_path` 可指向 BibTeX/CSV/JSON 导出。不要把这些路径写死进 skill。
 
 ## 9. 更新后的校验
 

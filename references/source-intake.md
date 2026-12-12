@@ -8,7 +8,8 @@
 
 | 类型 | ID 前缀 | 典型格式 | 用途 |
 |---|---|---|---|
-| 教材 | `TB-` | PDF、DOCX、Markdown | 课程主线、章节/页码 |
+| 教材 | `TB-` | PDF、PPTX、DOCX、Markdown | 课程主线、章节/页码；可含课程 PPT |
+| 课程资料 | `CM-` | PPTX、PDF、DOCX、图片 | 当前课程 PPT/讲义/作业/重点 |
 | 论文 | `PP-` | PDF、Markdown、URL | 专题深入、前沿 |
 | 笔记 | `NT-` | Markdown、TXT、PDF | 用户已有理解、重点 |
 | 其他 | `SRC-` | 任意 | 课程大纲、讲义、网页存档 |
@@ -25,6 +26,12 @@ source_libraries:
       path: "D:/Library/organic-chemistry.pdf"
       kind: file
       format: pdf
+  course_materials:
+    - id: CM-001
+      label: "有机化学课程 PPT/讲义"
+      path: "D:/Course/Organic"
+      kind: folder
+      format: mixed
   papers: []
   notes:
     - id: NT-001
@@ -139,6 +146,25 @@ v1 不依赖它们。接入时：
 - 不把专有 API 写进核心协议；
 - 工具不可用时降级；
 - 不把个人数据发给未授权的第三方。
+
+`config.yaml` 的 `integrations` 可记录路径：
+
+```yaml
+integrations:
+  zotero:
+    library_path: "E:/Zotero Library"   # 只读文件根；v1 不解析 zotero.sqlite
+    export_path: ""                     # 可选：BibTeX/CSV/JSON
+    mode: "filesystem"
+  obsidian:
+    vault_path: ""                      # 只读 Markdown vault
+    mode: "filesystem"
+  onedrive:
+    path: ""
+```
+
+- Zotero：v1 只读取导出文件或 `storage/` 下的附件；不直接查询 Zotero 数据库、不调用 API。需要元数据时请用户导出 BibTeX/CSV。
+- Obsidian：把 vault 当作 Markdown 文件夹读取；不依赖 Obsidian 插件或专有数据库。
+- 这些路径属于用户配置，不写进 skill。
 
 ## 12. 失败处理
 

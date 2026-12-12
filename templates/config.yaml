@@ -11,6 +11,7 @@ learner:
 
 source_libraries:
   textbooks: []
+  course_materials: []
   papers: []
   notes: []
   # 示例：
@@ -19,7 +20,24 @@ source_libraries:
   #     label: "有机化学（第X版）"
   #     path: "D:/Library/organic-chemistry.pdf"   # 绝对路径或相对本文件
   #     kind: file                                  # file | folder
-  #     format: pdf                                 # pdf | md | docx | mixed | unknown
+  #     format: pdf                                 # pdf | pptx | docx | md | mixed | unknown
+  # course_materials:
+  #   - id: CM-001
+  #     label: "课程 PPT/讲义/作业"
+  #     path: "./course-materials"
+  #     kind: folder
+  #     format: mixed
+
+integrations:
+  zotero:
+    library_path: ""          # 只读：Zotero 库目录（v1 不做 API/SQLite 解析）
+    export_path: ""           # 可选：BibTeX/CSV/JSON 导出文件或目录
+    mode: "filesystem"
+  obsidian:
+    vault_path: ""            # 只读：Obsidian vault（Markdown 文件夹）
+    mode: "filesystem"
+  onedrive:
+    path: ""                  # 可选：同步/归档目录
 
 learning:
   default_mode: adaptive          # direct | deep | socratic | review | adaptive
