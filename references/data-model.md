@@ -17,7 +17,7 @@ sources: []
 ---
 ```
 
-- `type` 取值：`learner_profile`、`objectives`、`preferences`、`knowledge_overview`、`validation_report`、`knowledge_node`、`course`、`chapter`、`session`、`assessment`、`review`、`index`。
+- `type` 取值：`learner_profile`、`objectives`、`preferences`、`knowledge_overview`、`validation_report`、`knowledge_node`、`course`、`chapter`、`session`、`assessment`、`review`、`index`、`study_guide`、`generated_material`。
 - `status`：`draft`、`active`、`complete`、`superseded`、`archived`。
 - `sources`：来源 ID（`TB-001` 等）或相对路径；没有来源时写 `[]`，不要省略。
 - 日期用 ISO 8601；需要时间时带时区，如 `2026-12-11T20:15+08:00`。
