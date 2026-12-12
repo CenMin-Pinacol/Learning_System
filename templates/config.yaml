@@ -34,7 +34,9 @@ integrations:
     export_path: ""           # 可选：BibTeX/CSV/JSON 导出文件或目录
     mode: "filesystem"
   obsidian:
-    vault_path: ""            # 只读：Obsidian vault（Markdown 文件夹）
+    vault_path: ""            # 只读：Obsidian vault 根目录
+    active_vault: ""          # 可选：当前主库（vault_path 下的子目录名）
+    legacy_vault: ""          # 可选：旧库（vault_path 下的子目录名）
     mode: "filesystem"
   onedrive:
     path: ""                  # 可选：同步/归档目录

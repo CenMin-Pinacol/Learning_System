@@ -401,6 +401,8 @@ integrations:
     mode: "filesystem"
   obsidian:
     vault_path: ""
+    active_vault: ""
+    legacy_vault: ""
     mode: "filesystem"
   onedrive:
     path: ""
@@ -443,7 +445,7 @@ course_materials:
 - 空列表 = 未配置；不要用 `enabled: false`。
 - 源资料只读；skill 不得创建/替换/移动/写入。
 - 路径存在性/可读性在 bootstrap 与课程接入时检查；不存在就报告，不创建。
-- `integrations` 是可选扩展：`zotero.library_path` / `obsidian.vault_path` 在 v1 只作为**只读文件系统根**使用，不调用 Zotero API、不解析 `zotero.sqlite`；`zotero.export_path` 可指向 BibTeX/CSV/JSON 导出。不要把这些路径写死进 skill。
+- `integrations` 是可选扩展：`zotero.library_path` / `obsidian.vault_path` 在 v1 只作为**只读文件系统根**使用，不调用 Zotero API、不解析 `zotero.sqlite`；`zotero.export_path` 可指向 BibTeX/CSV/JSON 导出。`obsidian.active_vault` / `legacy_vault` 是 `vault_path` 下的子目录名，用于区分当前主库与旧库。不要把这些路径写死进 skill。
 
 ## 9. 更新后的校验
 

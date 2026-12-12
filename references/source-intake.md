@@ -156,14 +156,16 @@ integrations:
     export_path: ""                     # 可选：BibTeX/CSV/JSON
     mode: "filesystem"
   obsidian:
-    vault_path: ""                      # 只读 Markdown vault
+    vault_path: ""                      # 只读 Markdown vault 根目录
+    active_vault: ""                    # 主库子目录名
+    legacy_vault: ""                    # 旧库子目录名
     mode: "filesystem"
   onedrive:
     path: ""
 ```
 
 - Zotero：v1 只读取导出文件或 `storage/` 下的附件；不直接查询 Zotero 数据库、不调用 API。需要元数据时请用户导出 BibTeX/CSV。
-- Obsidian：把 vault 当作 Markdown 文件夹读取；不依赖 Obsidian 插件或专有数据库。
+- Obsidian：把 vault 当作 Markdown 文件夹读取；`active_vault` / `legacy_vault` 用于区分当前主库与旧库；不依赖 Obsidian 插件或专有数据库。
 - 这些路径属于用户配置，不写进 skill。
 
 ## 12. 失败处理
