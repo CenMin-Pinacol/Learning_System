@@ -6,6 +6,9 @@ component: info
 title: ""
 subject: ""
 status: draft
+learning_purpose: ""       # 应试 | 科研 | 兴趣 | 项目 | 工作（每门课单独问）
+exam_scope: []             # 应试课：考试章节/范围
+exam_format: ""            # 应试课：题型/形式/时长
 created: 2026-01-01
 updated: 2026-01-01
 source_ids: []
@@ -14,6 +17,13 @@ target: ""
 ---
 
 # Course Info
+
+## 学习目的
+
+- 目的（应试/科研/兴趣/项目/工作）：
+- 若应试：考试范围、题型、时长、指定教材：
+- 与长期目标的关系：
+- 本课程不沿用其他课程的目的；以上由用户逐门确认。
 
 ## 课程概述
 

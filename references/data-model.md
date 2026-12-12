@@ -242,6 +242,8 @@ updated: 2026-12-11
 
 ## 4. Course
 
+每门课开始前必须由用户确认 `learning_purpose`（应试/科研/兴趣/项目/工作）与范围；不得从其他课程或长期目标推断。应试课还要记录 `exam_scope` 与 `exam_format`。
+
 课程级与章节级辅助文件统一用 `type: course` 或 `type: chapter`，并用 `component` 区分：`info`、`objectives`、`syllabus`、`plan`、`source_map`、`outline`、`teaching_material`、`questions`、`exercises`、`review`、`diagnostic`、`final`。这样 `type` 保持有限枚举，组件仍可机器识别。
 
 ### 4.1 `COURSE_INFO.md`
@@ -254,6 +256,9 @@ type: course
 title: 有机化学（示例）
 subject: CHEM
 status: active
+learning_purpose: "exam"        # exam | research | interest | project | work
+exam_scope: [CH-05, CH-06, CH-07, CH-08]
+exam_format: "闭卷；机理题+计算题+简答"
 created: 2026-12-11
 updated: 2026-12-11
 source_ids: [TB-001, TB-002, NT-001]

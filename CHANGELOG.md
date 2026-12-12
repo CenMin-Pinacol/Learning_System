@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1 — 2026-12-13
+
+- 新增硬规则：每门课开始前必须询问该课程的学习目的与范围，不得把一门课的目的套用到另一门课。
+- 课程模板与数据模型增加 `learning_purpose`、`exam_scope`、`exam_format`。
+- 支持 `course_materials` 来源与 `integrations`（Zotero/Obsidian/OneDrive 文件系统路径；v1 不做 API）。
+- Obsidian 支持 `active_vault` / `legacy_vault`。
+
 ## 0.1.0 — 2026-12-11
 
 首个可运行版本。
