@@ -4,24 +4,39 @@
 
 - Skill 标识：`learning-system`
 - 显示名：Learning System
-- 版本：0.1.0
+- 版本：**0.1.4**
 - 数据 schema：1
 - 适用 Harness：DeepSeek Harness 0.2.2-rc.5（按 skill 文件系统约定编写）
+- 仓库：[CenMin-Pinacol/Learning_System](https://github.com/CenMin-Pinacol/Learning_System)（private）
+- 更新记录：[CHANGELOG.md](CHANGELOG.md)
 
 ## 它解决什么问题
 
 - 新用户第一次使用时，通过访谈建立 Learner Profile，而不是让 Agent 猜。
 - 学习者说“我学过”不等于“已掌握”；掌握度必须有证据。
-- 教材、论文、笔记只读；所有生成物留在学习工作区。
+- 教材、课程材料、论文、笔记只读；所有生成物留在学习工作区。
 - 同一门课可以整合多本教材；知识点跨课程复用，不重复创建。
+- 每门课单独确认学习目的、考试范围和产出方式，不把一门课的目标套到另一门课。
 - 换一个用户、换一个学科、换一本教材，Skill 不需要改。
 
 ## 不做什么
 
 - 不代写作业、不伪造学习记录。
 - 不强制每次提问都走完整教学流程。
-- 不依赖 Zotero、Obsidian、向量数据库或 PDF 解析服务；这些是可选接入。
+- 不依赖 Zotero / Obsidian 的专有 API 或数据库；v1 只把它们当**只读文件系统路径 / 导出文件**接入，缺失时核心功能照常运行。
+- 不内置向量数据库或 PDF 解析服务；PDF 解析取决于运行时可用工具。
 - 不是常驻服务：没有“安装后自动运行”的后台任务。
+
+## 最近更新（0.1.1–0.1.4）
+
+| 版本 | 主要变化 |
+|---|---|
+| 0.1.1 | 每门课必须单独询问**学习目的**（应试/科研/兴趣/项目/工作）与范围；新增 `course_materials` 来源；新增 `integrations`（Zotero/Obsidian/OneDrive 只读文件系统路径）；Obsidian 区分 `active_vault` / `legacy_vault` |
+| 0.1.2 | 修正建课顺序：先确认课程名/学科，再问该课程的学习目的；不得在课程名之前问目的 |
+| 0.1.3 | 课程目录与人类可读文件标题统一为 `<NN>-<课程名>-<YYYY-MM-DD>`；`COURSE_INFO` 增加 `course_no`、`course_name`、`start_date`、`file_title`；技术 ID 不变 |
+| 0.1.4 | 生成物统一归档到 `04_Generated_Materials/<NN>-<课程名>-<YYYY-MM-DD>/<vNN>/`；不同版本用 `v1/`、`v2/` 分开，不覆盖旧版本；`MANIFEST.md` 统一登记 |
+
+完整记录见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 安装
 
@@ -54,9 +69,19 @@ New-Item -ItemType Junction `
 1. 在空的学习工作区打开会话。
 2. 对 Agent 说“开始学习”或“帮我初始化学习系统”。
 3. Agent 应加载 `learning-system`，执行 `workflows/bootstrap.md`：确认工作区、生成目录、写 `config.yaml`。
-4. 填写/确认源教材、论文、笔记路径；Agent 校验路径，但不会创建或修改这些目录。
+4. 填写/确认源资料：教材、课程 PPT/讲义、论文、笔记；可选 Zotero/Obsidian/OneDrive 只读路径。Agent 校验路径，但不会创建或修改这些目录。
 5. 进入 `workflows/initialization.md`：访谈、初步诊断、生成五件套档案。
 6. 用户可以逐条纠正 Agent 的推断；纠正写入 `VALIDATION_REPORT.md`。
+
+## 建课约定（0.1.1–0.1.3）
+
+1. **先确认课程名与学科**，再问这门课的学习目的；顺序不能反。
+2. 学习目的取值：`exam`（应试）、`research`（科研）、`interest`（兴趣）、`project`（项目）、`work`（工作）。
+3. 应试课还要记录 `exam_scope`（考试章节/范围）与 `exam_format`（题型/形式/时长）。
+4. 每门课单独确认；不得从其他课程、长期目标或上一次访谈推断本课程目的。
+5. 课程目录 / `file_title`：`<NN>-<课程名>-<YYYY-MM-DD>`，例如 `01-高分子导论-2026-12-13`。
+6. 技术 ID（`COURSE-...`）保持稳定，不随目录重命名而变。
+7. 目的不同，课程设计不同：应试课偏考纲/题库/错题/模拟；科研课偏文献/问题/方法；兴趣课偏框架/案例。
 
 ## 日常使用
 
@@ -65,11 +90,74 @@ New-Item -ItemType Junction `
 | “继续学第三章” | 读档案/课程/节点/最近会话，按 adaptive 教学 |
 | “直接告诉我什么是 X” | direct 回答；不强行展开 |
 | “用苏格拉底式问我” | socratic 问题阶梯 |
-| “帮我建一门课，用这两本教材” | course-setup；读目录、建大纲、做前置诊断 |
+| “帮我建一门课，用这两本教材” | course-setup；先确认课程名/学科 → 问学习目的/范围 → 读目录、建大纲、做前置诊断 |
+| “这是应试课，考第 5–8 章” | 记录 `learning_purpose=exam`、`exam_scope`、`exam_format`，按考纲组织 |
+| “用我 Obsidian 里的笔记” | 只读 `integrations.obsidian.vault_path`；区分 `active_vault` / `legacy_vault` |
 | “考我这一章” | chapter-review；按蓝图评估、产出证据 |
 | “总结这门课，下一步学什么” | course-review |
+| “把复习指南导出来” | 归档到 `04_Generated_Materials/<NN>-<课程名>-<YYYY-MM-DD>/<vNN>/`，更新 `MANIFEST.md` |
 | “我不想记录这次” | 不写会话/证据/日志 |
 | “换个教材库路径” | maintenance；校验新路径，不移动源文件 |
+
+## 资料接入
+
+`config.yaml` 的 `source_libraries` 支持：
+
+| 类型 | ID 前缀 | 用途 |
+|---|---|---|
+| `textbooks` | `TB-` | 教材主线、章节/页码 |
+| `course_materials` | `CM-` | 当前课程 PPT/讲义/作业/重点 |
+| `papers` | `PP-` | 专题论文、前沿 |
+| `notes` | `NT-` | 用户已有笔记 |
+
+- 源资料**只读**：不创建、不替换、不移动、不写入。
+- 相对路径相对 `config.yaml`；路径可含空格/中文。
+- 路径缺失/不可读时报告，不擅自创建目录。
+
+可选 `integrations`（v1 只做文件系统，不做专有 API）：
+
+```yaml
+integrations:
+  zotero:
+    library_path: ""     # 只读文件根；v1 不解析 zotero.sqlite
+    export_path: ""      # 可选：BibTeX/CSV/JSON 导出
+    mode: "filesystem"
+  obsidian:
+    vault_path: ""       # 只读 Markdown vault 根目录
+    active_vault: ""     # 当前主库（vault_path 下的子目录名）
+    legacy_vault: ""     # 旧库（vault_path 下的子目录名）
+    mode: "filesystem"
+  onedrive:
+    path: ""             # 可选：同步/归档目录
+```
+
+- Zotero：只读取导出文件或 `storage/` 下的附件；需要元数据时请用户导出 BibTeX/CSV。
+- Obsidian：把 vault 当作 Markdown 文件夹读取；`active_vault` / `legacy_vault` 用于区分当前主库与旧库，不依赖 Obsidian 插件或数据库。
+- 这些路径属于用户配置，不写进 skill。
+
+## 生成物归档（0.1.4）
+
+所有导出的学习指南、题目/答案、HTML 等统一放在：
+
+```text
+04_Generated_Materials/
+├── MANIFEST.md
+└── 01-高分子导论-2026-12-13/
+    ├── v1/
+    │   ├── ...（学习指南/题目/答案等）
+    │   └── HTML/
+    └── v2/
+        ├── ...
+        └── HTML/
+```
+
+规则：
+
+- `<NN>-<课程名>-<YYYY-MM-DD>` 与课程目录 / `file_title` 一致。
+- 每次实质修订新建 `vN/`，不覆盖旧版本。
+- 不把生成物放在 `04_Generated_Materials/` 根目录或课程目录。
+- `MANIFEST.md` 登记路径、课程、版本、来源、生成日期、Skill 版本。
+- 生成物引用课程/知识节点，不复制成第二份课程正文。
 
 ## 工作区结构
 
@@ -81,7 +169,7 @@ My_Learning_Workspace/
 ├── 01_Knowledge/          # 原子知识节点 + 索引
 ├── 02_Courses/            # 课程、章节、教材映射、评估
 ├── 03_Learning_History/   # 会话、评估、复习（按时间）
-├── 04_Generated_Materials/# 生成物：<课程标题>/v1、v2… + MANIFEST
+├── 04_Generated_Materials/# <NN>-<课程名>-<YYYY-MM-DD>/<vNN>/ + MANIFEST
 └── 05_System_Logs/        # 初始化日志、更新日志、备份
 ```
 
@@ -98,21 +186,23 @@ My_Learning_Workspace/
 7. 源资料只读；生成物只写工作区。
 8. 每门课开始前单独确认学习目的（应试/科研/兴趣/项目/工作）；不把一门课的目标套用到另一门课。
 9. 课程目录与人类可读文件标题使用 `<NN>-<课程名>-<YYYY-MM-DD>`；技术 ID 另行保留。
-10. 所有生成物归档到 `04_Generated_Materials/<课程标题>/<vNN>/`；旧版本不覆盖、不散落。
+10. 所有生成物归档到 `04_Generated_Materials/<NN>-<课程名>-<YYYY-MM-DD>/<vNN>/`；旧版本不覆盖、不散落。
 
 ## 已知限制
 
 - Skill 不会自动运行；需要被加载或用户显式 `/learning-system` 调用。
 - `permissions` / `safety` 配置是行为约定，不是 OS 级强制；真正边界靠 DSH sandbox/permission preset。
-- PDF 解析取决于运行时可用工具；不可用时降级为目录/页码/笔记/页面图像。
-- 不内置 Zotero/Obsidian 专有接口；可先把它们的资料导出为 Markdown/PDF/文件路径。
+- PDF/PPTX/DOCX 解析取决于运行时可用工具；不可用时降级为目录/页码/笔记/页面图像。
+- 不调用 Zotero/Obsidian 专有 API；v1 只读文件系统路径/导出文件；Obsidian 的 `active_vault` / `legacy_vault` 只是子目录约定。
 - v1 一个工作区一个学习者；多学习者请用多个工作区。
 - 评估中的主观题/数学推导可能需要用户复核；Agent 应标注不确定，而不是硬判。
 
 ## 目录导航
 
 - `SKILL.md`：模型入口（路由 + 硬规则）
-- `references/`：稳定协议与 schema
+- `references/architecture.md`：系统全貌与边界
+- `references/data-model.md`：字段、ID、证据门、生成物归档
+- `references/source-intake.md`：教材/课程材料/论文/笔记/Zotero/Obsidian/OneDrive 接入
 - `workflows/`：具体任务步骤
 - `templates/`：可复制模板
 - `examples/minimal-workspace/`：全虚构示例
