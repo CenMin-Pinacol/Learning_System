@@ -4,6 +4,10 @@ id: COURSE-SUBJ-YYYY-NN
 type: course
 component: info
 title: ""
+course_no: ""              # 两位序号：01、02...
+course_name: ""
+start_date: ""             # 首次建课/开始日期 YYYY-MM-DD
+file_title: ""             # <NN>-<课程名>-<YYYY-MM-DD>
 subject: ""
 status: draft
 learning_purpose: ""       # 应试 | 科研 | 兴趣 | 项目 | 工作（每门课单独问）
@@ -27,6 +31,7 @@ target: ""
 
 ## 课程概述
 
+- 文件标题：`<NN>-<课程名>-<YYYY-MM-DD>`
 - 课程名：
 - 学科：
 - 目标：
