@@ -388,6 +388,28 @@ period: 2026-12-11
 - 不写敏感全文；用文件/主张/证据 ID 引用。
 - 覆盖用户可能手改过的档案前，先备份到 `05_System_Logs/backups/<timestamp>/`。
 
+## 7.1 生成物归档
+
+所有生成物统一放在：
+
+```text
+04_Generated_Materials/
+├── MANIFEST.md
+└── <NN>-<课程名>-<YYYY-MM-DD>/
+    ├── v1/
+    │   ├── ...（学习指南/题目/答案等）
+    │   └── HTML/
+    └── v2/
+        ├── ...
+        └── HTML/
+```
+
+- `<NN>-<课程名>-<YYYY-MM-DD>` 与课程目录/`file_title` 一致。
+- `v1/`、`v2/` 为版本文件夹；每次实质修订新建版本，不覆盖旧版本。
+- 同一版本内按类型建子目录（如 `HTML/`），但不得把生成物直接放在 `04_Generated_Materials/` 根目录或课程目录。
+- `04_Generated_Materials/MANIFEST.md` 统一登记路径、课程、版本、来源、生成日期、Skill 版本。
+- 生成物引用课程/知识节点，不复制成第二份课程正文。
+
 ## 8. `config.yaml`
 
 ```yaml

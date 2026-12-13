@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.4 — 2026-12-13
+
+- 新增生成物归档规范：`04_Generated_Materials/<NN>-<课程名>-<YYYY-MM-DD>/<vNN>/`。
+- 不同版本用 `v1/`、`v2/` 分类；旧版本不覆盖。
+- `MANIFEST.md` 统一登记路径/版本/来源；生成物不再散落在 04 根目录或课程目录。
+- `learning-session`、`architecture`、`data-model`、`MANIFEST` 模板同步。
+
 ## 0.1.3 — 2026-12-13
 
 - 新增课程命名规范：课程目录与人类可读文件标题为 `<NN>-<课程名>-<YYYY-MM-DD>`；技术 ID 保持稳定。

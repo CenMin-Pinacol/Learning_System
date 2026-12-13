@@ -81,7 +81,7 @@ My_Learning_Workspace/
 ├── 01_Knowledge/          # 原子知识节点 + 索引
 ├── 02_Courses/            # 课程、章节、教材映射、评估
 ├── 03_Learning_History/   # 会话、评估、复习（按时间）
-├── 04_Generated_Materials/# 导出物 + MANIFEST
+├── 04_Generated_Materials/# 生成物：<课程标题>/v1、v2… + MANIFEST
 └── 05_System_Logs/        # 初始化日志、更新日志、备份
 ```
 
@@ -98,6 +98,7 @@ My_Learning_Workspace/
 7. 源资料只读；生成物只写工作区。
 8. 每门课开始前单独确认学习目的（应试/科研/兴趣/项目/工作）；不把一门课的目标套用到另一门课。
 9. 课程目录与人类可读文件标题使用 `<NN>-<课程名>-<YYYY-MM-DD>`；技术 ID 另行保留。
+10. 所有生成物归档到 `04_Generated_Materials/<课程标题>/<vNN>/`；旧版本不覆盖、不散落。
 
 ## 已知限制
 

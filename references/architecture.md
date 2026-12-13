@@ -26,6 +26,14 @@ Learning_Workspace/                 # 会话 cwd 应指向这里
 ├── 02_Courses/
 ├── 03_Learning_History/
 ├── 04_Generated_Materials/
+│   ├── MANIFEST.md
+│   └── <NN>-<课程名>-<YYYY-MM-DD>/
+│       ├── v1/
+│       │   ├── ...（学习指南/题目/答案等 Markdown）
+│       │   └── HTML/（渲染版）
+│       └── v2/
+│           ├── ...
+│           └── HTML/
 └── 05_System_Logs/
 ```
 
@@ -51,8 +59,22 @@ Skill 的发现规则（DeepSeek Harness）：
 | `01_Knowledge/` | 原子概念、前置、来源、掌握度/证据 | 整章教材、课程大纲、重复节点 |
 | `02_Courses/` | 这门课怎么学、章节顺序、教材映射、章节材料 | 全局知识节点全文、历史会话 |
 | `03_Learning_History/` | 某次会话/评估发生了什么、证据 | 被重写的旧记录、未授权的隐私全文 |
-| `04_Generated_Materials/` | 导出物、跨课程材料 | 第二份课程正文、无来源的复制 |
+| `04_Generated_Materials/` | 按课程/版本归档的生成物 | 散落在根目录的单文件、未版本化的副本、第二份课程正文 |
 | `05_System_Logs/` | 系统操作、变更审计、备份 | 学习内容、敏感全文 |
+
+### 3.1 生成物归档规范
+
+所有生成物（学习指南、题目、答案、HTML 阅读版、导出物）统一放在：
+
+```text
+04_Generated_Materials/<NN>-<课程名>-<YYYY-MM-DD>/<vNN>/
+```
+
+- `<NN>-<课程名>-<YYYY-MM-DD>`：与课程目录/文件标题一致，例如 `01-高分子导论-2026-12-13`。
+- `<vNN>`：版本文件夹，`v1`、`v2`……；每次实质修订新建版本，不覆盖旧版本。
+- 同一版本内可按类型建子目录（如 `HTML/`），但不要把文件直接堆在 `04_Generated_Materials/` 根目录或课程目录。
+- `04_Generated_Materials/MANIFEST.md` 在根目录统一登记：路径、课程、版本、来源、生成日期、Skill 版本。
+- 生成物不是课程正文：课程正文仍在 `02_Courses/`；生成物引用课程/节点，不复制成第二份主副本。
 
 根文件：
 
