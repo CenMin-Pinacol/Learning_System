@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.5 — 2026-12-13
+
+- 新增课程讲述三段结构：知识概览 → 主体（重组教材）→ 总结/自测。
+- 新增插图规范：教材图必须标注图号/页码；AI 示意图必须标注；不得用假图冒充实验图/教材图。
+- `TEACHING_MATERIAL` 模板、`teaching.md`、`source-intake.md`、`learning-session.md` 同步。
+
 ## 0.1.4 — 2026-12-13
 
 - 新增生成物归档规范：`04_Generated_Materials/<NN>-<课程名>-<YYYY-MM-DD>/<vNN>/`。
