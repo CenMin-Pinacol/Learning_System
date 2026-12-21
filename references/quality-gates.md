@@ -71,7 +71,7 @@
 - skill 仓库不含 `config.yaml`、`00_Learner/`、`02_Courses/`、`03_Learning_History/`。
 - 示例只用虚构数据。
 - 发布前跑一次敏感信息搜索（邮箱、真实姓名、绝对路径、API key）。
-- 工作区 `.gitignore` 至少忽略 `.dsh/`、`backups/`、大型导出物。
+- 工作区 `.gitignore` 至少忽略各 Agent 的 skill 安装目录（如 `.agents/`、`.claude/`、`.dsh/`）、`backups/`、大型导出物。
 
 ## 10. 回答前检查
 
@@ -96,6 +96,7 @@
 ## 12. 发布前检查（skill 仓库）
 
 - [ ] `SKILL.md` frontmatter 合法：`name: learning-system`、`description` 非空、≤500 字符。
+- [ ] `SKILL.md` frontmatter 只保留通用字段（`name`、`description`）；平台专属字段不进入 SKILL.md。
 - [ ] 所有相对链接存在。
 - [ ] 没有真实用户数据/密钥/本机绝对路径（示例中的假路径除外）。
 - [ ] `CHANGELOG.md` 已更新。

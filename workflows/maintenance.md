@@ -46,7 +46,7 @@
 1. 复制整个工作区目录（含 `config.yaml`、所有数据）。
 2. 若源资料用相对路径，确认相对关系仍成立；否则改绝对路径。
 3. 在新位置打开会话；bootstrap 应识别已有 `config.yaml`，不要重建。
-4. 检查 `.dsh/skills` 安装/junction 是否仍指向 skill；必要时重建。
+4. 检查当前平台的 skill 安装副本/junction/symlink 是否仍指向 skill；必要时按 `INSTALL.md` 重建。
 5. 旧工作区保留一段时间，确认无误后再归档。
 
 ## 5. 备份/恢复
@@ -86,7 +86,7 @@
 ## 8. 升级 skill
 
 1. 备份工作区。
-2. 替换 `.dsh/skills/learning-system` 副本（或更新 junction 目标）。
+2. 替换当前平台的 skill 安装副本（或更新 junction/symlink 目标）；平台路径见 `INSTALL.md`。
 3. 读新 `CHANGELOG.md`；如有 schema 变化，走迁移。
 4. 运行一次 bootstrap 校验（已有 config 不应重建）。
 5. 抽查一个课程/节点/会话能否正常读取。
@@ -94,7 +94,7 @@
 
 ## 9. 卸载
 
-- 删除 skill 安装副本/junction；**不要删除工作区**。
+- 删除 skill 安装副本/junction/symlink；**不要删除工作区**。
 - 工作区数据仍可读；只是没有 skill 指令。
 - 重新安装后可继续使用。
 

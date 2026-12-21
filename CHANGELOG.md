@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.6 — 2026-12-21
+
+- **跨 Agent 通用化（P0）**：`SKILL.md` frontmatter 精简为通用字段 `name` + `description`；`whenToUse` 语义并入 `description`，`metadata` 移除（版本见正文与 CHANGELOG）。
+- 资源定位改为通用基目录规则：优先使用运行环境提供的 base directory，否则以 `SKILL.md` 所在目录为基目录。
+- 新增 `INSTALL.md`（跨平台安装矩阵）与 `scripts/install.ps1`、`scripts/install.sh` 安装脚本（junction/symlink/copy）。
+- 新增 `templates/workspace/CLAUDE.md` 薄入口（导入 `AGENTS.md`）；`workflows/bootstrap.md` 同步；示例工作区同样提供 `CLAUDE.md`。
+- 清理平台专属措辞：`README.md`、`references/architecture.md`、`references/quality-gates.md`、`workflows/maintenance.md` 改为平台中立表述（DSH 作为已验证平台示例保留在 `INSTALL.md`）。
+- 示例工作区对齐 v0.1.3–0.1.5 规范：课程目录改为 `01-学习科学-2026-12-11`；`COURSE_INFO` 补 `learning_purpose` 等字段；`TEACHING_MATERIAL` 改三段式并附 AI 示意图；新增 `QUESTIONS.md`、`EXERCISES.md`；统一章节/目标状态与时间预算。
+
 ## 0.1.5 — 2026-12-13
 
 - 新增课程讲述三段结构：知识概览 → 主体（重组教材）→ 总结/自测。

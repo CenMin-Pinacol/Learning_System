@@ -64,6 +64,7 @@
 从模板复制/生成：
 
 - `AGENTS.md` ← `templates/workspace/AGENTS.md`
+- `CLAUDE.md` ← `templates/workspace/CLAUDE.md`（可选：只读取 `CLAUDE.md` 的平台用薄入口，导入 `AGENTS.md`）
 - `config.yaml` ← `templates/config.yaml`
 - `05_System_Logs/initialization.log.md` ← `templates/workspace/INITIALIZATION_LOG.md`
 - `05_System_Logs/update.log.md` ← `templates/workspace/UPDATE_LOG.md`
@@ -72,7 +73,6 @@
 - `00_Learner/PROFILE.md` ← `templates/learner/PROFILE.md`（`initialization_status: not_started`）
 - 其他 learner 文件可先不建，等 initialization 时生成；也可以先建空模板。
 - `01_Knowledge/INDEX.md` ← `templates/knowledge/INDEX.md`
-- `04_Generated_Materials/MANIFEST.md` ← 空表头（可在模板中）
 
 不要覆盖已存在文件。已存在就保留，问用户是否合并。
 
@@ -109,7 +109,7 @@
 
 - 工作区目录结构。
 - `config.yaml`。
-- `AGENTS.md`。
+- `AGENTS.md`（可选 `CLAUDE.md`）。
 - 日志与索引。
 - `PROFILE.md`（`not_started`）。
 

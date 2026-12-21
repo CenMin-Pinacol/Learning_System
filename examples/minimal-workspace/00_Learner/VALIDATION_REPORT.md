@@ -34,7 +34,7 @@ sources: []
 | 日期 | 学科/主题 | 问题类型 | 结果 | 证据 ID | 备注 |
 |---|---|---|---|---|---|
 | 2026-12-11 | STUDY/检索练习 | explanation | pass | EV-20261211-01 | 能解释并给例子 |
-| 2026-12-11 | STUDY/间隔安排 | application | not_tested | — | 待评估 |
+| 2026-12-11 | STUDY/间隔安排 | application | pending | — | 待评估 |
 
 ## 待验证假设
 

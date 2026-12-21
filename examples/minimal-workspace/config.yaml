@@ -14,8 +14,22 @@ source_libraries:
       path: "./sources/mini-textbook.md"
       kind: file
       format: md
+  course_materials: []
   papers: []
   notes: []
+
+integrations:
+  zotero:
+    library_path: ""
+    export_path: ""
+    mode: "filesystem"
+  obsidian:
+    vault_path: ""
+    active_vault: ""
+    legacy_vault: ""
+    mode: "filesystem"
+  onedrive:
+    path: ""
 
 learning:
   default_mode: adaptive

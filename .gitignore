@@ -19,4 +19,6 @@ Desktop.ini
 /04_Generated_Materials/
 /05_System_Logs/
 /config.yaml
+/.agents/
+/.claude/
 /.dsh/

@@ -1,10 +1,6 @@
 ---
 name: learning-system
-description: "通用个人学习系统：初始化学习者档案与知识诊断，按教材/论文/笔记建立课程，进行自适应教学、章节评估与知识状态更新，并把证据写回学习记录。适用于开始学习、继续课程、建课、复习、测评、读教材或笔记；不用于代写作业或伪造学习记录。"
-whenToUse: "用户要求开始/继续长期学习、建立课程、诊断基础、复习或评估时。"
-metadata:
-  version: "0.1.5"
-  schema: "1"
+description: "通用个人学习系统：初始化学习者档案与知识诊断，按教材/论文/笔记建立课程，进行自适应教学、章节评估与知识状态更新，并把证据写回学习记录。适用于开始学习、继续课程、建课、复习、测评、读教材或笔记；用户要求开始/继续长期学习、建立课程、诊断基础、复习或评估时使用；不用于代写作业或伪造学习记录。"
 ---
 
 # Learning System
@@ -13,7 +9,11 @@ metadata:
 
 ## 资源位置
 
-skill 工具结果会给出 base directory；以下路径都相对它：
+以下路径均相对本 skill 的**基目录**（包含本 `SKILL.md` 的目录）：
+
+- 若运行环境在加载 skill 时给出了 base directory / skill 目录，以它为准；
+- 若未给出（例如只有正文被注入上下文），以本 `SKILL.md` 所在目录为基目录；
+- 所有资源用相对路径引用，不写死任何平台或本机的绝对路径。
 
 - `references/`：稳定协议（架构、数据模型、访谈、诊断、教学、评估、更新、资料接入、质量门）
 - `workflows/`：一次任务的步骤（bootstrap、initialization、course-setup、learning-session、chapter-review、course-review、maintenance）
@@ -104,6 +104,7 @@ skill 工具结果会给出 base directory；以下路径都相对它：
 
 ## 版本
 
-- Skill 版本：0.1.5
+- Skill 版本：0.1.6
 - 数据 schema：1
+- 版本信息保存在本正文与 `CHANGELOG.md`；`SKILL.md` frontmatter 只使用通用的 `name` + `description`。
 - 升级时先读 `CHANGELOG.md`；必要时走 `workflows/maintenance.md`。

@@ -19,8 +19,9 @@
 ```text
 Learning_Workspace/                 # 会话 cwd 应指向这里
 ├── AGENTS.md                       # 可选：提醒 Agent 加载 learning-system
+├── CLAUDE.md                       # 可选：只读取 CLAUDE.md 的平台用薄入口（导入 AGENTS.md）
 ├── config.yaml
-├── .dsh/skills/learning-system/    # skill 安装副本或 junction
+├── .agents/skills/learning-system/ # skill 安装副本或链接（其他平台位置见 INSTALL.md）
 ├── 00_Learner/
 ├── 01_Knowledge/
 ├── 02_Courses/
@@ -37,19 +38,17 @@ Learning_Workspace/                 # 会话 cwd 应指向这里
 └── 05_System_Logs/
 ```
 
-Skill 的发现规则（DeepSeek Harness）：
+Skill 的发现与加载由各 Agent 平台的 skill 机制决定；本包只依赖通用的 `SKILL.md` 约定（frontmatter 仅 `name` + `description`）。安装位置与平台对照见仓库根 `INSTALL.md`，常见位置例如：
 
-- `<projectRoot>/.dsh/skills/<name>/SKILL.md`
-- `<projectRoot>/.agents/skills/<name>/SKILL.md`
-- `~/.dsh/skills/<name>/SKILL.md`
-- `~/.agents/skills/<name>/SKILL.md`
+- `<projectRoot>/.agents/skills/<name>/SKILL.md`（共享约定；DSH 等支持）
+- `<projectRoot>/.claude/skills/<name>/SKILL.md`、`~/.claude/skills/<name>/SKILL.md`（Claude Code 约定）
+- `<projectRoot>/.dsh/skills/<name>/SKILL.md`、`~/.dsh/skills/<name>/SKILL.md`（DSH）
 
-`projectRoot` 是最近的含 `.git` 祖先；没有 `.git` 时是会话 cwd。因此：
+通用注意事项：
 
-- 把工作区根目录作为 cwd 打开；
-- 或在工作区根目录 `git init` 固定 project root；
-- 不要把 skill 放在子目录里，否则从根目录打开时发现不了；
-- **不要把学习工作区建在 skill 仓库内部**：skill 仓库的 `.git` 会成为 project root，工作区的 `.dsh/skills` 不会被扫描。
+- 从工作区根目录打开会话（部分平台还会以最近的 `.git` 祖先作为 projectRoot）；
+- 不要把 skill 放在过深的子目录里，否则可能发现不了；
+- **不要把学习工作区建在 skill 仓库内部**：skill 仓库的 `.git` 可能被识别为 projectRoot，工作区的 skill 目录与 `AGENTS.md` 不会被扫描。
 
 ## 3. 工作区目录职责
 
@@ -79,6 +78,7 @@ Skill 的发现规则（DeepSeek Harness）：
 根文件：
 
 - `AGENTS.md`：工作区指令，提示 Agent 先加载 `learning-system`。
+- `CLAUDE.md`（可选）：只读取 `CLAUDE.md` 的平台用薄入口，内容导入/指向 `AGENTS.md`。
 - `config.yaml`：语言、时区、源资料路径、学习偏好、评估阈值。不含学习内容。
 
 ## 4. 数据流

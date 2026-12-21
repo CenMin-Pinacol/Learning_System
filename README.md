@@ -4,11 +4,12 @@
 
 - Skill 标识：`learning-system`
 - 显示名：Learning System
-- 版本：**0.1.4**
+- 版本：**0.1.6**
 - 数据 schema：1
-- 适用 Harness：DeepSeek Harness 0.2.2-rc.5（按 skill 文件系统约定编写）
+- 适用 Agent：跨平台通用（`SKILL.md` frontmatter 只用通用的 `name` + `description`）；已在 DeepSeek Harness 0.2.2-rc.5 上验证发现/加载与示例结构（T1/T2）
 - 仓库：[CenMin-Pinacol/Learning_System](https://github.com/CenMin-Pinacol/Learning_System)（private）
 - 更新记录：[CHANGELOG.md](CHANGELOG.md)
+- 安装说明：[INSTALL.md](INSTALL.md)
 
 ## 它解决什么问题
 
@@ -27,7 +28,7 @@
 - 不内置向量数据库或 PDF 解析服务；PDF 解析取决于运行时可用工具。
 - 不是常驻服务：没有“安装后自动运行”的后台任务。
 
-## 最近更新（0.1.1–0.1.4）
+## 最近更新（0.1.1–0.1.6）
 
 | 版本 | 主要变化 |
 |---|---|
@@ -35,34 +36,37 @@
 | 0.1.2 | 修正建课顺序：先确认课程名/学科，再问该课程的学习目的；不得在课程名之前问目的 |
 | 0.1.3 | 课程目录与人类可读文件标题统一为 `<NN>-<课程名>-<YYYY-MM-DD>`；`COURSE_INFO` 增加 `course_no`、`course_name`、`start_date`、`file_title`；技术 ID 不变 |
 | 0.1.4 | 生成物统一归档到 `04_Generated_Materials/<NN>-<课程名>-<YYYY-MM-DD>/<vNN>/`；不同版本用 `v1/`、`v2/` 分开，不覆盖旧版本；`MANIFEST.md` 统一登记 |
+| 0.1.5 | 讲述材料固定三段结构：知识概览 → 主体（重组教材，含图示与出处）→ 总结/自测；新增插图规范（教材图标注图号/页码，AI 示意图必须声明） |
+| 0.1.6 | 跨 Agent 通用化：`SKILL.md` frontmatter 精简为 `name` + `description`（触发说明并入 description）；新增基目录回退规则、`INSTALL.md`、安装脚本（PowerShell/Bash）、`CLAUDE.md` 薄入口模板；清理平台专属措辞 |
 
 完整记录见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 安装
 
-### 方式 A：工作区本地安装（推荐）
+本 skill 是纯 Markdown 文件夹，无运行时依赖；`SKILL.md` 的 frontmatter 只使用通用字段 `name` + `description`。把它复制或链接到所用 Agent 的 skill 根目录即可；完整平台矩阵与权限建议见 [INSTALL.md](INSTALL.md)。
 
-把整个 `Learning_System/` 目录复制到学习工作区：
+| 平台 / 约定 | 项目级位置（推荐） | 用户级位置 |
+|---|---|---|
+| 共享约定（`.agents`，DSH 等支持） | `<workspace>/.agents/skills/learning-system/` | `~/.agents/skills/learning-system/` |
+| Claude Code | `<workspace>/.claude/skills/learning-system/` | `~/.claude/skills/learning-system/` |
+| DSH（DeepSeek Harness） | `<workspace>/.dsh/skills/learning-system/` | `~/.dsh/skills/learning-system/` |
+| Qoder | 通过 Qoder 的本地 Skill 归档（`.zip`/`.skill`）安装入口导入，或按 Qoder 文档放置 | 同左 |
 
-```text
-<workspace>/.dsh/skills/learning-system/
-```
-
-开发时可以用 Windows directory junction，避免复制漂移：
+开发期可用目录链接避免复制漂移（Windows junction / macOS、Linux symlink）；仓库提供安装脚本：
 
 ```powershell
-New-Item -ItemType Junction `
-  -Path "<workspace>\.dsh\skills\learning-system" `
-  -Target "<path>\Learning_System"
+# Windows（PowerShell）：Platform 可选 agents | claude | dsh；Mode 可选 junction | copy
+powershell -File scripts\install.ps1 -WorkspaceRoot <workspace> -Platform agents -Mode junction
 ```
 
-然后确保工作区根目录有 `AGENTS.md`，内容见 `templates/workspace/AGENTS.md`。把工作区根目录作为会话 cwd 打开；否则 `.dsh/skills` 与 `AGENTS.md` 可能不在 project root 链上。
+```bash
+# macOS / Linux：平台 agents | claude | dsh；模式 symlink | copy
+bash scripts/install.sh <workspace> agents symlink
+```
 
-**不要把学习工作区建在 `Learning_System/` 仓库内部。** 该仓库自带 `.git`，会话 cwd 在它内部时 project root 会变成 `Learning_System/`，工作区的 `.dsh/skills` 就不会被扫描。学习工作区应是 skill 仓库之外的独立目录。
+装好后确保工作区根目录有 `AGENTS.md`（见 `templates/workspace/AGENTS.md`）；只读取 `CLAUDE.md` 的 Agent 再加一个 `CLAUDE.md` 薄入口（见 `templates/workspace/CLAUDE.md`）。把工作区根目录作为会话 cwd 打开。
 
-### 方式 B：用户级安装
-
-复制到 `~/.dsh/skills/learning-system/`。这种方式在任意 cwd 都可见，但 Skill 仍需要知道当前学习工作区；v1 建议配合工作区 `AGENTS.md` 和“打开工作区根目录”使用。
+**不要把学习工作区建在 `Learning_System/` 仓库内部。** 该仓库自带 `.git`，在部分平台上会把 `Learning_System/` 识别为 project root，导致工作区的 skill 目录与 `AGENTS.md` 不被扫描。学习工作区应是 skill 仓库之外的独立目录。
 
 ## 第一次使用
 
@@ -164,6 +168,7 @@ integrations:
 ```text
 My_Learning_Workspace/
 ├── AGENTS.md
+├── CLAUDE.md              # 可选：只读取 CLAUDE.md 的平台用薄入口（导入 AGENTS.md）
 ├── config.yaml
 ├── 00_Learner/            # 档案、目标、偏好、总览、验证报告
 ├── 01_Knowledge/          # 原子知识节点 + 索引
@@ -191,8 +196,8 @@ My_Learning_Workspace/
 
 ## 已知限制
 
-- Skill 不会自动运行；需要被加载或用户显式 `/learning-system` 调用。
-- `permissions` / `safety` 配置是行为约定，不是 OS 级强制；真正边界靠 DSH sandbox/permission preset。
+- Skill 不会自动运行；需要被加载或按平台方式显式调用（如 `/learning-system`）。
+- `permissions` / `safety` 配置是行为约定，不是 OS 级强制；真正边界靠当前 Agent 平台的沙箱/权限模式与用户在操作系统层设置只读（见 [INSTALL.md](INSTALL.md)）。
 - PDF/PPTX/DOCX 解析取决于运行时可用工具；不可用时降级为目录/页码/笔记/页面图像。
 - 不调用 Zotero/Obsidian 专有 API；v1 只读文件系统路径/导出文件；Obsidian 的 `active_vault` / `legacy_vault` 只是子目录约定。
 - v1 一个工作区一个学习者；多学习者请用多个工作区。
@@ -201,6 +206,8 @@ My_Learning_Workspace/
 ## 目录导航
 
 - `SKILL.md`：模型入口（路由 + 硬规则）
+- `INSTALL.md`：跨平台安装矩阵、脚本用法与权限建议
+- `scripts/`：安装脚本（`install.ps1` / `install.sh`）
 - `references/architecture.md`：系统全貌与边界
 - `references/data-model.md`：字段、ID、证据门、生成物归档
 - `references/source-intake.md`：教材/课程材料/论文/笔记/Zotero/Obsidian/OneDrive 接入

@@ -5,15 +5,24 @@
 - 学习者：Alex（虚构）
 - 学科：`STUDY`（学习科学，虚构课程）
 - 来源：`sources/mini-textbook.md`（本示例原创的迷你教材）
-- 课程：`COURSE-STUDY-2026-01`
+- 课程目录：`02_Courses/01-学习科学-2026-12-11/`（技术 ID `COURSE-STUDY-2026-01`；学习目的：兴趣（示例））
 - 节点：`STUDY-META-MEM-001`（检索练习）
 - 会话：`SES-20261211-01`
 
 ## 用途
 
 1. 作为 `templates/` 的“填好之后长什么样”的黄金样例。
-2. 作为测试输入：复制到 `work/test-runs/` 后，可让 Agent 读取并进行一次教学/评估。
+2. 作为测试输入：复制到隔离的测试目录后，可让 Agent 读取并进行一次教学/评估。
 3. 不要把它当作真实学习档案；不要在这里写入个人数据。
+
+## 对齐的规范
+
+- 课程目录与人类可读文件标题使用 `<NN>-<课程名>-<YYYY-MM-DD>`；技术 ID（`COURSE-STUDY-2026-01`）保持稳定。
+- 每门课在 `COURSE_INFO.md` 记录 `learning_purpose`（本示例为兴趣课，不是应试课）。
+- 同时提供 `CLAUDE.md` 薄入口（导入 `AGENTS.md`），适配只读取 `CLAUDE.md` 的 Agent。
+- `Chapters/CH-01/TEACHING_MATERIAL.md` 按三段结构组织：知识概览 → 主体（重组教材）→ 总结/自测；附 1 张 AI 绘制示意图（标注“AI 绘制示意”）。
+- 自测题与练习拆分为 `QUESTIONS.md`、`EXERCISES.md`。
+- 生成物规范（`04_Generated_Materials/<NN>-<课程名>-<YYYY-MM-DD>/<vNN>/`）：本示例没有导出物，`MANIFEST.md` 为空表。
 
 ## 不能从示例推出的结论
 

@@ -22,7 +22,7 @@ sources: [TB-001]
 
 | 来源 ID | 章节 | 印刷页 | PDF 页 | 置信度 |
 |---|---|---|---|---|
-| TB-001 | Ch.1 Encoding and Retrieval | unknown | unknown | high（章节级） |
+| TB-001 | Ch.1 Encoding and Retrieval | unknown | unknown | high |
 
 ## 涉及节点
 
@@ -48,4 +48,5 @@ sources: [TB-001]
 
 ## 备注
 
-- 本示例无页码；只按章节引用。
+- 本示例无页码；只按章节引用（章节级定位，定位置信度 high）。
+- 讲解材料见 `TEACHING_MATERIAL.md`；检查题见 `QUESTIONS.md`；练习见 `EXERCISES.md`。
