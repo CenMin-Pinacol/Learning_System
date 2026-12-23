@@ -24,4 +24,4 @@ sources: []
 
 ## ID 规则
 
-`SUBJ-DOMAIN-TOPIC-NNN`，例如 `CHEM-ORG-NS-001`。创建前先查本表；同名/同义概念优先复用。
+`SUBJ-DOMAIN-TOPIC-NNN`（`NNN` 为三位数字，如 `001`），例如 `CHEM-ORG-NS-001`。创建前先查本表；同名/同义概念优先复用。

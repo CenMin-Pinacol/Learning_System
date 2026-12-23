@@ -92,6 +92,8 @@
 5. 抽查一个课程/节点/会话能否正常读取。
 6. 追加日志。
 
+注意：`CHANGELOG.md` 中未发布的改动在 `## Unreleased` 下；版本号只在发布/上传时统一修改（见 `references/quality-gates.md` 发布前检查）。
+
 ## 9. 卸载
 
 - 删除 skill 安装副本/junction/symlink；**不要删除工作区**。

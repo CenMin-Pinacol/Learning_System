@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.1.7 — 2026-12-23
+
+- **版本号约定**：版本号只在每次上传/发布时统一修改；开发迭代期间 `SKILL.md`/`README.md` 保持上次发布的版本号，改动记在 `CHANGELOG.md` 的 `Unreleased`；发布前检查已同步（见 `references/quality-gates.md`）。
+- **教材速览与选书（textbook-survey）**：新增 `workflows/textbook-survey.md` 与 `templates/course/TEXTBOOK_SURVEY.md`。多本候选教材且不确定蓝本时，先做轻量速览对比（每本只读目录/前言/1 个样章/习题，不整本读）→ 推荐主/辅教材 + 理由 + 风险 → 用户轻确认（同意 / 换一本 / “你定”）后再定 `primary_source` 并进入 `course-setup.md`；应试课以考纲/老师指定教材为优先。`SKILL.md` 硬规则 18、路由表、`references/source-intake.md` §7、`workflows/course-setup.md` 0.2、`references/data-model.md`、`README.md` 同步。
+- **一致性修订**：`workflows/bootstrap.md` 第 4 步改为只创建 `04_Generated_Materials/` 根（不再预建旧版 `Textbooks/`、`Exercises/`、`Study_Guides/` 目录）；`templates/workspace/HISTORY_INDEX.md` 示例课程 ID 对齐 `COURSE-SUBJ-2026-01`；知识 ID 规则注明 `NNN` 为三位数字；明确章节 `CHAPTER_REVIEW`（常驻要点，`COURSE-...-CH-NN-REV`）与 `history/REVIEW`（时间线快照，`REV-YYYYMMDD-NN`）的分工；所有 course/history/`knowledge/NODE` 模板补齐 `skill_version`，示例与真实工作区文件回填对应 `skill_version`。
+- **全课程合订本（可选导出）**：保留分章文件与 `HTML/index.html`，额外支持导出单文件自包含 `<file_title>_全课程合订_v<NN>.html`：封面/参考教材/知识图谱/总目录 → 各章教材（或考点梳理）→ 紧跟该章自测题（每题答案用 `<details>` 折叠在题后）→ 附录（学习目的、来源标记等）；CSS/图片/MathJax 全内嵌、页内锚点（章节前缀避免重名）。新增 `templates/materials/bundle.css`；`SKILL.md` 硬规则 19、`references/teaching.md`、`workflows/learning-session.md`、`references/data-model.md`、`templates/workspace/MANIFEST.md`、`README.md` 同步。
+- **插图编号规范化**：图号统一为 `图 <章>.<序号>`（如 `图 5.1`；知识概览/总览图用 `图 0.x`），同一图全书一个图号；教材原图的原书图号只写进出处（如“原书图 2-5，TB-001 p15”）；禁止使用版本前缀（`v4-2`、`v5-0`）或原书连字符号（`5-1`）作本教材图号。`SKILL.md` 硬规则 16、`references/teaching.md`、`references/source-intake.md`、`templates/course/TEACHING_MATERIAL.md`、示例与 v5 材料同步。
+- **教材体例修订**：教材开头只保留**目录（超链接锚点）→ 知识概览 → 参考书目**，随后主体（重组教材）与结尾总结/自测指引；来源标记说明、学习目的、考试信息、使用说明等元信息移到阅读包 `HTML/index.html`；精简“本册怎么读”等与知识无关的内容。
+- **生成物命名与分章成册**：统一命名 `<file_title>[_<章节|范围>]_<用途>_v<NN>`（用途：`教材` / `考点梳理` / `自测题` / `答案与解析`）；重点章节每章独立一份教材、自测题、答案与解析，非重点/基础章节合并为 `考点梳理`。
+- **阅读包 Index 统一版式**：`HTML/index.html` 作为全部子教材入口，自上而下 **课程名称 → 参考教材 → 知识图谱 → 最新文档（按章节分组：章节标题 + 该章知识总结 + 教材/考点梳理、自测题、答案与解析入口排在一起）→ 旧版本（列表）→ 学习目的 → 来源标记等杂物**；入口说明写知识总结而非文档结构说明；主题色等参数用 CSS 变量，可按课程/教材修改。
+- 新增 `templates/materials/INDEX.html`、`templates/materials/reader.css`；`templates/course/TEACHING_MATERIAL.md` 按新体例重写并示范目录锚点。
+- `SKILL.md`（硬规则 15–17）、`references/teaching.md`、`references/source-intake.md`、`references/data-model.md`、`references/architecture.md`、`references/quality-gates.md`、`workflows/learning-session.md`、`templates/workspace/MANIFEST.md`、`README.md` 同步；示例工作区 `TEACHING_MATERIAL.md` 对齐新体例。
+
 ## 0.1.6 — 2026-12-21
 
 - **跨 Agent 通用化（P0）**：`SKILL.md` frontmatter 精简为通用字段 `name` + `description`；`whenToUse` 语义并入 `description`，`metadata` 移除（版本见正文与 CHANGELOG）。

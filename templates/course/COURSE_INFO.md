@@ -10,6 +10,7 @@ start_date: ""             # 首次建课/开始日期 YYYY-MM-DD
 file_title: ""             # <NN>-<课程名>-<YYYY-MM-DD>
 subject: ""
 status: draft
+skill_version: 0.1.0
 learning_purpose: ""       # 应试 | 科研 | 兴趣 | 项目 | 工作（每门课单独问）
 exam_scope: []             # 应试课：考试章节/范围
 exam_format: ""            # 应试课：题型/形式/时长

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{FILE_TITLE}}｜阅读包 · {{LATEST_VERSION}}</title>
+<!--
+  learning-system 阅读包 Index 模板（复制到 <课程>/<vNN>/HTML/index.html 后填充占位符）
+  - 版式自上而下：课程名称 → 参考教材 → 知识图谱 → 最新文档（按章节分组：每章 教材/考点梳理 + 自测题 + 答案与解析）
+    → 旧版本（列表）→ 学习目的 → 来源标记等杂物（考试信息 / 使用说明）
+  - 最新文档每组下方写“该章知识总结”（核心考点），不要写“目录→…→自测”这类文档结构说明；入口链接与本章教材排在一起
+  - 主题参数：修改下面 :root 中的颜色变量即可为不同课程 / 不同教材换色（与 reader.css 中的变量同名覆盖）
+  - 占位符：{{FILE_TITLE}} {{LATEST_VERSION}} {{COURSE_TITLE}} {{COURSE_SUBTITLE}} {{TEXTBOOK_ROWS}}
+            {{MAP_IMG}} {{MAP_CAPTION}} {{LATEST_GROUPS}} {{OLD_VERSION_ITEMS}} {{PURPOSE_ITEMS}}
+            {{SOURCE_MARK_ROWS}} {{EXAM_NOTE}} {{USAGE_NOTE}}
+  - 最新文档每组示例（一个章节）：
+      <div class="chapter-group latest">
+        <div class="chapter-head"><h3>第 5 章 连锁聚合反应</h3><span class="chip">核心</span></div>
+        <p class="summary">该章知识总结（核心考点）……</p>
+        <div class="doc-links">
+          <a class="doc-link primary" href="..._CH-05_教材_v5.html">教材</a>
+          <a class="doc-link" href="..._CH-05_自测题_v5.html">自测题</a>
+          <a class="doc-link" href="..._CH-05_答案与解析_v5.html">答案与解析</a>
+        </div>
+      </div>
+  - 内容页（教材 / 自测题 / 答案与解析）与本页共用同目录 reader.css；图片放同版本 ../assets/
+-->
+<link rel="stylesheet" href="reader.css">
+<style>
+  :root {
+    /* 主题参数（按课程/教材修改）：主色、强调色、浅底色、链接线色 */
+    --accent: #0f766e;
+    --accent-ink: #065f46;
+    --accent-soft: #ecfdf5;
+    --accent-line: rgba(15, 118, 110, .35);
+  }
+  .hero { padding: 1.2rem 0 1.4rem; border-bottom: 1px solid var(--line); }
+  .hero h1 { border: 0; padding: 0; margin: .3rem 0 .5rem; font-size: 2.1rem; }
+  .hero .subtitle { color: var(--muted); margin: 0; }
+  .eyebrow { color: var(--accent); font-weight: 700; letter-spacing: .08em; font-size: .8rem; }
+  .block { margin-top: 1.8rem; }
+  .badge {
+    display: inline-block; margin-left: .4rem; padding: .1rem .55rem; border-radius: 999px;
+    background: var(--accent); color: #fff; font-size: .75rem; font-weight: 600; vertical-align: middle;
+  }
+  .map { margin: 1rem 0 0; }
+  .map img { width: 100%; border: 1px solid var(--line); border-radius: 10px; background: var(--page); }
+  .map figcaption { color: var(--muted); font-size: .9rem; margin-top: .4rem; }
+  .chapter-group {
+    margin: 1rem 0; padding: 1rem 1.15rem;
+    border: 1px solid var(--line); border-radius: 10px; background: var(--page);
+  }
+  .chapter-group.latest { border-left: 4px solid var(--accent); }
+  .chapter-head { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+  .chapter-head h3 { margin: 0; font-size: 1.1rem; }
+  .chip {
+    display: inline-block; padding: .05rem .5rem; border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent-ink); font-size: .75rem; font-weight: 600;
+  }
+  .summary { margin: .45rem 0 .7rem; color: var(--ink); }
+  .doc-links { display: flex; flex-wrap: wrap; gap: .55rem; }
+  .doc-link {
+    display: inline-block; padding: .35rem .85rem; border: 1px solid var(--accent-line);
+    border-radius: 8px; color: var(--accent-ink); background: var(--page);
+    border-bottom: 1px solid var(--accent-line); font-weight: 600; font-size: .9rem;
+  }
+  .doc-link:hover { background: var(--accent-soft); }
+  .doc-link.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .doc-link.primary:hover { opacity: .92; }
+  .warn { margin: .9rem 0; }
+  ul.old-list { margin: .5rem 0; }
+  ul.old-list li { margin: .35rem 0; }
+  ul.old-list a { margin-right: .5rem; }
+  footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+</style>
+</head>
+<body>
+
+  <!-- 1. 课程名称 -->
+  <header class="hero">
+    <div class="eyebrow">COURSE READING PACK · {{LATEST_VERSION}}</div>
+    <h1>{{COURSE_TITLE}}</h1>
+    <p class="subtitle">{{COURSE_SUBTITLE}}</p>
+  </header>
+
+  <!-- 2. 参考教材 -->
+  <section class="block" id="textbooks">
+    <h2>参考教材</h2>
+    <table>
+      <thead><tr><th>编号</th><th>书目 / 资料</th><th>版本 / 信息</th><th>本册范围</th></tr></thead>
+      <tbody>
+{{TEXTBOOK_ROWS}}
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 3. 知识图谱 -->
+  <section class="block" id="map">
+    <h2>知识图谱</h2>
+    <figure class="map">
+      <img src="{{MAP_IMG}}" alt="知识图谱">
+      <figcaption>{{MAP_CAPTION}}</figcaption>
+    </figure>
+  </section>
+
+  <!-- 4. 最新文档（按章节分组：章节标题 + 该章知识总结 + 教材/考点梳理、自测题、答案入口） -->
+  <section class="block" id="latest">
+    <h2>最新文档 <span class="badge">{{LATEST_VERSION}} · 最新</span></h2>
+{{LATEST_GROUPS}}
+  </section>
+
+  <!-- 5. 旧版本（列表，紧随最新文档之后） -->
+  <section class="block" id="old-versions">
+    <h2>旧版本</h2>
+    <ul class="old-list">
+{{OLD_VERSION_ITEMS}}
+    </ul>
+  </section>
+
+  <!-- 6. 学习目的 -->
+  <section class="block" id="purpose">
+    <h2>学习目的</h2>
+{{PURPOSE_ITEMS}}
+  </section>
+
+  <!-- 7. 来源标记等杂物：来源标记说明、考试信息、使用说明 -->
+  <section class="block" id="meta">
+    <h2>来源标记与说明</h2>
+    <table>
+      <thead><tr><th>标记</th><th>含义</th><th>使用边界</th></tr></thead>
+      <tbody>
+{{SOURCE_MARK_ROWS}}
+      </tbody>
+    </table>
+    <p class="warn">{{EXAM_NOTE}}</p>
+    <p class="note">{{USAGE_NOTE}}</p>
+  </section>
+
+  <footer>本页由 learning-system 生成，用于个人学习阅读；内容以教材 / 课程资料与老师通知为准。</footer>
+
+</body>
+</html>

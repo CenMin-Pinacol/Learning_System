@@ -290,6 +290,7 @@ target: "掌握有机反应机理的基础分析框架"
 - 印刷页与 PDF 页分开；不知道写 `unknown`。
 - 两本教材指定 primary/secondary；冲突在 `SYLLABUS.md` 标注。
 - 不把 AI 生成解释标成原文。
+- 多本候选教材的选书速览对比可记录在 `Sources/TEXTBOOK_SURVEY.md`（可选；`component: source_map`，模板 `templates/course/TEXTBOOK_SURVEY.md`）。
 
 ### 4.4 章节文件
 
@@ -358,6 +359,8 @@ period: 2026-12-11
 
 正文：覆盖度、掌握度分布、证据缺口、待复验节点、下一步。
 
+说明：`REV-YYYYMMDD-NN`（`type: review`，存放在 `03_Learning_History/Reviews/`）是时间线上的复习快照（可选）；章节常驻复习要点文件 `02_Courses/<course>/Chapters/CH-NN/REVIEW.md` 属于课程组件（`type: chapter`、`component: review`，ID `<COURSE-ID>-CH-NN-REV`）。两者用途不同，不混用。
+
 ## 6. ID 约定
 
 | 对象 | 格式 | 示例 |
@@ -406,6 +409,8 @@ period: 2026-12-11
 
 - `<NN>-<课程名>-<YYYY-MM-DD>` 与课程目录/`file_title` 一致。
 - `v1/`、`v2/` 为版本文件夹；每次实质修订新建版本，不覆盖旧版本。
+- 文件统一命名：`<file_title>[_<章节|范围>]_<用途>_v<NN>.<ext>`（用途如 `教材`、`考点梳理`、`自测题`、`答案与解析`）；HTML 阅读版放同版本 `HTML/`，`index.html` 采用统一版式（见 `references/teaching.md`）。
+- 可选单文件导出：`<file_title>_全课程合订_v<NN>.html`（自包含合订本，见 `references/teaching.md`），同样登记 `MANIFEST.md`。
 - 同一版本内按类型建子目录（如 `HTML/`），但不得把生成物直接放在 `04_Generated_Materials/` 根目录或课程目录。
 - `04_Generated_Materials/MANIFEST.md` 统一登记路径、课程、版本、来源、生成日期、Skill 版本。
 - 生成物引用课程/知识节点，不复制成第二份课程正文。

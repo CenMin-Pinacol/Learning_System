@@ -1,0 +1,60 @@
+/* learning-system 合订本附加样式（与 reader.css 一起内联进单文件合订本）
+ * 用途：<file_title>_全课程合订_vNN.html 的封面、总目录、details 折叠答案与打印规则。
+ * 用法：读取 reader.css + 本文件，整体写入合订本 HTML 的 head 内 style 元素。
+ * 注意：本文件会被内联进 HTML，注释与内容中不得出现 style 结束标签字样（否则会提前闭合样式块）。
+ */
+.book-cover {
+  margin: .4rem 0 1.6rem;
+  padding: 1.4rem 0 1.2rem;
+  border-bottom: 2px solid var(--accent, #0f766e);
+}
+.book-cover .eyebrow {
+  color: var(--accent, #0f766e);
+  font-weight: 700;
+  letter-spacing: .08em;
+  font-size: .8rem;
+}
+.book-cover .book-title {
+  border: 0;
+  padding: 0;
+  margin: .3rem 0 .4rem;
+  font-size: 2.3rem;
+  line-height: 1.25;
+}
+.book-cover .book-subtitle {
+  color: var(--muted, #5b6472);
+  margin: .2rem 0;
+}
+.book-toc {
+  background: var(--soft, #f8fafc);
+  border: 1px solid var(--line, #e5e7eb);
+  border-radius: 10px;
+  padding: .8rem 1.1rem;
+  margin: 1rem 0 1.6rem;
+}
+.book-toc ul { margin: .25rem 0; }
+.book-toc li { margin: .25rem 0; }
+.answer-sep { margin-top: 1rem; }
+details.answer {
+  margin: .5rem 0 1.4rem;
+  padding: .5rem .85rem;
+  border: 1px solid var(--line, #e5e7eb);
+  border-left: 3px solid var(--accent, #0f766e);
+  border-radius: 8px;
+  background: var(--soft, #f8fafc);
+}
+details.answer > summary {
+  cursor: pointer;
+  color: var(--accent-ink, #065f46);
+  font-weight: 600;
+  user-select: none;
+}
+details.answer[open] { background: var(--page, #ffffff); }
+details.answer > *:not(summary) { margin-top: .5rem; }
+@media print {
+  details.answer {
+    break-inside: avoid-page;
+    background: transparent;
+    border: 1px solid var(--line, #e5e7eb);
+  }
+}

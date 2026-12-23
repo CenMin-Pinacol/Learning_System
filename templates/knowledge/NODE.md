@@ -2,6 +2,7 @@
 schema_version: 1
 id: SUBJ-DOMAIN-TOPIC-001
 type: knowledge_node
+skill_version: 0.1.0
 name: ""
 subject: ""
 tags: []

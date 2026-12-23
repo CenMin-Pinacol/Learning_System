@@ -4,7 +4,7 @@
 
 - Skill 标识：`learning-system`
 - 显示名：Learning System
-- 版本：**0.1.6**
+- 版本：**0.1.7**（2026-12-23）
 - 数据 schema：1
 - 适用 Agent：跨平台通用（`SKILL.md` frontmatter 只用通用的 `name` + `description`）；已在 DeepSeek Harness 0.2.2-rc.5 上验证发现/加载与示例结构（T1/T2）
 - 仓库：[CenMin-Pinacol/Learning_System](https://github.com/CenMin-Pinacol/Learning_System)（private）
@@ -28,7 +28,7 @@
 - 不内置向量数据库或 PDF 解析服务；PDF 解析取决于运行时可用工具。
 - 不是常驻服务：没有“安装后自动运行”的后台任务。
 
-## 最近更新（0.1.1–0.1.6）
+## 最近更新（0.1.1–0.1.7）
 
 | 版本 | 主要变化 |
 |---|---|
@@ -38,6 +38,7 @@
 | 0.1.4 | 生成物统一归档到 `04_Generated_Materials/<NN>-<课程名>-<YYYY-MM-DD>/<vNN>/`；不同版本用 `v1/`、`v2/` 分开，不覆盖旧版本；`MANIFEST.md` 统一登记 |
 | 0.1.5 | 讲述材料固定三段结构：知识概览 → 主体（重组教材，含图示与出处）→ 总结/自测；新增插图规范（教材图标注图号/页码，AI 示意图必须声明） |
 | 0.1.6 | 跨 Agent 通用化：`SKILL.md` frontmatter 精简为 `name` + `description`（触发说明并入 description）；新增基目录回退规则、`INSTALL.md`、安装脚本（PowerShell/Bash）、`CLAUDE.md` 薄入口模板；清理平台专属措辞 |
+| 0.1.7 | 教材体例改版（目录锚点 → 知识概览 → 参考书目 → 主体 → 总结/自测；元信息移至阅读包 Index）；生成物命名 `<file_title>[_<章节|范围>]_<用途>_v<NN>`、重点章分章成册、Index 按章分组（知识总结 + 三入口）、旧版本置最新文档下、主题变量可调；新增 `templates/materials/`（`INDEX.html`、`reader.css`、`bundle.css`）与全课程合订本；新增 `workflows/textbook-survey.md` 与 `TEXTBOOK_SURVEY` 模板；模板/示例 `skill_version` 与占位符一致性修订；图号统一为 `图 <章>.<序号>`；版本号改为发布时统一更新 |
 
 完整记录见 [CHANGELOG.md](CHANGELOG.md)。
 
@@ -95,6 +96,8 @@ bash scripts/install.sh <workspace> agents symlink
 | “直接告诉我什么是 X” | direct 回答；不强行展开 |
 | “用苏格拉底式问我” | socratic 问题阶梯 |
 | “帮我建一门课，用这两本教材” | course-setup；先确认课程名/学科 → 问学习目的/范围 → 读目录、建大纲、做前置诊断 |
+| “这几本候选教材用哪本好？” | textbook-survey：每本只读目录/前言/1 个样章/习题，做速览对比 → 推荐主/辅教材与风险 → 轻确认后再 course-setup |
+| “把教材打包成一个文件” | 生成全课程合订本 `<file_title>_全课程合订_vNN.html`：单文件自包含；每章教材后紧跟自测题、每题答案用 `<details>` 折叠；保留分章文件与 Index |
 | “这是应试课，考第 5–8 章” | 记录 `learning_purpose=exam`、`exam_scope`、`exam_format`，按考纲组织 |
 | “用我 Obsidian 里的笔记” | 只读 `integrations.obsidian.vault_path`；区分 `active_vault` / `legacy_vault` |
 | “考我这一章” | chapter-review；按蓝图评估、产出证据 |
@@ -139,27 +142,31 @@ integrations:
 - Obsidian：把 vault 当作 Markdown 文件夹读取；`active_vault` / `legacy_vault` 用于区分当前主库与旧库，不依赖 Obsidian 插件或数据库。
 - 这些路径属于用户配置，不写进 skill。
 
-## 生成物归档（0.1.4）
+## 生成物归档与阅读包（0.1.4+）
 
-所有导出的学习指南、题目/答案、HTML 等统一放在：
+所有导出的教材、自测题、答案与解析、HTML 等统一放在：
 
 ```text
 04_Generated_Materials/
 ├── MANIFEST.md
 └── 01-高分子导论-2026-12-13/
     ├── v1/
-    │   ├── ...（学习指南/题目/答案等）
+    │   ├── ...（教材/自测题/答案等 Markdown）
     │   └── HTML/
-    └── v2/
-        ├── ...
-        └── HTML/
+    └── v4/
+        ├── ..._教材_v4.md 等（<file_title>_<用途>_vNN）
+        ├── assets/
+        └── HTML/（index.html + reader.css + 各文档）
 ```
 
 规则：
 
 - `<NN>-<课程名>-<YYYY-MM-DD>` 与课程目录 / `file_title` 一致。
 - 每次实质修订新建 `vN/`，不覆盖旧版本。
+- 文件统一命名 `<file_title>[_<章节|范围>]_<用途>_v<NN>`（用途：`教材` / `考点梳理` / `自测题` / `答案与解析`），例如 `01-高分子导论-2026-12-13_CH-05_教材_v5.md`；重点章节每章独立一份教材、自测题、答案与解析；HTML 同名放 `HTML/`。
 - 不把生成物放在 `04_Generated_Materials/` 根目录或课程目录。
+- 每个版本 `HTML/index.html` 是全部子教材的入口，统一版式：自上而下 **课程名称 → 参考教材 → 知识图谱 → 最新文档（按章节分组：章节标题 + 该章知识总结 + 教材/自测题/答案入口）→ 旧版本（列表）→ 学习目的 → 来源标记等杂物**；入口下方写知识总结而非文档结构说明；主题色等参数用 CSS 变量，可按课程/教材修改；模板见 `templates/materials/`。
+- 教材按教材体例：目录（超链接锚点）→ 知识概览 → 参考书目 → 主体（重组教材）→ 总结/自测；元信息不写进教材正文开头。
 - `MANIFEST.md` 登记路径、课程、版本、来源、生成日期、Skill 版本。
 - 生成物引用课程/知识节点，不复制成第二份课程正文。
 
@@ -192,7 +199,7 @@ My_Learning_Workspace/
 8. 每门课开始前单独确认学习目的（应试/科研/兴趣/项目/工作）；不把一门课的目标套用到另一门课。
 9. 课程目录与人类可读文件标题使用 `<NN>-<课程名>-<YYYY-MM-DD>`；技术 ID 另行保留。
 10. 所有生成物归档到 `04_Generated_Materials/<NN>-<课程名>-<YYYY-MM-DD>/<vNN>/`；旧版本不覆盖、不散落。
-11. 课程讲述材料固定三部分：知识概览 → 主体（重组教材，含图示与出处）→ 总结/自测。
+11. 教材按教材体例：目录 → 知识概览 → 参考书目 → 主体（重组教材，含图示与出处）→ 总结与自测；来源标记、学习目的、考试信息等元信息集中在阅读包 Index 页（`HTML/index.html`）。
 
 ## 已知限制
 

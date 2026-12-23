@@ -63,7 +63,7 @@ Skill 的发现与加载由各 Agent 平台的 skill 机制决定；本包只依
 
 ### 3.1 生成物归档规范
 
-所有生成物（学习指南、题目、答案、HTML 阅读版、导出物）统一放在：
+所有生成物（教材、自测题、答案与解析、HTML 阅读版、导出物）统一放在：
 
 ```text
 04_Generated_Materials/<NN>-<课程名>-<YYYY-MM-DD>/<vNN>/
@@ -71,7 +71,8 @@ Skill 的发现与加载由各 Agent 平台的 skill 机制决定；本包只依
 
 - `<NN>-<课程名>-<YYYY-MM-DD>`：与课程目录/文件标题一致，例如 `01-高分子导论-2026-12-13`。
 - `<vNN>`：版本文件夹，`v1`、`v2`……；每次实质修订新建版本，不覆盖旧版本。
-- 同一版本内可按类型建子目录（如 `HTML/`），但不要把文件直接堆在 `04_Generated_Materials/` 根目录或课程目录。
+- 文件命名：`<file_title>_<用途>_v<NN>`（用途：`教材` / `自测题` / `答案与解析` 等）；同一版本内按类型建子目录（`HTML/`、`assets/`）。
+- `HTML/index.html` 采用统一阅读包版式（课程名称 → 参考教材 → 知识图谱 → 最新文档 → 学习目的 → 来源标记等杂物；旧版本列表在底部；主题色用 CSS 变量，模板见 `templates/materials/`）。
 - `04_Generated_Materials/MANIFEST.md` 在根目录统一登记：路径、课程、版本、来源、生成日期、Skill 版本。
 - 生成物不是课程正文：课程正文仍在 `02_Courses/`；生成物引用课程/节点，不复制成第二份主副本。
 
@@ -154,6 +155,7 @@ Skill 的发现与加载由各 Agent 平台的 skill 机制决定；本包只依
 - `workflows/bootstrap.md`：创建工作区
 - `workflows/initialization.md`：建立档案
 - `workflows/course-setup.md`：建课
+- `workflows/textbook-survey.md`：多本候选教材的速览对比与选书
 - `workflows/learning-session.md`：教学
 - `workflows/chapter-review.md`：评估
 - `workflows/course-review.md`：课程总结

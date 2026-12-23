@@ -16,7 +16,7 @@ description: "通用个人学习系统：初始化学习者档案与知识诊断
 - 所有资源用相对路径引用，不写死任何平台或本机的绝对路径。
 
 - `references/`：稳定协议（架构、数据模型、访谈、诊断、教学、评估、更新、资料接入、质量门）
-- `workflows/`：一次任务的步骤（bootstrap、initialization、course-setup、learning-session、chapter-review、course-review、maintenance）
+- `workflows/`：一次任务的步骤（bootstrap、initialization、course-setup、textbook-survey、learning-session、chapter-review、course-review、maintenance）
 - `templates/`：可复制模板
 - `examples/minimal-workspace/`：全虚构示例
 
@@ -38,8 +38,11 @@ description: "通用个人学习系统：初始化学习者档案与知识诊断
 12. 不确定时问一个澄清问题，不要猜路径或背景。
 13. **每门课确认课程名/学科后，必须询问该课程的学习目的**（应试/科研/兴趣/项目/工作）与范围；不得把一门课的目的套用到另一门课。
 14. 课程目录与人类可读文件标题使用 `<NN>-<课程名>-<YYYY-MM-DD>`（开始日期）；技术 ID 另行保留，不替代人类可读标题。
-15. 所有生成物统一放在 `04_Generated_Materials/<NN>-<课程名>-<YYYY-MM-DD>/<vNN>/`；不同版本用 `v1/`、`v2/` 分开，不覆盖旧版本，不散落在 04 根目录或课程目录。
-16. 任何课程讲述材料按三部分组织：①全书/全章知识概览（核心概念、课程问题、学习目的）；②主体（按需求重组教材内容，含必要图示与出处）；③总结/自测。
+15. 所有生成物统一放在 `04_Generated_Materials/<NN>-<课程名>-<YYYY-MM-DD>/<vNN>/`；不同版本用 `v1/`、`v2/` 分开，不覆盖旧版本，不散落在 04 根目录或课程目录。文件统一命名 `<file_title>[_<章节|范围>]_<用途>_v<NN>.<ext>`（用途：`教材` / `考点梳理` / `自测题` / `答案与解析` 等；如 `..._CH-05_教材_v5.md`）；重点章节每章独立一份教材、自测题、答案与解析。
+16. 教材（讲述材料）按教材体例：开头依次为**目录（做超链接锚点）→ 知识概览 → 参考书目**，随后是主体（按需求重组教材内容，含必要图示；**图号统一为 `图 <章>.<序号>`**（如 图 5.1；总览/前言图用 图 0.x），教材原图在原书号写入出处（如“原书图 2-5，TB-001 p15”），AI 示意图标注“AI 绘制示意”），结尾为总结与自测指引。来源标记说明、学习目的、考试信息、使用说明、旧版本等元信息放阅读包 `HTML/index.html`，不在教材正文开头重复；不写“本册怎么读”等与知识无关的冗长内容。
+17. 阅读包 `HTML/index.html` 作为全部子教材的入口，统一版式自上而下：**课程名称 → 参考教材 → 知识图谱 → 最新文档 → 旧版本 → 学习目的 → 来源标记等杂物**（考试信息、使用说明）。最新文档按章节分组：每组含该章 教材/考点梳理 + 自测题 + 答案与解析 的入口，入口下方写**该章知识总结**（不是文档结构说明）；旧版本以列表紧随最新文档之后；主题配色等参数用 CSS 变量，可按课程/教材修改（模板见 `templates/materials/`）。
+18. 一门课有多本候选教材且不确定以哪本为蓝本时，先按 `workflows/textbook-survey.md` 做**速览对比**（每本只读目录/前言/1 个样章/习题/版面，不整本读），给出推荐（主/辅教材 + 理由 + 风险）由用户轻确认（同意 / 换一本 / “你定”）后再定 `primary_source`；应试课以考纲/老师指定教材为优先；用户明确说“你定”时可按推荐直接推进并记录授权。
+19. 可选导出**全课程合订本** `<file_title>_全课程合订_v<NN>.html`：保留分章文件与 `HTML/index.html` 不变，合订本为单文件自包含（内嵌 CSS/图片/MathJax、页内锚点）；结构为封面/参考教材/知识图谱/总目录 → 各章教材（或考点梳理）→ 每章紧跟该章自测题（每题答案用 `<details>` 折叠在题后，默认收起、点击展开）→ 末尾附录（学习目的、来源标记等）；登记 `MANIFEST.md`；规范见 `references/teaching.md`、样式见 `templates/materials/bundle.css`。
 
 ## 启动顺序
 
@@ -58,6 +61,7 @@ description: "通用个人学习系统：初始化学习者档案与知识诊断
 | 第一次使用 / 没有 `config.yaml` | `workflows/bootstrap.md` |
 | 完善档案 / 访谈 / 诊断基础 | `workflows/initialization.md` |
 | 新建课程 / 加教材 / 改大纲 | `workflows/course-setup.md` |
+| 多本候选教材 / 不知道以哪本为蓝本 | `workflows/textbook-survey.md` |
 | 继续学习 / 讲解 / 提问 / 练习 | `workflows/learning-session.md` |
 | 章节复习 / 测验 / 评估 | `workflows/chapter-review.md` |
 | 课程总结 / 下一阶段 | `workflows/course-review.md` |
@@ -104,7 +108,8 @@ description: "通用个人学习系统：初始化学习者档案与知识诊断
 
 ## 版本
 
-- Skill 版本：0.1.6
+- Skill 版本：0.1.7（2026-12-23）
 - 数据 schema：1
-- 版本信息保存在本正文与 `CHANGELOG.md`；`SKILL.md` frontmatter 只使用通用的 `name` + `description`。
+- 版本号约定：开发迭代不逐次改版本号，未发布改动累积在 `CHANGELOG.md` 的 `## Unreleased`；每次上传/发布时统一修改本处、`README.md` 顶部版本号与 CHANGELOG 正式条目。
+- `SKILL.md` frontmatter 只使用通用的 `name` + `description`。
 - 升级时先读 `CHANGELOG.md`；必要时走 `workflows/maintenance.md`。

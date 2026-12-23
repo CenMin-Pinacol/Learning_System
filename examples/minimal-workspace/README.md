@@ -20,7 +20,7 @@
 - 课程目录与人类可读文件标题使用 `<NN>-<课程名>-<YYYY-MM-DD>`；技术 ID（`COURSE-STUDY-2026-01`）保持稳定。
 - 每门课在 `COURSE_INFO.md` 记录 `learning_purpose`（本示例为兴趣课，不是应试课）。
 - 同时提供 `CLAUDE.md` 薄入口（导入 `AGENTS.md`），适配只读取 `CLAUDE.md` 的 Agent。
-- `Chapters/CH-01/TEACHING_MATERIAL.md` 按三段结构组织：知识概览 → 主体（重组教材）→ 总结/自测；附 1 张 AI 绘制示意图（标注“AI 绘制示意”）。
+- `Chapters/CH-01/TEACHING_MATERIAL.md` 按教材体例：目录 → 知识概览 → 参考书目 → 主体（重组教材）→ 总结/自测；附 1 张 AI 绘制示意图（标注“AI 绘制示意”）。
 - 自测题与练习拆分为 `QUESTIONS.md`、`EXERCISES.md`。
 - 生成物规范（`04_Generated_Materials/<NN>-<课程名>-<YYYY-MM-DD>/<vNN>/`）：本示例没有导出物，`MANIFEST.md` 为空表。
 

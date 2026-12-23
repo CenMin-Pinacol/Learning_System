@@ -2,6 +2,7 @@
 schema_version: 1
 id: STUDY-META-MEM-001
 type: knowledge_node
+skill_version: 0.1.0
 name: 检索练习
 subject: STUDY
 tags: [memory, retrieval, learning-science]

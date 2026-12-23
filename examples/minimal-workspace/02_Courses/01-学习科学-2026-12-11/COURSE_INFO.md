@@ -10,6 +10,7 @@ start_date: 2026-12-11
 file_title: "01-学习科学-2026-12-11"
 subject: STUDY
 status: active
+skill_version: 0.1.0
 learning_purpose: "interest"   # 兴趣（示例）
 exam_scope: []
 exam_format: ""

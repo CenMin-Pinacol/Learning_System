@@ -99,5 +99,6 @@
 - [ ] `SKILL.md` frontmatter 只保留通用字段（`name`、`description`）；平台专属字段不进入 SKILL.md。
 - [ ] 所有相对链接存在。
 - [ ] 没有真实用户数据/密钥/本机绝对路径（示例中的假路径除外）。
-- [ ] `CHANGELOG.md` 已更新。
+- [ ] `CHANGELOG.md` 已更新：未发布改动累积在 `## Unreleased`。
+- [ ] **上传/发布时才统一修改版本号**：把 `## Unreleased` 改为 `## X.Y.Z — 日期`，并同步更新 `SKILL.md` 正文“版本”与 `README.md` 顶部版本号；开发迭代中不逐次改版本号。
 - [ ] `git status` 干净，提交信息清楚。

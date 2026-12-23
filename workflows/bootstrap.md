@@ -53,11 +53,11 @@
 03_Learning_History/Sessions/
 03_Learning_History/Assessments/
 03_Learning_History/Reviews/
-04_Generated_Materials/Textbooks/
-04_Generated_Materials/Exercises/
-04_Generated_Materials/Study_Guides/
+04_Generated_Materials/
 05_System_Logs/backups/
 ```
+
+`04_Generated_Materials/` 根目录只放 `MANIFEST.md`；按课程/版本的归档目录（`04_Generated_Materials/<NN>-<课程名>-<YYYY-MM-DD>/<vNN>/`）在首次导出生成物时再创建，不预建旧版目录（如 `Textbooks/`、`Exercises/`、`Study_Guides/`）。
 
 ### 5. 写根文件
 

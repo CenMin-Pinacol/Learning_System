@@ -8,10 +8,13 @@ chapter: CH-01
 created: 2026-01-01
 updated: 2026-01-01
 status: draft
+skill_version: 0.1.0
 sources: []
 ---
 
 # Chapter Review：CH-01
+
+> 用途区分：本文件是**章节常驻的复习要点**（`type: chapter`、`component: review`，ID `<COURSE-ID>-CH-NN-REV`）；时间线上的复习快照放 `03_Learning_History/Reviews/REV-YYYYMMDD-NN.md`（`type: review`，可选）。两者用途不同，不混用。
 
 ## 本章达成
 
