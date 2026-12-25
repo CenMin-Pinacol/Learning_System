@@ -13,6 +13,15 @@ sources: []
 
 # Learning Plan
 
+## 基线评估与起点调整
+
+- 水平评估报告：`Assessments/BASELINE_ASSESSMENT_REPORT.md`（`status:` draft / confirmed / declined）；原始记录：`Assessments/DIAGNOSTIC_TEST.md`
+- 报告局限说明与用户确认/修改/补充：
+- 自评与实测差异：
+- 已具备（可跳过 / 压缩）：
+- 前置缺口 / 先补内容（是否加 1 次基础地图）：
+- 起点调整（首个会话 / 首章深度 / 预计会话数）：
+
 | 阶段 | 章节/主题 | 目标 | 预计会话 | 检查点 | 状态 |
 |---|---|---|---|---|---|
 | 1 | CH-01 |  | 2 | 能解释核心概念 | planned |

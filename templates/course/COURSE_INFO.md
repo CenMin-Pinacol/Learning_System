@@ -11,6 +11,12 @@ file_title: ""             # <NN>-<课程名>-<YYYY-MM-DD>
 subject: ""
 status: draft
 skill_version: 0.1.0
+brief_status: draft        # draft | confirmed（COURSE_BRIEF 确认状态）
+baseline_status: pending   # pending | in_review | confirmed | declined（建课前现有水平评估与报告确认）
+baseline_confirmed: ""     # YYYY-MM-DD；用户确认/修改/补充评估报告后填写
+sample_status: pending     # pending | in_review | confirmed | waived
+sample_version: ""         # 已确认样章版本，如 v1
+sample_confirmed: ""       # YYYY-MM-DD
 learning_purpose: ""       # 应试 | 科研 | 兴趣 | 项目 | 工作（每门课单独问）
 exam_scope: []             # 应试课：考试章节/范围
 exam_format: ""            # 应试课：题型/形式/时长
@@ -29,6 +35,18 @@ target: ""
 - 若应试：考试范围、题型、时长、指定教材：
 - 与长期目标的关系：
 - 本课程不沿用其他课程的目的；以上由用户逐门确认。
+
+## 课程期望确认
+
+- 确认单：`COURSE_BRIEF.md`（`status: draft | confirmed`，确认日期：）
+- 现有水平评估：`Assessments/DIAGNOSTIC_TEST.md`（原始记录）+ `Assessments/BASELINE_ASSESSMENT_REPORT.md`（水平评估报告，用户确认/修改/补充）（`baseline_status: pending | in_review | confirmed | declined`）
+- 用户确认的期望与目的要点：
+
+## 样章确认
+
+- 记录：`SAMPLE_REVIEW.md`（`status: pending | in_review | confirmed | waived`）
+- 已确认样章版本：；确认日期：
+- 确认的体例要点：见 `SAMPLE_REVIEW.md`“最终确认的体例要点”
 
 ## 课程概述
 

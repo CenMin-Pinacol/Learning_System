@@ -246,7 +246,9 @@ updated: 2026-12-11
 
 课程目录与人类可读文件标题统一为 `<NN>-<课程名>-<YYYY-MM-DD>`（开始日期）；`id` 是稳定技术键，目录重命名时不改 `id`；`file_title` 记录人类可读标题。
 
-课程级与章节级辅助文件统一用 `type: course` 或 `type: chapter`，并用 `component` 区分：`info`、`objectives`、`syllabus`、`plan`、`source_map`、`outline`、`teaching_material`、`questions`、`exercises`、`review`、`diagnostic`、`final`。这样 `type` 保持有限枚举，组件仍可机器识别。
+课程级与章节级辅助文件统一用 `type: course` 或 `type: chapter`，并用 `component` 区分：`info`、`brief`、`baseline_report`、`sample_review`、`objectives`、`syllabus`、`plan`、`source_map`、`outline`、`teaching_material`、`questions`、`exercises`、`review`、`diagnostic`、`final`。这样 `type` 保持有限枚举，组件仍可机器识别。
+
+建课前必须按 `references/course-brief.md` 完成需求访谈并生成经用户确认的 `COURSE_BRIEF.md`；**确认学习目的之后、构建课程文件之前必须完成现有水平评估并生成《现有水平评估报告》交用户确认/修改/补充**（`references/diagnosis.md` §2.1；原始记录 `02_Courses/<course>/Assessments/DIAGNOSTIC_TEST.md`，报告 `02_Courses/<course>/Assessments/BASELINE_ASSESSMENT_REPORT.md`）；正式生成文稿前必须完成本课程样章确认（`workflows/sample-chapter.md`，记录在 `SAMPLE_REVIEW.md`）。
 
 ### 4.1 `COURSE_INFO.md`
 
@@ -262,6 +264,12 @@ start_date: 2026-12-11
 file_title: "01-有机化学-2026-12-11"
 subject: CHEM
 status: active
+brief_status: confirmed       # draft | confirmed（COURSE_BRIEF 确认状态）
+baseline_status: confirmed    # pending | in_review | confirmed | declined（水平评估与报告确认）
+baseline_confirmed: 2026-12-12  # 用户确认/修改/补充评估报告的日期
+sample_status: confirmed      # pending | in_review | confirmed | waived
+sample_version: "v1"          # 已确认样章版本，如 v1
+sample_confirmed: 2026-12-12  # 已确认样章日期 YYYY-MM-DD
 learning_purpose: "exam"        # exam | research | interest | project | work
 exam_scope: [CH-05, CH-06, CH-07, CH-08]
 exam_format: "闭卷；机理题+计算题+简答"
@@ -272,6 +280,79 @@ primary_source: TB-001
 target: "掌握有机反应机理的基础分析框架"
 ---
 ```
+
+### 4.1.1 `COURSE_BRIEF.md`
+
+`component: brief`；模板 `templates/course/COURSE_BRIEF.md`。建课访谈的期望与目的确认单；用户确认/修改前不得构建课程文件或生成文稿。
+
+```yaml
+---
+schema_version: 1
+id: COURSE-CHEM-2026-01-BRIEF
+type: course
+component: brief
+course: COURSE-CHEM-2026-01
+title: "有机化学 课程期望与目的确认单"
+status: confirmed          # draft | confirmed
+created: 2026-12-11
+updated: 2026-12-11
+confirmed: 2026-12-11      # 用户确认日期；未确认留空
+skill_version: 0.1.0
+sources: []
+---
+```
+
+正文至少包含：课程身份、学习目的与动机、范围与深度、基础与起点（含 0.1 现有水平评估结论与课程调整）、时间与节奏、产出物与阅读偏好、硬约束与个性化、推断与待确认项、用户确认与修改记录。需求访谈维度、题量与问题库见 `references/course-brief.md`。
+
+### 4.1.2 `Assessments/DIAGNOSTIC_TEST.md`
+
+建课前现有水平评估的**原始记录**；`kind: diagnostic`，模板 `templates/course/DIAGNOSTIC_TEST.md`。必须在确认学习目的之后、生成课程文件与文稿之前完成，包含档案对照、题目、用户作答、评分、条件、证据与初步结论；`COURSE_INFO.baseline_status` 与报告一致（`pending` / `in_review` / `confirmed` / `declined`）。不得在教材生成后再补做。自述盘点须先对照 `PROFILE.md` / `VALIDATION_REPORT.md` / `PREFERENCES.md` / `KNOWLEDGE_OVERVIEW.md` 与相关节点，只确认档案未提及或不确定的相关课程与水平，不重复询问已记录内容。原始记录不等于最终基线——最终基线以用户确认/修改/补充后的 `BASELINE_ASSESSMENT_REPORT.md` 为准。
+
+### 4.1.3 `Assessments/BASELINE_ASSESSMENT_REPORT.md`
+
+`component: baseline_report`，模板 `templates/course/BASELINE_ASSESSMENT_REPORT.md`。由 `DIAGNOSTIC_TEST.md` 的作答/评分汇总形成，供用户**确认、修改与补充**；必须包含：评估概况、局限性与不确定性（抽样有限、单次表现、自评偏差、条件影响；结论仅 `provisional`）、自述 vs 实测、分项暂定结果、已具备/生疏/缺口/未评估、建议起点与课程调整草案、用户确认/修改/补充记录、确认后的最终基线。
+
+```yaml
+---
+schema_version: 1
+id: COURSE-CHEM-2026-01-BASELINE
+type: course
+component: baseline_report
+course: COURSE-CHEM-2026-01
+title: "现有水平评估报告"
+status: confirmed          # draft | confirmed | declined
+created: 2026-12-11
+updated: 2026-12-12
+confirmed: 2026-12-12     # 用户确认/修改/补充日期
+skill_version: 0.1.0
+sources: []
+---
+```
+
+规则：报告 `status: confirmed`（或 `declined` 含保守假设）前，不得作为最终基线用于建课或生成文稿；确认后同步 `COURSE_BRIEF.md`、`LEARNING_PLAN.md`、`SYLLABUS.md`，并把用户补充/纠正回写 `PROFILE.md`（教育背景/学科基础表/关键陈述 CL-*）与 `VALIDATION_REPORT.md`（推断/纠正/诊断记录）并记日志。
+
+### 4.1.4 `SAMPLE_REVIEW.md`
+
+`component: sample_review`；模板 `templates/course/SAMPLE_REVIEW.md`。记录每门课样章版本、用户反馈与最终确认的体例要点；`COURSE_INFO.sample_status` / `sample_version` / `sample_confirmed` 与之一致。
+
+```yaml
+---
+schema_version: 1
+id: COURSE-CHEM-2026-01-SAMPLE
+type: course
+component: sample_review
+course: COURSE-CHEM-2026-01
+status: confirmed          # in_review | confirmed | waived
+confirmed_version: v1      # 已确认样章版本；waived 留空
+confirmed: 2026-12-12
+created: 2026-12-12
+updated: 2026-12-12
+skill_version: 0.1.0
+sources: []
+---
+```
+
+正文：选章与理由、版本记录（版本 / 日期 / 文件 / 用户反馈 / 修改要点 / 结论）、最终确认的体例要点、用户确认（日期 / 原话要点 / 是否豁免）、未解决项。
 
 ### 4.2 `SYLLABUS.md`
 
@@ -336,7 +417,7 @@ course: COURSE-CHEM-2026-01
 chapter: CH-03
 kind: chapter
 conditions: closed-book
-result: partial                # pending | pass | partial | fail
+result: partial                # pending | pass | partial | fail | declined
 evidence: [EV-20261211-02]
 ---
 ```
@@ -409,7 +490,8 @@ period: 2026-12-11
 
 - `<NN>-<课程名>-<YYYY-MM-DD>` 与课程目录/`file_title` 一致。
 - `v1/`、`v2/` 为版本文件夹；每次实质修订新建版本，不覆盖旧版本。
-- 文件统一命名：`<file_title>[_<章节|范围>]_<用途>_v<NN>.<ext>`（用途如 `教材`、`考点梳理`、`自测题`、`答案与解析`）；HTML 阅读版放同版本 `HTML/`，`index.html` 采用统一版式（见 `references/teaching.md`）。
+- 文件统一命名：`<file_title>[_<章节|范围>]_<用途>_v<NN>.<ext>`（用途如 `教材`、`考点梳理`、`自测题`、`答案与解析`；样章用途为 `样章大纲`、`试读本`、`总结稿`）；HTML 阅读版放同版本 `HTML/`，`index.html` 采用统一版式（见 `references/teaching.md`）。
+- **样章（正式文稿前置门）**：每门课正式生成文稿前，按 `workflows/sample-chapter.md` 在 `04_Generated_Materials/<课程>/<vNN>/` 产出样章三件套：`<file_title>_样章大纲_v<NN>.md`、`<file_title>_CH-xx_试读本_v<NN>.md`（中间 1–2 章，可按章分文件或 `_CH-xx-yy_` 合并）、`<file_title>_总结稿_v<NN>.md`。样章与正式文稿共用版本序列，每次迭代新建版本不覆盖；用户确认后正式文稿使用后续新版本。`MANIFEST.md` 备注标 `样章（待确认）` / `样章（已确认）`。
 - 可选单文件导出：`<file_title>_全课程合订_v<NN>.html`（自包含合订本，见 `references/teaching.md`），同样登记 `MANIFEST.md`。
 - 同一版本内按类型建子目录（如 `HTML/`），但不得把生成物直接放在 `04_Generated_Materials/` 根目录或课程目录。
 - `04_Generated_Materials/MANIFEST.md` 统一登记路径、课程、版本、来源、生成日期、Skill 版本。

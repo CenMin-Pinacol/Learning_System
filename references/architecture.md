@@ -71,7 +71,8 @@ Skill 的发现与加载由各 Agent 平台的 skill 机制决定；本包只依
 
 - `<NN>-<课程名>-<YYYY-MM-DD>`：与课程目录/文件标题一致，例如 `01-高分子导论-2026-12-13`。
 - `<vNN>`：版本文件夹，`v1`、`v2`……；每次实质修订新建版本，不覆盖旧版本。
-- 文件命名：`<file_title>_<用途>_v<NN>`（用途：`教材` / `自测题` / `答案与解析` 等）；同一版本内按类型建子目录（`HTML/`、`assets/`）。
+- 文件命名：`<file_title>[_<章节|范围>]_<用途>_v<NN>`（用途：`教材` / `考点梳理` / `自测题` / `答案与解析`；样章用途：`样章大纲` / `试读本` / `总结稿`）；同一版本内按类型建子目录（`HTML/`、`assets/`）。
+- 样章（正式文稿前置门）：每门课正式生成文稿前先产出样章（样章大纲 + 中间 1–2 章试读本 + 总结稿），与正式文稿共用 `vN/` 序列且不覆盖旧版；在 `MANIFEST.md` 备注 `样章（待确认）` / `样章（已确认）`；用户确认后才另起新版本生成正式全量文稿。
 - `HTML/index.html` 采用统一阅读包版式（课程名称 → 参考教材 → 知识图谱 → 最新文档 → 学习目的 → 来源标记等杂物；旧版本列表在底部；主题色用 CSS 变量，模板见 `templates/materials/`）。
 - `04_Generated_Materials/MANIFEST.md` 在根目录统一登记：路径、课程、版本、来源、生成日期、Skill 版本。
 - 生成物不是课程正文：课程正文仍在 `02_Courses/`；生成物引用课程/节点，不复制成第二份主副本。
@@ -92,11 +93,23 @@ Skill 的发现与加载由各 Agent 平台的 skill 机制决定；本包只依
     → 05_System_Logs/initialization.log.md
 
 建课
-  源资料目录/索引
+  课程名/学科 + 学习目的
+    → 现有水平评估（references/diagnosis.md；02_Courses/<course>/Assessments/DIAGNOSTIC_TEST.md）
+    → 《现有水平评估报告》（Assessments/BASELINE_ASSESSMENT_REPORT.md）→ 用户确认/修改/补充
+    → 建课需求访谈（references/course-brief.md）
+    → 02_Courses/<course>/COURSE_BRIEF.md（用户确认/修改，含已确认评估报告结论与起点调整）
+    → 源资料目录/索引
     → 02_Courses/<course>/Sources/TEXTBOOK_MAP.md
-    → 02_Courses/<course>/SYLLABUS.md / LEARNING_PLAN.md
+    → 02_Courses/<course>/SYLLABUS.md / LEARNING_PLAN.md（体现评估结论）
     → 01_Knowledge/<subject>/<node>.md（只建缺的）
     → 05_System_Logs/update.log.md
+
+文稿（每门课）
+  COURSE_BRIEF + SYLLABUS + 来源映射 + 用户阅读偏好
+    → workflows/sample-chapter.md
+    → 04_Generated_Materials/<course>/<vN>/ 样章（样章大纲 + 中间 1–2 章试读本 + 总结稿）
+    → 用户阅读：不满意迭代新版本 / 明确确认 → 02_Courses/<course>/SAMPLE_REVIEW.md
+    → 正式文稿（后续新版本，沿用已确认体例要点）
 
 教学
   00 + 02 + 01 + 03 最近记录
@@ -151,11 +164,14 @@ Skill 的发现与加载由各 Agent 平台的 skill 机制决定；本包只依
 ## 8. 相关文件
 
 - `references/data-model.md`：字段、ID、证据、日志
-- `references/quality-gates.md`：不编造、版权、隐私、注入
+- `references/course-brief.md`：建课需求访谈协议与 `COURSE_BRIEF` 期望确认单
+- `references/diagnosis.md`：建课前现有水平评估与教学诊断
+- `references/quality-gates.md`：不编造、版权、隐私、注入、建课与文稿生成门
 - `workflows/bootstrap.md`：创建工作区
 - `workflows/initialization.md`：建立档案
 - `workflows/course-setup.md`：建课
 - `workflows/textbook-survey.md`：多本候选教材的速览对比与选书
+- `workflows/sample-chapter.md`：每门课正式文稿前的样章与阅读风格确认
 - `workflows/learning-session.md`：教学
 - `workflows/chapter-review.md`：评估
 - `workflows/course-review.md`：课程总结
