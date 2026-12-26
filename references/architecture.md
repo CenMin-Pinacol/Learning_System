@@ -4,7 +4,7 @@
 
 **Skill 包**（本目录）：可复制、可发布、可迁移的通用能力。
 
-- 只含协议、schema、工作流、模板、合成示例。
+- 只含协议、schema、工作流、可选能力模块（`capabilities/`）、模板、合成示例。
 - 不含任何真实学习者档案、教材路径、会话记录。
 - 对用户数据只读；不把工作区内容写回 skill 目录。
 
@@ -74,7 +74,7 @@ Skill 的发现与加载由各 Agent 平台的 skill 机制决定；本包只依
 - 文件命名：`<file_title>[_<章节|范围>]_<用途>_v<NN>`（用途：`教材` / `考点梳理` / `自测题` / `答案与解析`；样章用途：`样章大纲` / `试读本` / `总结稿`）；同一版本内按类型建子目录（`HTML/`、`assets/`）。
 - 样章（正式文稿前置门）：每门课正式生成文稿前先产出样章（样章大纲 + 中间 1–2 章试读本 + 总结稿）及同版本双栏 HTML 样章页，与正式文稿共用 `vN/` 序列且不覆盖旧版；在 `MANIFEST.md` 备注 `样章（待确认）` / `样章（已确认）`；用户确认后才另起新版本生成正式全量文稿。
 - `HTML/index.html` 采用统一阅读包版式（模板 `templates/materials/INDEX.html`）：课程名称 → 参考教材 → 知识图谱 → 最新文档 → 旧版本 → 学习目的 → 来源标记等杂物；主题色用 CSS 变量。
-- **每本书的 HTML 内容页**（教材 / 试读本 / 考点梳理 / 自测题 / 答案与解析）必须用 `templates/materials/BOOK_PAGE.html` 生成双侧边栏版并共用 `reader.css`、`reader.js`；Index 用 `INDEX.html`；图片放同版本 `assets/`。版式、正文顺序与交付前交互回归见 `references/teaching.md` §11。
+- **每本书的 HTML 内容页**（教材 / 试读本 / 考点梳理 / 自测题 / 答案与解析）必须用 `templates/materials/BOOK_PAGE.html` 生成双侧边栏版并共用 `reader.css`、`reader.js`；Index 用 `INDEX.html`；图片放同版本 `assets/`。正文体例见 `capabilities/textbook/README.md`；双栏结构、Index 与交互回归见 `capabilities/html-reader/README.md`。
 - `04_Generated_Materials/MANIFEST.md` 在根目录统一登记：路径、课程、版本、来源、生成日期、Skill 版本。
 - 生成物不是课程正文：课程正文仍在 `02_Courses/`；生成物引用课程/节点，不复制成第二份主副本。
 
@@ -167,7 +167,8 @@ Skill 的发现与加载由各 Agent 平台的 skill 机制决定；本包只依
 - `references/data-model.md`：字段、ID、证据、日志
 - `references/course-brief.md`：建课需求访谈协议与 `COURSE_BRIEF` 期望确认单
 - `references/diagnosis.md`：建课前现有水平评估与教学诊断
-- `references/teaching.md`：教学模式、教材体例、深度教材基线、插图与双栏 HTML 阅读页规范
+- `references/teaching.md`：核心教学协议（教学模式、提问、讲解、检查、错误处理、会话收尾）
+- `capabilities/README.md`：按需加载的输出能力索引（教材、HTML 阅读页、样章审阅、文献导读、插图公式、习题）
 - `references/quality-gates.md`：不编造、版权、隐私、注入、建课与文稿生成门
 - `workflows/bootstrap.md`：创建工作区
 - `workflows/initialization.md`：建立档案

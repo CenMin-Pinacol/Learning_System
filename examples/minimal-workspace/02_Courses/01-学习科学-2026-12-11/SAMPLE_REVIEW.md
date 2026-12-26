@@ -54,4 +54,4 @@ sources: []
 
 ## 未解决 / 后续观察
 
-- 若后续导出阅读包，按 `references/teaching.md` §11.4 生成双栏 HTML 并做交互回归；示例未包含 HTML 输出。
+- 若后续导出阅读包，按 `capabilities/html-reader/README.md` 生成双栏 HTML 并做交互回归；示例未包含 HTML 输出。

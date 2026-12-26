@@ -10,7 +10,7 @@
 
 - `COURSE_BRIEF.md` 已生成并由用户确认（`COURSE_INFO.brief_status: confirmed`），且建课前现有水平评估报告已完成并经用户确认/修改/补充或记录 `declined`（`COURSE_INFO.baseline_status: confirmed | declined`，见 `Assessments/BASELINE_ASSESSMENT_REPORT.md`）。
 - 已读 `COURSE_INFO.md`、`SYLLABUS.md`、`LEARNING_OBJECTIVES.md`、`LEARNING_PLAN.md`、`Sources/TEXTBOOK_MAP.md`、`00_Learner/PREFERENCES.md`、`COURSE_BRIEF.md`。
-- 已读 `references/teaching.md`（教材体例与图号规范）与 `templates/materials/`（如需 HTML）。
+- 已读 `references/teaching.md`（核心教学协议）、`capabilities/textbook/README.md`（教材体例）、`capabilities/figures-formulas/README.md`（图号/插图规范）与 `capabilities/html-reader/README.md`（如需 HTML）。
 - 课程大纲（`SYLLABUS.md` + 各章 `OUTLINE.md`）已就绪；若只有草稿，可先补足各章信息再出样章大纲。
 
 ## 硬规则
@@ -18,12 +18,12 @@
 1. **未确认样章，不得正式生成全量文稿。** 不得跳过本流程直接生成各章教材/自测题/答案/阅读包。
 2. **样章三件套缺一不可**：
    - **样章大纲**：每一章都有简介（核心问题 / 主要内容 / 学完能做到）+ 章节间的联系（前置、承接、跨章呼应）。
-   - **试读本**：**中间某一两章**的完整正文样稿（1–2 章；不是提纲、不是缩水版），按 `references/teaching.md` §11 的教材体例写（正文顺序、章末复习、`<details class="answer">` 答案折叠、深度课程 §11.2 与 7 问自查均见该节）。
+   - **试读本**：**中间某一两章**的完整正文样稿（1–2 章；不是提纲、不是缩水版），按 `capabilities/textbook/README.md` 与课程内容约定写（深度课程按 `capabilities/textbook/deep-textbook.md` 或课程选定的示例配置，如 `capabilities/textbook/presets/chem-bio-deep.md`；正文顺序、章末复习、`<details class="answer">` 答案折叠与自查见对应文档）。
    - **总结稿**：正式材料中“总结”的写法与详略示范（见步骤 2）。
 3. **每门课单独做样章与确认**；不得沿用其他课程的风格确认直接生成。
 4. **用户不满意就迭代**：按反馈修改并新建样章版本，反复提交，直到用户**明确确认**（“可以 / 按这个生成 / 确认”）才进入正式生成；不得把“看过了 / 还行”当成确认。
 5. **版本只增不覆盖**：样章与正式文稿共用课程版本序列 `<vNN>`；每次修改新建下一版本；正式文稿使用确认后尚未使用的新版本号。
-6. **样章 HTML 也必须双栏**：样章大纲 / 试读本 / 总结稿各生成一个 HTML 内容页，按 `references/teaching.md` §11.4 使用 `BOOK_PAGE.html` + `reader.css` + `reader.js`（入口用 `INDEX.html`），并完成 §11.4 交互回归；缺任一侧栏或回归失败不得提交用户审核。
+6. **样章 HTML 也必须双栏**：样章大纲 / 试读本 / 总结稿各生成一个 HTML 内容页，按 `capabilities/html-reader/README.md` 使用 `BOOK_PAGE.html` + `reader.css` + `reader.js`（入口用 `INDEX.html`），并完成该能力 §7 交互回归；缺任一侧栏或回归失败不得提交用户审核。
 
 ## 步骤
 
@@ -43,11 +43,11 @@
 | 文件 | 用途 | 必含内容 |
 |---|---|---|
 | `<file_title>_样章大纲_v<NN>.md` | `样章大纲` | 课程定位/主线（2–4 句）→ 逐章列表：`CH-NN 标题` + **本章简介**（2–4 句：核心问题、主要内容、学完能做到什么）+ **章节联系**（前置是什么、承接上一章什么、为下一章/后续哪章铺垫、跨章呼应）；建议标明“本章来源教材章节 + 预计会话数”。最后用一段话总述课程叙事主线。 |
-| `<file_title>_CH-xx_试读本_v<NN>.md` | `试读本` | 选定的中间章完整正文（1–2 章则每章一份，或合并为 `_CH-xx-yy_试读本_v<NN>.md`）。严格按 `references/teaching.md` §11 教材体例（正文顺序、章末复习含本章略去内容与 `<details class="answer">` 答案折叠、深度课程 §11.2 与 7 问自查）；体现正式文稿的文风、详略、公式与图示密度、术语中英、来源标注方式；不得省略成提纲，也不得编造页码/来源。 |
+| `<file_title>_CH-xx_试读本_v<NN>.md` | `试读本` | 选定的中间章完整正文（1–2 章则每章一份，或合并为 `_CH-xx-yy_试读本_v<NN>.md`）。严格按 `capabilities/textbook/README.md` 教材体例与课程内容约定（深度课程按 `capabilities/textbook/deep-textbook.md` 或选定示例配置）；体现正式文稿的文风、详略、公式与图示密度、术语中英、来源标注方式；不得省略成提纲，也不得编造页码/来源。 |
 | `<file_title>_总结稿_v<NN>.md` | `总结稿` | 总结写法与详略示范：样章章节的“一页总结”（3–5 条关键结论/公式/易错点 + 与前后章的联系）＋全课程/主线知识总结示范（按样章大纲的课程叙事浓缩成 5–8 条主线要点）。让用户确认总结的颗粒度、格式（要点/导图/清单）与语气。 |
 
-- 来源/图注：教材插图按原书位置标注（读不到就标 `unknown`，不猜）；AI 示意图标注“AI 绘制示意”；正文不堆来源标签，按 `teaching.md` 归并到图注/参考书目/章首说明。
-- **HTML 样章页（必须，三页均双栏）**：在同版本 `HTML/` 下按 `references/teaching.md` §11.4 生成样章大纲、试读本、总结稿三个 `BOOK_PAGE.html` 内容页（共用 `reader.css`、`reader.js`；入口 `index.html` 用 `templates/materials/INDEX.html`；图片放同版本 `assets/`，HTML 引用 `../assets/...`），完成 §11.4 无头浏览器交互回归后再提交。同时保证 Markdown 可直接阅读。
+- 来源/图注：教材插图按原书位置标注（读不到就标 `unknown`，不猜）；AI 示意图标注“AI 绘制示意”；正文不堆来源标签，按教材能力与文献导读规范归并到图注/参考书目/章首说明。
+- **HTML 样章页（必须，三页均双栏）**：在同版本 `HTML/` 下按 `capabilities/html-reader/README.md` 生成样章大纲、试读本、总结稿三个 `BOOK_PAGE.html` 内容页（共用 `reader.css`、`reader.js`；入口 `index.html` 用 `templates/materials/INDEX.html`；图片放同版本 `assets/`，HTML 引用 `../assets/...`），完成该能力 §7 无头浏览器交互回归后再提交。同时保证 Markdown 可直接阅读。
 - 登记 `04_Generated_Materials/MANIFEST.md`（备注：`样章（待确认）`）；在 `SAMPLE_REVIEW.md` 记下版本与文件清单；追加 `update.log.md`。
 
 ### 3. 呈现给用户并收集反馈
@@ -93,9 +93,9 @@
 
 ## 退出标准
 
-- 样章三件套齐全，试读本按教材体例（`teaching.md` §11：目录 → 参考书目与文献导读 → 知识概览含思维导图 → 主体 → 章末复习，含“本章略去内容与深入阅读”位于概念清单后、思考题/自测前；非提纲），大纲含每章简介与章节间联系，总结稿体现总结写法与详略。
+- 样章三件套齐全，试读本按教材能力（`capabilities/textbook/README.md` 与课程内容约定：目录 → 参考书目与文献导读 → 知识概览含思维导图 → 主体 → 章末复习，含“本章略去内容与深入阅读”位于概念清单后、思考题/自测前；非提纲），大纲含每章简介与章节间联系，总结稿体现总结写法与详略。
 - 试读本思考题/自测答案均用 `<details class="answer">` 折叠，HTML 中默认收起、展开后无原始 Markdown 语法。
-- 三个样章 HTML 内容页均按 `teaching.md` §11.4 使用 `BOOK_PAGE.html`（双侧边栏齐全）且交互回归通过（检查项见 §11.4）。
+- 三个样章 HTML 内容页均按 `capabilities/html-reader/README.md` 使用 `BOOK_PAGE.html`（双侧边栏齐全）且 §7 交互回归通过。
 - 用户明确确认（或书面豁免已记录）。
 - 确认的体例要点已落盘，后续正式生成可依据。
 - 确认前没有生成任何正式全量文稿；没有覆盖旧样章版本；没有编造来源/页码。
@@ -110,5 +110,5 @@
 | 用户要求大改/换风格 | 新建样章版本重做受影响文件；保留旧版本；记录反馈 |
 | 用户迟迟未反馈 | 停在本步骤，不自动进入正式生成；可提醒一次 |
 | 用户要求跳过样章 | 说明风险；争取快速过目；若用户明确书面豁免，按步骤 5 记录后生成 |
-| HTML 样章缺侧边栏 / 交互测试失败 / 答案未折叠 | 用 `BOOK_PAGE.html` 重建或修复（`details.answer` 须默认收起），按 §11.4 重测通过后再提交；不得提交残缺版 |
+| HTML 样章缺侧边栏 / 交互测试失败 / 答案未折叠 | 用 `BOOK_PAGE.html` 重建或修复（`details.answer` 须默认收起），按 `capabilities/html-reader/README.md` §7 重测通过后再提交；不得提交残缺版 |
 | 多门课连续建课 | 每门课分别走本流程；不复制上一门课的样章确认 |

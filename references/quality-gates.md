@@ -130,17 +130,14 @@
 - [ ] 正式文稿是否沿用 `SAMPLE_REVIEW.md` 已确认体例要点与 `COURSE_BRIEF.md` 阅读偏好？
 - [ ] 样章与正式文稿是否分处各自 `vN/` 版本、未覆盖，且已在 `MANIFEST.md` 与 `COURSE_INFO` 登记状态？
 
-### 书籍版式与双栏阅读页（教材 / 试读本 / 考点梳理 / 自测题 / 答案与解析）
+### 输出能力检查（按任务加载）
 
-> 完整规范与交互回归清单见 `references/teaching.md` §11；交付前逐项确认：
+> 工作流与门禁不变；以下检查清单归对应能力文档维护，生成对应产物时必须加载并执行：
 
-- [ ] 正文顺序为 **目录 → 参考书目与文献导读 → 知识概览（含思维导图）→ 主体 → 章末复习**，参考书目与文献导读在知识概览之前？
-- [ ] 每章/每部分有 1–2 篇经核验核心综述（含推荐理由、重点部分/图表、阅读提示与边界、原文索引；不转载全文）？
-- [ ] 章标题与一、二级节标题为简洁凝练的短语/词，无问句/陈述句大标题？
-- [ ] 章末含小结/Review、术语表（中英+缩写）、概念清单、**本章略去内容与深入阅读**（位于概念清单后、思考题/自测前，3–5 条并给出卷册/章节/小节/页码与深入阅读时机）、思考题、自测与解析；思考题/习题/自测题答案用 `<details class="answer">` 折叠（默认收起），HTML 展开后无原始 Markdown？
-- [ ] 图号统一 `图 <章>.<序号>`（章首思维导图/框架图 `图 <章>.0`，全册总览 `图 0.x`）；教材原图优先并标原书图号/卷册/页码/版权；AI 图标注“AI 绘制示意”；ChemDraw 等结构绘图已核对并注明？
-- [ ] 深度/科研课程按 `teaching.md` §11.2 执行（解释优先、完整推导/机制、连续叙述、实验技术 8 项、每个主要模块实质案例、三层分离），并完成 7 问自查且有记录（正文不能只是复习提纲）？
-- [ ] **每个 HTML 内容页均使用 `templates/materials/BOOK_PAGE.html`，同时具备左侧固定目录 `#toc-sidebar` 与右侧笔记批注栏 `#notes-sidebar`**；`#article` 只读（`contenteditable="false"`/`aria-readonly="true"`/`spellcheck="false"`）；与 `index.html` 共用同目录 `reader.css`、`reader.js`；未改约定 ID 或移除 MathJax？Index 用 `INDEX.html`（无侧边栏）？
-- [ ] 笔记系统能力符合 `teaching.md` §11.4（5 色高亮、批注线程与时间、普通笔记、跨块分段高亮与刷新恢复、删除不多行、localStorage、导出 Markdown、窄屏抽屉、打印隐藏）？
-- [ ] 交付前已按 `teaching.md` §11.4 用无头浏览器/自动化跑完交互回归并全部通过（目录层级与滚动高亮、`details`、图片、高亮/跨块/批注线程、刷新恢复 missing=0、删除前后块结构一致、正文只读、导出、返回 Index 链接）？缺任一侧栏或回归失败不得交付？
-- [ ] Index 按统一版式且入口指向双栏内容页；合订本（若生成）不替代分章双栏页？
+- [ ] 生成教材/讲义/阅读包时：按 `capabilities/textbook/README.md` 的交付检查清单逐项确认（正文体例与顺序、参考书目与文献导读、标题规则、章末各项含“本章略去内容与深入阅读”、`<details class="answer">` 折叠答案、参考书目位置等）；深度课程按课程选择的 `capabilities/textbook/deep-textbook.md` 或示例配置（如 `presets/chem-bio-deep.md`）执行并完成自查。
+- [ ] 文献导读按 `capabilities/reference-guide/README.md`：核心综述/经典文献的数量与类型由课程内容约定决定（例如化学生物学示例配置要求每章 1–2 篇核心综述，不是所有课程通用要求）；元数据核验后登记 `Sources/REFERENCE_MAP.md`；不转载全文。
+- [ ] 插图/公式按 `capabilities/figures-formulas/README.md` 与课程内容约定（密度、来源、工具、图号、图注、公式/符号/单位）；教材原图优先并标出处；AI 图标“AI 绘制示意”；ChemDraw 等工具为可选项而非全局强制。
+- [ ] 习题/自测按 `capabilities/exercises/README.md`：题答分离、答案折叠、来源/难度标注、按课程目标定义题型。
+- [ ] 生成 HTML 时按 `capabilities/html-reader/README.md`：每个 HTML 内容页必须使用 `templates/materials/BOOK_PAGE.html` 且左右双侧边栏齐全（`#toc-sidebar` + `#notes-sidebar`、`#article` 只读）；`HTML/index.html` 为必需入口（默认用 `templates/materials/INDEX.html`，允许用户自定义版式，但导航完整可达）；与 `index.html` 共用同目录 `reader.css`、`reader.js`；未改约定 ID 或移除 MathJax；交付前按该能力 §7 用无头浏览器跑完交互回归，缺任一侧栏或回归失败不得交付。
+- [ ] 合订本（若生成）按 `capabilities/html-reader/README.md`，且不替代分章双栏内容页。
+- [ ] 所有输出以 `COURSE_BRIEF.md` / `SAMPLE_REVIEW.md` 的课程内容约定为准；不得把某一课程的示例配置（如 `presets/chem-bio-deep.md` 中的实验技术 8 项、ChemDraw、每章核心综述等）当作其他课程的通用强制要求。

@@ -30,16 +30,16 @@
 按 `references/assessment.md`：
 
 - 目标 → 题目 → 证据类型 → 权重。
-- 覆盖概念、解释、应用；Level 3/4 目标加推导/迁移。
+- 覆盖概念、解释、应用等目标相关证据类型；Level 3/4 目标加推导/迁移等更独立证据。
 - 不出与目标无关的偏题。
 
 给用户看蓝图（可简短）：
 
 ```markdown
 本次覆盖：
-1. 解释 SN1/SN2 差异（explanation）
-2. 推导 rate law（derivation）
-3. 判断新反应机理（problem）
+1. 解释核心概念/方法差异（explanation）
+2. 完成关键推导/论证（derivation）
+3. 独立解决新问题（problem）
 ```
 
 ### 3. 出题与作答
@@ -67,7 +67,7 @@
   result: partial
   conditions: closed-book
   session_id: ASM-20261211-01
-  note: "机理正确；速率方程漏了稳态近似"
+  note: "推理基本正确；某一步条件/推导缺失"
 ```
 
 ### 6. 掌握度建议

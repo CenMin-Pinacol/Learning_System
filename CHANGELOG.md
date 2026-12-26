@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.1 — 2026-12-27
+
+- **核心教学协议与输出能力分离（工作流不变）**：新增 `capabilities/`（`README.md` 能力契约与加载规则 + `textbook`、`html-reader`、`sample-review`、`reference-guide`、`figures-formulas`、`exercises`）；将教材体例、深度教材基线、HTML 双栏阅读页/Index/合订本、样章规范、文献导读、插图公式、习题规则从核心 `SKILL.md`、`teaching.md`、`quality-gates.md` 中迁入对应能力文档；`references/teaching.md` 只保留核心教学互动协议（§2.1 全局提问规则与动态范围、§3 可选讲解单元、§4–§10 模式/复习/错误/来源/收尾）与能力索引。既有工作流步骤、顺序、门禁、状态字段全部不改。
+- **保留化学生物学现有能力**：将原深度教材基线、实验技术 8 项、ChemDraw/原图优先、每章核心综述、7 问自查等完整规范保留为 `capabilities/textbook/presets/chem-bio-deep.md` 示例配置（不自动套用其他课程）；`templates/materials/BOOK_PAGE.html`、`INDEX.html`、`reader.css`、`reader.js` 未改动；每个 HTML 内容页仍强制左右双侧边栏（左滚动目录+右笔记区），`HTML/index.html` 为必需入口且版式可由用户自定义。
+- **去单科化与课程级可选配置**：`diagnosis.md`/`workflows/course-setup.md`/`assessment.md`/`workflows/chapter-review.md`/`interview.md` 的单科示例与“文献/实验经历”措辞改为学科中立（不改评估/诊断规则）；修复 `assessment.md` 中 `Assessments/DIAGNOSTIC.md` → `DIAGNOSTIC_TEST.md`；`COURSE_BRIEF.md` 增加可选“插图规则/输出规则/内容体例约定”条目；`SAMPLE_REVIEW.md` 允许按课程增补维度；`data-model.md` 说明 `mastery.dimensions`、证据类型可按目标自定义，映射支持定理/篇章等非页码定位。
+- **质量门与文档同步**：`quality-gates.md` §13 的书籍/双栏检查改为引用各能力检查清单（核心质量门不变）；`SKILL.md` 规则 16/17/19/23、`README.md`、`INSTALL.md`、`references/{architecture,data-model,diagnosis,assessment,interview,teaching,quality-gates,source-intake}.md`、`workflows/{chapter-review,course-setup,learning-session,sample-chapter}.md`、`templates/course/{COURSE_BRIEF,SAMPLE_REVIEW,TEACHING_MATERIAL}.md`、`templates/workspace/MANIFEST.md` 与 `examples/minimal-workspace` 引用同步。
+- **验证**：工作流标题/步骤/门禁 diff 检查无逻辑变更；本地 Markdown 链接 0 断链；模板/示例 frontmatter YAML 正常；按 6 类场景（快速概念理解、数学课程、文学阅读、编程项目、化学生物学深度教材、纯阅读辅助/知识管理）核查能力路由与输出契约通过；最小示例与旧工作区兼容。
+
+
 ## 1.1.0 — 2026-12-26
 
 - **1.1.0 里程碑（书籍格式升级 + 一致性整理）**：阅读页升级为双栏模板（`BOOK_PAGE.html` + `reader.js`，左固定目录 + 右笔记批注栏）；章末新增“本章略去内容与深入阅读”；正文顺序、插图规范与深度教材写作基线固化；修复文档状态/时点矛盾并收敛重复规范到单一事实来源；最小示例补齐新流程文件与 v1 样章。未改变既有工作流步骤顺序与门禁逻辑。

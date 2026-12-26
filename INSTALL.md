@@ -1,6 +1,6 @@
 # Install — 跨平台安装说明
 
-`learning-system` 是一个纯 Markdown 的 Skill 文件夹：一个 `SKILL.md`（frontmatter 仅 `name` + `description`）加 `references/`、`workflows/`、`templates/`、`examples/`。没有运行时依赖、后台服务或专有 API。
+`learning-system` 是一个纯 Markdown 的 Skill 文件夹：一个 `SKILL.md`（frontmatter 仅 `name` + `description`）加 `references/`、`workflows/`、`capabilities/`、`templates/`、`examples/`。没有运行时依赖、后台服务或专有 API。
 
 ## 1. 安装前置检查
 

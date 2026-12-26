@@ -189,7 +189,7 @@ mastery:
       conditions: closed-book
       session_id: SES-20261211-01
       date: 2026-12-11
-      note: "能解释 SN1/SN2 差异；速率方程推导仍需提示"
+      note: "能解释核心概念差异；关键步骤仍需提示"
 misconceptions: []
 created: 2026-12-11
 updated: 2026-12-11
@@ -224,7 +224,7 @@ updated: 2026-12-11
 - 单次优秀表现只标 `provisional`；可作为证据，但不单独升级。
 - `stale_after` 到期只标记“需复验”，不自动降级；降级需要新的失败证据。
 - 用户争议时 `disputed: true`，冻结自动更新。
-- `dimensions` 可选；有则必须列出维度差距，不用一个总分掩盖短板。
+- `dimensions` 可选；有则必须列出维度差距，不用一个总分掩盖短板。维度键仅为示例（如 concept/explanation/derivation/problem_solving/transfer），可按课程学习目标自定义（如 analysis/argumentation/close_reading/proof/design 等），不强制统一模板。
 
 ### 3.2 证据类型
 
@@ -237,6 +237,8 @@ updated: 2026-12-11
 | `problem` | 独立解题 | 未见过的常规题 |
 | `transfer` | 迁移到新情境 | 新领域应用、反例 |
 | `project` | 综合项目 | 小项目、作品 |
+
+> 上表为内置常用证据类型示例；可按学习目标扩展自定义 `type` 字符串（保留 `evidence_id`/`result`/`conditions`/`session_id` 等结构即可），不强制预先枚举所有学科类型。
 
 `conditions`：`closed-book`、`open-book`、`hints`、`timed`、`untimed`；可组合，如 `closed-book, timed`。
 
@@ -371,6 +373,7 @@ sources: []
 规则：
 
 - 印刷页与 PDF 页分开；不知道写 `unknown`。
+- 非页码材料可在“章节/定位”中写小节、定理/定义/例题编号、篇章/行号、版本/译者、DOI/URL 等定位；不强制只以页码定位。
 - 两本教材指定 primary/secondary；冲突在 `SYLLABUS.md` 标注。
 - 不把 AI 生成解释标成原文。
 - 多本候选教材的选书速览对比可记录在 `Sources/TEXTBOOK_SURVEY.md`（可选；`component: source_map`，模板 `templates/course/TEXTBOOK_SURVEY.md`）。
@@ -493,9 +496,9 @@ period: 2026-12-11
 - `<NN>-<课程名>-<YYYY-MM-DD>` 与课程目录/`file_title` 一致。
 - `v1/`、`v2/` 为版本文件夹；每次实质修订新建版本，不覆盖旧版本。
 - 文件统一命名：`<file_title>[_<章节|范围>]_<用途>_v<NN>.<ext>`（用途如 `教材`、`考点梳理`、`自测题`、`答案与解析`；样章用途为 `样章大纲`、`试读本`、`总结稿`）；HTML 阅读版放同版本 `HTML/`。
-- **HTML 阅读包**：`index.html` 用统一版式（模板 `templates/materials/INDEX.html`，不需要侧边栏）；每个书籍内容页（教材/试读本/考点梳理/自测题/答案与解析）必须用 `templates/materials/BOOK_PAGE.html` 生成双侧边栏版，并与 `index.html` 共用同目录 `reader.css`、`reader.js`；图片放同版本 `assets/`。正文体例、双栏结构、交互回归与交付规范见 `references/teaching.md` §11。
+- **HTML 阅读包**：`index.html` 用统一版式（模板 `templates/materials/INDEX.html`，不需要侧边栏）；每个书籍内容页（教材/试读本/考点梳理/自测题/答案与解析）必须用 `templates/materials/BOOK_PAGE.html` 生成双侧边栏版，并与 `index.html` 共用同目录 `reader.css`、`reader.js`；图片放同版本 `assets/`。正文体例见 `capabilities/textbook/README.md`；双栏结构、Index 与交互回归见 `capabilities/html-reader/README.md`。
 - **样章（正式文稿前置门）**：每门课正式生成文稿前，按 `workflows/sample-chapter.md` 在 `04_Generated_Materials/<课程>/<vNN>/` 产出样章三件套：`<file_title>_样章大纲_v<NN>.md`、`<file_title>_CH-xx_试读本_v<NN>.md`（中间 1–2 章，可按章分文件或 `_CH-xx-yy_` 合并）、`<file_title>_总结稿_v<NN>.md`，并在同版本 `HTML/` 生成三份双栏样章内容页与 `index.html`。样章与正式文稿共用版本序列，每次迭代新建版本不覆盖；用户确认后正式文稿使用后续新版本。`MANIFEST.md` 备注标 `样章（待确认）` / `样章（已确认）`。
-- 可选单文件导出：`<file_title>_全课程合订_v<NN>.html`（自包含合订本，见 `references/teaching.md` §11.8），不替代分章双栏内容页，同样登记 `MANIFEST.md`。
+- 可选单文件导出：`<file_title>_全课程合订_v<NN>.html`（自包含合订本，见 `capabilities/html-reader/README.md`），不替代分章双栏内容页，同样登记 `MANIFEST.md`。
 - 同一版本内按类型建子目录（如 `HTML/`、`assets/`），但不得把生成物直接放在 `04_Generated_Materials/` 根目录或课程目录。
 - `04_Generated_Materials/MANIFEST.md` 统一登记路径、课程、版本、来源、生成日期、Skill 版本。
 - 生成物引用课程/知识节点，不复制成第二份课程正文。

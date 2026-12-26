@@ -15,8 +15,9 @@ description: "通用个人学习系统：初始化学习者档案与知识诊断
 - 若未给出（例如只有正文被注入上下文），以本 `SKILL.md` 所在目录为基目录；
 - 所有资源用相对路径引用，不写死任何平台或本机的绝对路径。
 
-- `references/`：稳定协议（架构、数据模型、建课访谈、初始化访谈、诊断、教学、评估、更新、资料接入、质量门）
+- `references/`：稳定核心协议（架构、数据模型、建课访谈、初始化访谈、诊断、教学、评估、更新、资料接入、质量门）
 - `workflows/`：一次任务的步骤（bootstrap、initialization、course-setup、textbook-survey、sample-chapter、learning-session、chapter-review、course-review、maintenance）
+- `capabilities/`：按需加载的任务能力与输出规范（textbook、html-reader、sample-review、reference-guide、figures-formulas、exercises）；纯教学/讨论不加载
 - `templates/`：可复制模板（`templates/materials/` 含阅读包 `INDEX.html`、书籍双栏内容页 `BOOK_PAGE.html`、`reader.css`、`reader.js`、`bundle.css`）
 - `examples/minimal-workspace/`：全虚构示例
 
@@ -39,14 +40,14 @@ description: "通用个人学习系统：初始化学习者档案与知识诊断
 13. **每门课确认课程名/学科后，必须询问该课程的学习目的**（应试/科研/兴趣/项目/工作）与范围；不得把一门课的目的套用到另一门课。
 14. 课程目录与人类可读文件标题使用 `<NN>-<课程名>-<YYYY-MM-DD>`（开始日期）；技术 ID 另行保留，不替代人类可读标题。
 15. 所有生成物统一放在 `04_Generated_Materials/<NN>-<课程名>-<YYYY-MM-DD>/<vNN>/`；不同版本用 `v1/`、`v2/` 分开，不覆盖旧版本，不散落在 04 根目录或课程目录。文件统一命名 `<file_title>[_<章节|范围>]_<用途>_v<NN>.<ext>`（用途：`教材` / `考点梳理` / `自测题` / `答案与解析`；样章：`样章大纲` / `试读本` / `总结稿` 等；如 `..._CH-05_教材_v5.md`）；重点章节每章独立一份教材、自测题、答案与解析。
-16. 教材（讲述材料）按教材体例（细则见 `references/teaching.md` §11）：正文顺序固定为**目录（超链接锚点）→ 参考书目与文献导读 → 知识概览（含思维导图）→ 主体 → 章末复习**。主体按需求重组教材，含必要图示：**图号统一为 `图 <章>.<序号>`**（章首思维导图/框架图用 `图 <章>.0`，全册/全课程总览用 `图 0.x`），**教材原图优先摘录**并在出处写原书图号、卷册与页码，其次 AI 示意图标注“AI 绘制示意”，结构式/反应式必要时用 ChemDraw 等绘制并核对；章标题与一、二级节标题只用简洁凝练的短语或词，不得用问句/陈述句直接作大标题。章末复习含本章小结/Review、术语表、概念清单、**本章略去内容与深入阅读**（位于概念清单后、思考题/自测前）、思考题、自测与解析；**思考题/习题/自测题答案用 `<details class="answer">` 折叠，默认收起**。深度/科研课程按 `teaching.md` §11.2 深度教材基线与 7 问自查执行。来源标记说明、学习目的、考试信息、使用说明、旧版本等元信息放阅读包 `HTML/index.html`，不在教材正文开头重复；不写“本册怎么读”等与知识无关的冗长内容。
-17. 阅读包 `HTML/index.html`（模板 `templates/materials/INDEX.html`）作为全部子教材入口，统一版式自上而下：**课程名称 → 参考教材 → 知识图谱 → 最新文档 → 旧版本 → 学习目的 → 来源标记等杂物**（考试信息、使用说明）。最新文档按章节分组：每组含该章 教材/考点梳理 + 自测题 + 答案与解析 的入口，入口下方写**该章知识总结**（不是文档结构说明）；旧版本以列表紧随最新文档之后；主题配色等参数用 CSS 变量，可按课程/教材修改（默认蓝色）。Index 本身不需要侧边栏；每个内容页按规则 23 生成双栏版，并与 `index.html` 共用同目录 `reader.css`、`reader.js`。
+16. 教材/讲述材料等输出按课程内容约定（`COURSE_BRIEF.md` / `SAMPLE_REVIEW.md`）与 `capabilities/textbook/README.md` 执行：默认体例、深度教材基线与交付检查见该能力及其子文档；具体课程可采用不同体例/深度模式（例如 `capabilities/textbook/presets/chem-bio-deep.md` 是化学生物学深度教材的示例配置，不自动套用到所有课程）。不得把某一学科的内容要求当作所有课程的通用要求。
+17. 阅读包 `HTML/index.html` 是每个生成版本的必需入口（模板 `templates/materials/INDEX.html`），版式/主题可按 `capabilities/html-reader/README.md` 生成并允许用户自定义；Index 默认不含左右侧边栏，但必须导航到全部最新文档、旧版本（若有）、参考教材/学习目的/来源说明等；最新文档按章节分组、每组含该章知识总结与教材/考点梳理、自测题、答案与解析入口。每个内容页按规则 23 生成双栏版，并与 `index.html` 共用同目录 `reader.css`、`reader.js`。
 18. 一门课有多本候选教材且不确定以哪本为蓝本时，先按 `workflows/textbook-survey.md` 做**速览对比**（每本只读目录/前言/1 个样章/习题/版面，不整本读），给出推荐（主/辅教材 + 理由 + 风险）由用户轻确认（同意 / 换一本 / “你定”）后再定 `primary_source`；应试课以考纲/老师指定教材为优先；用户明确说“你定”时可按推荐直接推进并记录授权。
-19. 可选导出**全课程合订本** `<file_title>_全课程合订_v<NN>.html`：保留分章文件与 `HTML/index.html` 不变，合订本为单文件自包含（内嵌 CSS/图片/MathJax、页内锚点）；结构为封面/参考教材/知识图谱/总目录 → 各章教材（或考点梳理）→ 每章紧跟该章自测题（每题答案用 `<details>` 折叠在题后，默认收起、点击展开）→ 末尾附录（学习目的、来源标记等）；登记 `MANIFEST.md`；规范见 `references/teaching.md`、样式见 `templates/materials/bundle.css`。
+19. 可选导出**全课程合订本** `<file_title>_全课程合订_v<NN>.html`：结构、自包含、页内锚点、答案折叠与登记要求见 `capabilities/html-reader/README.md`；合订本不替代分章双栏内容页。
 20. **建课需求深度访谈与确认单（硬门）**：每门课必须按 `references/course-brief.md` 完成多维度建课访谈——至少 7 个维度、累计不少于 12 题、开放题不少于 5 题；先开放题后用选项题收敛，选项题只是辅助，不得只问 3–4 个选择题就建课/生成。平台的结构化选项工具容量有限（常见单次 1–4 题、2–4 选项），不得据此截断访谈。访谈后必须生成《课程期望与目的确认单》`02_Courses/<course>/COURSE_BRIEF.md` 交用户确认/修改；用户确认（或明确授权）前不得进入课程文件构建与文稿生成。
-21. **样章前置门（每门课必做，硬门）**：每门课正式生成任何文稿（教材 / 考点梳理 / 自测题 / 答案与解析 / 阅读包 / 合订本）之前，必须先按 `workflows/sample-chapter.md` 产出**样章**供用户阅读确认：① **样章大纲**（每一章简介 + 章节间联系 + 课程主线）；② **试读本**（中间某一两章的完整正文，按教材体例）；③ **总结稿**（总结写法与详略示范）。用户不满意就按反馈迭代新版本，如此反复直到用户明确确认；确认前不得生成正式全量文稿。每门课单独确认，不沿用其他课程样章；样章与正式文稿共用 `vN` 版本序列且不覆盖旧版。用户书面豁免时按 `workflows/sample-chapter.md` 步骤 5 记录（`SAMPLE_REVIEW.md` `status: waived`、`COURSE_INFO.sample_status: waived`）后方可正式生成；默认不豁免。
-22. **建课前现有水平评估与报告确认（硬门，紧接学习目的确认之后）**：确认课程名/学科与学习目的之后、构建任何课程文件（`SYLLABUS` / `LEARNING_PLAN` / 章节 `OUTLINE` / 知识节点）或生成任何文稿之前，必须按 `references/diagnosis.md` 完成现有水平评估：**先读取并复用个人档案**（`00_Learner/PROFILE.md` 教育背景/学科基础/关键陈述、`VALIDATION_REPORT.md`、`PREFERENCES.md`、`KNOWLEDGE_OVERVIEW.md`、相关节点）——自述盘点先复述档案已有的相关基础，**只确认档案未提及或不确定的相关课程与水平**（如档案已记录化学基础但未记录生物/生化），不重复问已知项；再基于缺口做自述盘点 + 实际诊断题作答（闭卷，通常 5–10 题，覆盖关键前置与课程入口核心概念，开放解释题+应用题为主）+ 评分归因；原始记录写入 `02_Courses/<course>/Assessments/DIAGNOSTIC_TEST.md`。**水平评估是抽样、单次、条件化的，必然片面且有局限**：必须生成《现有水平评估报告》`02_Courses/<course>/Assessments/BASELINE_ASSESSMENT_REPORT.md`（含评估范围、证据、局限性与不确定性、暂定结论、课程调整草案），交用户**确认/修改/补充**，循环至用户明确确认（或记录 `declined`）；报告确认前不得作为最终基线进入建课/文稿。确认后把结论（已具备可跳过/压缩、前置缺口、建议起点、范围/深度/会话调整、用户补充）写入 `COURSE_BRIEF.md`、`LEARNING_PLAN.md`、`SYLLABUS.md`，**把新确认的课程/学科基础、水平与经历回写 `00_Learner/PROFILE.md`（教育背景/学科基础表/关键陈述 CL-*）与 `VALIDATION_REPORT.md`（推断/纠正/诊断记录）并记日志**；设 `COURSE_INFO.baseline_status: confirmed`（或 `declined`）；相关节点 mastery 仅在证据支撑下更新（单次诊断最多 `provisional`）。评估与报告确认完成前不得建课或出教材，不得先生成教材再补诊断；用户拒绝时先精简为 5 题核心探针，仍拒绝须记录 `declined` 与保守假设，不得编造水平。
-23. **每本书的 HTML 内容页必须带左侧固定目录 + 右侧笔记批注栏两个侧边栏（硬规则）**：凡生成 HTML 阅读版，教材 / 试读本 / 考点梳理 / 自测题 / 答案与解析的**每一个内容页**都必须用 `templates/materials/BOOK_PAGE.html` 生成，并与 `index.html` 共用同目录 `reader.css`、`reader.js`（不得改约定 ID 或移除脚本）。强制结构：左 `#toc-sidebar`（`reader.js` 从正文 `h2/h3` 自动生成固定目录与滚动高亮）｜中 `#article` 正文只读（`contenteditable="false"`、`aria-readonly="true"`，拦截 `beforeinput/paste/drop`）｜右 `#notes-sidebar`（5 色高亮、同一高亮下追加带时间批注、普通笔记、跨块分段高亮与刷新恢复、删除不多行、`localStorage`、导出 Markdown、窄屏抽屉、打印隐藏）。入口 `HTML/index.html` 用 `templates/materials/INDEX.html`，不需要侧边栏。交付前必须按 `references/teaching.md` §11.4 用无头浏览器做交互回归；缺任一侧栏或回归失败不得交付，样章同样适用；完整功能与回归清单见 §11.4。
+21. **样章前置门（每门课必做，硬门）**：每门课正式生成任何文稿（教材 / 考点梳理 / 自测题 / 答案与解析 / 阅读包 / 合订本）之前，必须先按 `workflows/sample-chapter.md` 产出**样章**供用户阅读确认：① **样章大纲**（每一章简介 + 章节间联系 + 课程主线）；② **试读本**（中间某一两章的完整正文，按教材体例）；③ **总结稿**（总结写法与详略示范）。用户不满意就按反馈迭代新版本，如此反复直到用户明确确认；确认前不得生成正式全量文稿。每门课单独确认，不沿用其他课程样章；样章与正式文稿共用 `vN` 版本序列且不覆盖旧版。用户书面豁免时按 `workflows/sample-chapter.md` 步骤 5 记录（`SAMPLE_REVIEW.md` `status: waived`、`COURSE_INFO.sample_status: waived`）后方可正式生成；默认不豁免。样章体例与检查见 `capabilities/sample-review/README.md`。
+22. **建课前现有水平评估与报告确认（硬门，紧接学习目的确认之后）**：确认课程名/学科与学习目的之后、构建任何课程文件（`SYLLABUS` / `LEARNING_PLAN` / 章节 `OUTLINE` / 知识节点）或生成任何文稿之前，必须按 `references/diagnosis.md` 完成现有水平评估：**先读取并复用个人档案**（`00_Learner/PROFILE.md` 教育背景/学科基础/关键陈述、`VALIDATION_REPORT.md`、`PREFERENCES.md`、`KNOWLEDGE_OVERVIEW.md`、相关节点）——自述盘点先复述档案已有的相关基础，**只确认档案未提及或不确定的相关课程与水平**（如档案已记录某相关基础但未记录另一相关模块），不重复问已知项；再基于缺口做自述盘点 + 实际诊断题作答（闭卷，通常 5–10 题，覆盖关键前置与课程入口核心概念，开放解释题+应用题为主）+ 评分归因；原始记录写入 `02_Courses/<course>/Assessments/DIAGNOSTIC_TEST.md`。**水平评估是抽样、单次、条件化的，必然片面且有局限**：必须生成《现有水平评估报告》`02_Courses/<course>/Assessments/BASELINE_ASSESSMENT_REPORT.md`（含评估范围、证据、局限性与不确定性、暂定结论、课程调整草案），交用户**确认/修改/补充**，循环至用户明确确认（或记录 `declined`）；报告确认前不得作为最终基线进入建课/文稿。确认后把结论（已具备可跳过/压缩、前置缺口、建议起点、范围/深度/会话调整、用户补充）写入 `COURSE_BRIEF.md`、`LEARNING_PLAN.md`、`SYLLABUS.md`，**把新确认的课程/学科基础、水平与经历回写 `00_Learner/PROFILE.md`（教育背景/学科基础表/关键陈述 CL-*）与 `VALIDATION_REPORT.md`（推断/纠正/诊断记录）并记日志**；设 `COURSE_INFO.baseline_status: confirmed`（或 `declined`）；相关节点 mastery 仅在证据支撑下更新（单次诊断最多 `provisional`）。评估与报告确认完成前不得建课或出教材，不得先生成教材再补诊断；用户拒绝时先精简为 5 题核心探针，仍拒绝须记录 `declined` 与保守假设，不得编造水平。
+23. **每本书的 HTML 内容页必须带左侧滚动目录 + 右侧笔记批注区（硬规则）**：教材 / 试读本 / 考点梳理 / 自测题 / 答案与解析的**每一个 HTML 内容页**都必须用 `templates/materials/BOOK_PAGE.html` 生成（左侧 `#toc-sidebar` 固定目录、中间 `#article` 只读正文、右侧 `#notes-sidebar` 笔记批注区），并与 `index.html` 共用同目录 `reader.css`、`reader.js`；不得改约定 ID 或移除脚本。`index.html` 为必需入口，可用用户自定义版式/主题（见 `capabilities/html-reader/README.md`），但导航必须完整可达。交付前必须按该能力 §7 用无头浏览器做交互回归；缺任一侧栏或回归失败不得交付，样章同样适用；完整结构、reader.js 行为与回归清单见 `capabilities/html-reader/README.md`。
 
 ## 启动顺序
 
@@ -74,12 +75,16 @@ description: "通用个人学习系统：初始化学习者档案与知识诊断
 | 改配置 / 换路径 / 迁移 / 升级 | `workflows/maintenance.md` |
 | 其他 | 先问一个澄清问题，再决定 |
 
+## 能力加载
+
+`capabilities/` 存放按任务加载的输出能力（`textbook`、`html-reader`、`sample-review`、`reference-guide`、`figures-formulas`、`exercises`）。纯概念讲解、讨论、阅读辅助或知识管理不加载教材/阅读页规范；用户要求生成对应材料时才按 `capabilities/README.md` 加载，且以课程 `COURSE_BRIEF.md` / `SAMPLE_REVIEW.md` 的内容约定为准。建课/样章/教学等工作流步骤与门禁保持不变。
+
 ## 教学模式
 
 | 模式 | 用途 | 关键动作 |
 |---|---|---|
 | `direct` | 简单事实/定义 | 直接答，给 1 个来源；不强行展开 |
-| `deep` | 建立系统理解 | 前置 → 原理 → 推导 → 例子 → 检查 |
+| `deep` | 建立系统理解 | 可按可选讲解单元组织（前置/原理/推导/例子/检查/关联按需选取，详见 `references/teaching.md` §3） |
 | `socratic` | 训练独立思考 | 问题阶梯；不提前给结论；卡住时降级提示 |
 | `review` | 复习/检索 | 先回忆后看答案；间隔复现；记录证据 |
 | `adaptive` | 默认 | 先诊断，再选 direct/deep/socratic/review |
@@ -114,7 +119,7 @@ description: "通用个人学习系统：初始化学习者档案与知识诊断
 
 ## 版本
 
-- Skill 版本：1.1.0（2026-12-26）
+- Skill 版本：1.1.1（2026-12-27）
 - 数据 schema：1
 - 版本号约定：开发迭代不逐次改版本号，未发布改动累积在 `CHANGELOG.md` 的 `## Unreleased`；每次上传/发布时统一修改本处、`README.md` 顶部版本号与 CHANGELOG 正式条目。
 - `SKILL.md` frontmatter 只使用通用的 `name` + `description`。
