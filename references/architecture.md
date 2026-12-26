@@ -30,8 +30,8 @@ Learning_Workspace/                 # 会话 cwd 应指向这里
 │   ├── MANIFEST.md
 │   └── <NN>-<课程名>-<YYYY-MM-DD>/
 │       ├── v1/
-│       │   ├── ...（学习指南/题目/答案等 Markdown）
-│       │   └── HTML/（渲染版）
+│       │   ├── ...（教材/试读本/自测题/答案与解析等 Markdown）
+│       │   └── HTML/（index.html + 各双栏内容页 + reader.css/reader.js）
 │       └── v2/
 │           ├── ...
 │           └── HTML/
@@ -72,8 +72,9 @@ Skill 的发现与加载由各 Agent 平台的 skill 机制决定；本包只依
 - `<NN>-<课程名>-<YYYY-MM-DD>`：与课程目录/文件标题一致，例如 `01-高分子导论-2026-12-13`。
 - `<vNN>`：版本文件夹，`v1`、`v2`……；每次实质修订新建版本，不覆盖旧版本。
 - 文件命名：`<file_title>[_<章节|范围>]_<用途>_v<NN>`（用途：`教材` / `考点梳理` / `自测题` / `答案与解析`；样章用途：`样章大纲` / `试读本` / `总结稿`）；同一版本内按类型建子目录（`HTML/`、`assets/`）。
-- 样章（正式文稿前置门）：每门课正式生成文稿前先产出样章（样章大纲 + 中间 1–2 章试读本 + 总结稿），与正式文稿共用 `vN/` 序列且不覆盖旧版；在 `MANIFEST.md` 备注 `样章（待确认）` / `样章（已确认）`；用户确认后才另起新版本生成正式全量文稿。
-- `HTML/index.html` 采用统一阅读包版式（课程名称 → 参考教材 → 知识图谱 → 最新文档 → 学习目的 → 来源标记等杂物；旧版本列表在底部；主题色用 CSS 变量，模板见 `templates/materials/`）。
+- 样章（正式文稿前置门）：每门课正式生成文稿前先产出样章（样章大纲 + 中间 1–2 章试读本 + 总结稿）及同版本双栏 HTML 样章页，与正式文稿共用 `vN/` 序列且不覆盖旧版；在 `MANIFEST.md` 备注 `样章（待确认）` / `样章（已确认）`；用户确认后才另起新版本生成正式全量文稿。
+- `HTML/index.html` 采用统一阅读包版式（模板 `templates/materials/INDEX.html`）：课程名称 → 参考教材 → 知识图谱 → 最新文档 → 旧版本 → 学习目的 → 来源标记等杂物；主题色用 CSS 变量。
+- **每本书的 HTML 内容页**（教材 / 试读本 / 考点梳理 / 自测题 / 答案与解析）必须用 `templates/materials/BOOK_PAGE.html` 生成双侧边栏版并共用 `reader.css`、`reader.js`；Index 用 `INDEX.html`；图片放同版本 `assets/`。版式、正文顺序与交付前交互回归见 `references/teaching.md` §11。
 - `04_Generated_Materials/MANIFEST.md` 在根目录统一登记：路径、课程、版本、来源、生成日期、Skill 版本。
 - 生成物不是课程正文：课程正文仍在 `02_Courses/`；生成物引用课程/节点，不复制成第二份主副本。
 
@@ -166,6 +167,7 @@ Skill 的发现与加载由各 Agent 平台的 skill 机制决定；本包只依
 - `references/data-model.md`：字段、ID、证据、日志
 - `references/course-brief.md`：建课需求访谈协议与 `COURSE_BRIEF` 期望确认单
 - `references/diagnosis.md`：建课前现有水平评估与教学诊断
+- `references/teaching.md`：教学模式、教材体例、深度教材基线、插图与双栏 HTML 阅读页规范
 - `references/quality-gates.md`：不编造、版权、隐私、注入、建课与文稿生成门
 - `workflows/bootstrap.md`：创建工作区
 - `workflows/initialization.md`：建立档案

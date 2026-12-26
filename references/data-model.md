@@ -18,7 +18,7 @@ sources: []
 ```
 
 - `type` 取值：`learner_profile`、`objectives`、`preferences`、`knowledge_overview`、`validation_report`、`knowledge_node`、`course`、`chapter`、`session`、`assessment`、`review`、`index`、`study_guide`、`generated_material`。
-- `status`：`draft`、`active`、`complete`、`superseded`、`archived`。
+- `status`：`draft`、`active`、`paused`、`complete`、`superseded`、`archived`（`paused` 用于课程暂停）。
 - `sources`：来源 ID（`TB-001` 等）或相对路径；没有来源时写 `[]`，不要省略。
 - 日期用 ISO 8601；需要时间时带时区，如 `2026-12-11T20:15+08:00`。
 - `schema_version` 是数据格式；`skill_version` 是生成它的 skill 版本。
@@ -354,6 +354,8 @@ sources: []
 
 正文：选章与理由、版本记录（版本 / 日期 / 文件 / 用户反馈 / 修改要点 / 结论）、最终确认的体例要点、用户确认（日期 / 原话要点 / 是否豁免）、未解决项。
 
+状态规则：`in_review` 审核中；`confirmed` 已确认（填写 `confirmed_version` 与 `confirmed`）；`waived` 用户书面豁免（版本与确认日期留空，在“用户确认”记录授权原话与日期）。`COURSE_INFO.sample_status` 与之一致（样章开始前为 `pending`，开始后 `in_review`，结束 `confirmed` 或 `waived`）。
+
 ### 4.2 `SYLLABUS.md`
 
 | 课程章节 | 标题 | 教材来源 | 目标 | 前置节点 | 预计会话 | 状态 |
@@ -481,7 +483,7 @@ period: 2026-12-11
 ├── MANIFEST.md
 └── <NN>-<课程名>-<YYYY-MM-DD>/
     ├── v1/
-    │   ├── ...（学习指南/题目/答案等）
+    │   ├── ...（教材/试读本/自测题/答案与解析等）
     │   └── HTML/
     └── v2/
         ├── ...
@@ -490,10 +492,11 @@ period: 2026-12-11
 
 - `<NN>-<课程名>-<YYYY-MM-DD>` 与课程目录/`file_title` 一致。
 - `v1/`、`v2/` 为版本文件夹；每次实质修订新建版本，不覆盖旧版本。
-- 文件统一命名：`<file_title>[_<章节|范围>]_<用途>_v<NN>.<ext>`（用途如 `教材`、`考点梳理`、`自测题`、`答案与解析`；样章用途为 `样章大纲`、`试读本`、`总结稿`）；HTML 阅读版放同版本 `HTML/`，`index.html` 采用统一版式（见 `references/teaching.md`）。
-- **样章（正式文稿前置门）**：每门课正式生成文稿前，按 `workflows/sample-chapter.md` 在 `04_Generated_Materials/<课程>/<vNN>/` 产出样章三件套：`<file_title>_样章大纲_v<NN>.md`、`<file_title>_CH-xx_试读本_v<NN>.md`（中间 1–2 章，可按章分文件或 `_CH-xx-yy_` 合并）、`<file_title>_总结稿_v<NN>.md`。样章与正式文稿共用版本序列，每次迭代新建版本不覆盖；用户确认后正式文稿使用后续新版本。`MANIFEST.md` 备注标 `样章（待确认）` / `样章（已确认）`。
-- 可选单文件导出：`<file_title>_全课程合订_v<NN>.html`（自包含合订本，见 `references/teaching.md`），同样登记 `MANIFEST.md`。
-- 同一版本内按类型建子目录（如 `HTML/`），但不得把生成物直接放在 `04_Generated_Materials/` 根目录或课程目录。
+- 文件统一命名：`<file_title>[_<章节|范围>]_<用途>_v<NN>.<ext>`（用途如 `教材`、`考点梳理`、`自测题`、`答案与解析`；样章用途为 `样章大纲`、`试读本`、`总结稿`）；HTML 阅读版放同版本 `HTML/`。
+- **HTML 阅读包**：`index.html` 用统一版式（模板 `templates/materials/INDEX.html`，不需要侧边栏）；每个书籍内容页（教材/试读本/考点梳理/自测题/答案与解析）必须用 `templates/materials/BOOK_PAGE.html` 生成双侧边栏版，并与 `index.html` 共用同目录 `reader.css`、`reader.js`；图片放同版本 `assets/`。正文体例、双栏结构、交互回归与交付规范见 `references/teaching.md` §11。
+- **样章（正式文稿前置门）**：每门课正式生成文稿前，按 `workflows/sample-chapter.md` 在 `04_Generated_Materials/<课程>/<vNN>/` 产出样章三件套：`<file_title>_样章大纲_v<NN>.md`、`<file_title>_CH-xx_试读本_v<NN>.md`（中间 1–2 章，可按章分文件或 `_CH-xx-yy_` 合并）、`<file_title>_总结稿_v<NN>.md`，并在同版本 `HTML/` 生成三份双栏样章内容页与 `index.html`。样章与正式文稿共用版本序列，每次迭代新建版本不覆盖；用户确认后正式文稿使用后续新版本。`MANIFEST.md` 备注标 `样章（待确认）` / `样章（已确认）`。
+- 可选单文件导出：`<file_title>_全课程合订_v<NN>.html`（自包含合订本，见 `references/teaching.md` §11.8），不替代分章双栏内容页，同样登记 `MANIFEST.md`。
+- 同一版本内按类型建子目录（如 `HTML/`、`assets/`），但不得把生成物直接放在 `04_Generated_Materials/` 根目录或课程目录。
 - `04_Generated_Materials/MANIFEST.md` 统一登记路径、课程、版本、来源、生成日期、Skill 版本。
 - 生成物引用课程/知识节点，不复制成第二份课程正文。
 

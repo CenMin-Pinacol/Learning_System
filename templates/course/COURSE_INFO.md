@@ -9,7 +9,7 @@ course_name: ""
 start_date: ""             # 首次建课/开始日期 YYYY-MM-DD
 file_title: ""             # <NN>-<课程名>-<YYYY-MM-DD>
 subject: ""
-status: draft
+status: draft              # draft | active | paused | complete | archived
 skill_version: 0.1.0
 brief_status: draft        # draft | confirmed（COURSE_BRIEF 确认状态）
 baseline_status: pending   # pending | in_review | confirmed | declined（建课前现有水平评估与报告确认）
@@ -44,7 +44,7 @@ target: ""
 
 ## 样章确认
 
-- 记录：`SAMPLE_REVIEW.md`（`status: pending | in_review | confirmed | waived`）
+- 记录：`SAMPLE_REVIEW.md`（`status: in_review | confirmed | waived`；样章开始前本文件 `sample_status` 为 `pending`）
 - 已确认样章版本：；确认日期：
 - 确认的体例要点：见 `SAMPLE_REVIEW.md`“最终确认的体例要点”
 

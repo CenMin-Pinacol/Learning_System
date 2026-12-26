@@ -11,6 +11,12 @@ file_title: "01-学习科学-2026-12-11"
 subject: STUDY
 status: active
 skill_version: 0.1.0
+brief_status: confirmed        # draft | confirmed（示例：已确认）
+baseline_status: confirmed     # pending | in_review | confirmed | declined（示例：已确认）
+baseline_confirmed: 2026-12-11
+sample_status: confirmed       # pending | in_review | confirmed | waived（示例：已确认）
+sample_version: "v1"
+sample_confirmed: 2026-12-11
 learning_purpose: "interest"   # 兴趣（示例）
 exam_scope: []
 exam_format: ""
@@ -29,6 +35,18 @@ target: "能为一个真实学习主题设计并解释 2 周复习计划"
 - 若应试：本示例不是应试课，`exam_scope` 为空、`exam_format` 为空。
 - 与长期目标的关系：支持 `OBJ-001`（能为一个新主题设计 2 周复习计划）。
 - 本课程目的由用户逐门确认；不沿用其他课程的目的。
+
+## 课程期望确认
+
+- 确认单：`COURSE_BRIEF.md`（`status: confirmed`，确认日期：2026-12-11）
+- 现有水平评估：`Assessments/DIAGNOSTIC_TEST.md`（原始记录）+ `Assessments/BASELINE_ASSESSMENT_REPORT.md`（水平评估报告，用户确认/修改/补充；`baseline_status: confirmed`）
+- 用户确认的期望与目的要点：兴趣课；先框架后例子；每周约 3 小时（示例假设）；目标为设计并解释 2 周复习计划。
+
+## 样章确认
+
+- 记录：`SAMPLE_REVIEW.md`（`status: confirmed`，确认版本 `v1`，确认日期：2026-12-11）
+- 已确认样章版本：v1（见 `04_Generated_Materials/01-学习科学-2026-12-11/v1/`）
+- 确认的体例要点：见 `SAMPLE_REVIEW.md`“最终确认的体例要点”
 
 ## 课程概述
 

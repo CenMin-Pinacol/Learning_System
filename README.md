@@ -4,7 +4,7 @@
 
 - Skill 标识：`learning-system`
 - 显示名：Learning System
-- 版本：**1.0.0**（2026-12-25）
+- 版本：**1.1.0**（2026-12-26）
 - 数据 schema：1
 - 适用 Agent：跨平台通用（`SKILL.md` frontmatter 只用通用的 `name` + `description`）；已在 DeepSeek Harness 0.2.2-rc.5 上验证发现/加载与示例结构（T1/T2）
 - 仓库：[CenMin-Pinacol/Learning_System](https://github.com/CenMin-Pinacol/Learning_System)（private）
@@ -28,10 +28,11 @@
 - 不内置向量数据库或 PDF 解析服务；PDF 解析取决于运行时可用工具。
 - 不是常驻服务：没有“安装后自动运行”的后台任务。
 
-## 最近更新（0.1.1–1.0.0）
+## 最近更新（0.1.1–1.1.0）
 
 | 版本 | 主要变化 |
 |---|---|
+| 1.1.0 | **书籍格式升级为双栏阅读模板**：正文顺序固定为 **目录 → 参考书目与文献导读 → 知识概览（含思维导图）→ 主体 → 章末复习**（含“本章略去内容与深入阅读”与 `<details class="answer">` 折叠答案）；每个 HTML 内容页必须用 `templates/materials/BOOK_PAGE.html` 生成（左固定目录 + 右笔记批注栏），与 `index.html` 共用 `reader.css`、`reader.js`；新增深度教材写作基线、原图优先与交付前交互回归；同步修复文档状态/时点矛盾、收敛重复规范，并补齐最小示例的新流程文件与 v1 样章。详见 `CHANGELOG.md` 与 `references/teaching.md` §11。 |
 | 1.0.0 | 建课流程成熟版（三道用户确认门）：建课需求深度访谈（≥7 维度、≥12 题、开放题≥5；选项题仅收敛）与 `COURSE_BRIEF.md` 期望确认单；**确认学习目的后、建课与出教材前必须完成现有水平评估**（先读个人档案、复盘已有基础、只补问未提及/不确定项 + 闭卷诊断 5–10 题 + 评分落盘 `DIAGNOSTIC_TEST.md`），并生成《现有水平评估报告》`BASELINE_ASSESSMENT_REPORT.md`（阐明片面性与局限、暂定结论）交用户**确认/修改/补充**，确认后调整起点/范围/深度并回写 `PROFILE.md`/`VALIDATION_REPORT.md`；每门课正式文稿前必须完成样章（样章大纲 + 中间 1–2 章试读本 + 总结稿）并经用户确认/迭代（`workflows/sample-chapter.md`、`SAMPLE_REVIEW.md`） |
 | 0.1.1 | 每门课必须单独询问**学习目的**（应试/科研/兴趣/项目/工作）与范围；新增 `course_materials` 来源；新增 `integrations`（Zotero/Obsidian/OneDrive 只读文件系统路径）；Obsidian 区分 `active_vault` / `legacy_vault` |
 | 0.1.2 | 修正建课顺序：先确认课程名/学科，再问该课程的学习目的；不得在课程名之前问目的 |
@@ -79,7 +80,7 @@ bash scripts/install.sh <workspace> agents symlink
 5. 进入 `workflows/initialization.md`：访谈、初步诊断、生成五件套档案。
 6. 用户可以逐条纠正 Agent 的推断；纠正写入 `VALIDATION_REPORT.md`。
 
-## 建课约定（0.1.1–0.1.3）
+## 建课约定
 
 1. **先确认课程名与学科**，再问这门课的学习目的；顺序不能反。
 2. 学习目的取值：`exam`（应试）、`research`（科研）、`interest`（兴趣）、`project`（项目）、`work`（工作）。
@@ -88,9 +89,9 @@ bash scripts/install.sh <workspace> agents symlink
 5. 课程目录 / `file_title`：`<NN>-<课程名>-<YYYY-MM-DD>`，例如 `01-高分子导论-2026-12-13`。
 6. 技术 ID（`COURSE-...`）保持稳定，不随目录重命名而变。
 7. 目的不同，课程设计不同：应试课偏考纲/题库/错题/模拟；科研课偏文献/问题/方法；兴趣课偏框架/案例。
-8. **先评估水平，再确认报告，再建课、再出教材**：确认课程名/学科与学习目的后，立即按 `references/diagnosis.md` 完成现有水平评估——**先读个人档案**（`PROFILE.md`/`VALIDATION_REPORT.md`/`PREFERENCES.md`/`KNOWLEDGE_OVERVIEW.md`/相关节点），复述档案已有的相关基础、不重复提问，只补问档案未提及或不确定的相关课程与水平（如已有化学基础但未记录生物/生化）；再做闭卷诊断题作答（5–10 题，覆盖关键前置与入口核心概念）+ 评分归因；原始记录写入 `Assessments/DIAGNOSTIC_TEST.md`。**水平评估必然片面且有局限**（抽样、单次、条件化），因此必须生成《现有水平评估报告》`Assessments/BASELINE_ASSESSMENT_REPORT.md`（局限声明、暂定结论、课程调整草案），交用户**确认/修改/补充**；报告确认后才把最终结论、用户补充与起点/范围/深度调整写入 `COURSE_BRIEF.md`、`LEARNING_PLAN.md`、`SYLLABUS.md`，并**把新确认的基础/水平回写 `PROFILE.md` 与 `VALIDATION_REPORT.md`**。报告确认前不得生成课程文件/教材，不得先生成教材再补诊断。
-9. **先访谈、后确认、再建课**：按 `references/course-brief.md` 做多维度建课需求访谈——至少 7 个维度、累计 12 题、开放题不少于 5 题；开放题在前、选项题仅作收敛（不得只问 3–4 个选择题就建课）；生成 `COURSE_BRIEF.md`（期望与目的确认单），用户确认/修改后才构建课程文件。
-10. **每门课先样章、后正式文稿**：正式生成教材/考点梳理/自测题/答案/阅读包/合订本前，按 `workflows/sample-chapter.md` 先出样章——样章大纲（每章简介 + 章节间联系）、中间 1–2 章试读本、总结稿；用户不满意按反馈迭代新版本，明确确认后才生成正式全量文稿。
+8. **先评估水平，再确认报告，再建课、再出教材**：确认课程名/学科与学习目的后，按 `references/diagnosis.md` 完成现有水平评估（先读个人档案、只补缺口 + 闭卷诊断题 + 评分归因），生成《现有水平评估报告》`Assessments/BASELINE_ASSESSMENT_REPORT.md`（含局限声明与暂定结论）交用户**确认/修改/补充**；确认前不得生成课程文件/教材，详见 `workflows/course-setup.md` 0.1。
+9. **先访谈、后确认、再建课**：按 `references/course-brief.md` 完成多维度建课需求访谈（7 维度、累计≥12 题、开放题≥5；开放题为主、选项收敛）并生成 `COURSE_BRIEF.md`，用户确认/修改后才构建课程文件；不得只问 3–4 个选择题就建课。
+10. **每门课先样章、后正式文稿**：正式生成文稿前按 `workflows/sample-chapter.md` 先出样章（样章大纲 + 中间 1–2 章试读本 + 总结稿 + 双栏 HTML 样章页），用户确认/迭代至明确确认后才生成正式全量文稿；样章 HTML 按 `references/teaching.md` §11.4。
 11. 样章与正式文稿共用 `vN` 版本序列（样章占用先序版本，正式另起新版本不覆盖）；反馈与确认体例要点记入 `SAMPLE_REVIEW.md`，`COURSE_INFO` 记录 `brief_status` / `baseline_status` / `baseline_confirmed` / `sample_status` / `sample_version` / `sample_confirmed`。
 
 ## 日常使用
@@ -101,7 +102,7 @@ bash scripts/install.sh <workspace> agents symlink
 | “直接告诉我什么是 X” | direct 回答；不强行展开 |
 | “用苏格拉底式问我” | socratic 问题阶梯 |
 | “帮我建一门课，用这两本教材” | course-setup；先确认课程名/学科 → 问学习目的/范围 → **现有水平评估**（先读档案、只补缺口 + 闭卷诊断题）→ 生成《现有水平评估报告》由用户**确认/修改/补充** → 多维度建课访谈（开放题+选项收敛）→ `COURSE_BRIEF.md` 用户确认/修改 → 读目录、建大纲（体现评估结论） |
-| “生成课程教材/讲义/阅读包” | 先查本课程 `sample_status`：未确认则走 sample-chapter（样章大纲 + 中间 1–2 章试读本 + 总结稿）→ 用户确认/迭代 → 再正式生成 |
+| “生成课程教材/讲义/阅读包” | 先查本课程 `sample_status`：未确认则走 sample-chapter（样章大纲 + 中间 1–2 章试读本 + 总结稿，含双栏 HTML 样章页）→ 用户确认/迭代 → 再正式生成；每个 HTML 内容页用 `BOOK_PAGE.html` 带左目录 + 右笔记栏，Index 用 `INDEX.html`，交付前跑 §11.4 交互回归 |
 | “这几本候选教材用哪本好？” | textbook-survey：每本只读目录/前言/1 个样章/习题，做速览对比 → 推荐主/辅教材与风险 → 轻确认后再 course-setup |
 | “把教材打包成一个文件” | 生成全课程合订本 `<file_title>_全课程合订_vNN.html`：单文件自包含；每章教材后紧跟自测题、每题答案用 `<details>` 折叠；保留分章文件与 Index |
 | “这是应试课，考第 5–8 章” | 记录 `learning_purpose=exam`、`exam_scope`、`exam_format`，按考纲组织 |
@@ -162,7 +163,7 @@ integrations:
     └── v4/
         ├── ..._教材_v4.md 等（<file_title>_<用途>_vNN）
         ├── assets/
-        └── HTML/（index.html + reader.css + 各文档）
+        └── HTML/（index.html + 各双栏内容页 + reader.css + reader.js）
 ```
 
 规则：
@@ -172,8 +173,10 @@ integrations:
 - 文件统一命名 `<file_title>[_<章节|范围>]_<用途>_v<NN>`（用途：`教材` / `考点梳理` / `自测题` / `答案与解析`），例如 `01-高分子导论-2026-12-13_CH-05_教材_v5.md`；重点章节每章独立一份教材、自测题、答案与解析；HTML 同名放 `HTML/`。
 - 每门课正式文稿前先有样章版本：`<file_title>_样章大纲_vNN.md`、`<file_title>_CH-xx_试读本_vNN.md`、`<file_title>_总结稿_vNN.md`；样章与正式文稿共用 `vN/` 序列，在 `MANIFEST.md` 备注 `样章（待确认）` / `样章（已确认）`。
 - 不把生成物放在 `04_Generated_Materials/` 根目录或课程目录。
-- 每个版本 `HTML/index.html` 是全部子教材的入口，统一版式：自上而下 **课程名称 → 参考教材 → 知识图谱 → 最新文档（按章节分组：章节标题 + 该章知识总结 + 教材/自测题/答案入口）→ 旧版本（列表）→ 学习目的 → 来源标记等杂物**；入口下方写知识总结而非文档结构说明；主题色等参数用 CSS 变量，可按课程/教材修改；模板见 `templates/materials/`。
-- 教材按教材体例：目录（超链接锚点）→ 知识概览 → 参考书目 → 主体（重组教材）→ 总结/自测；元信息不写进教材正文开头。
+- `HTML/index.html` 是全部子教材的入口，统一版式：自上而下 **课程名称 → 参考教材 → 知识图谱 → 最新文档（按章节分组：章节标题 + 该章知识总结 + 教材/自测题/答案入口）→ 旧版本（列表）→ 学习目的 → 来源标记等杂物**；入口下方写知识总结而非文档结构说明；主题色等参数用 CSS 变量，可按课程/教材修改；模板见 `templates/materials/INDEX.html`。Index 本身不需要侧边栏。
+- **每本书的每个 HTML 内容页（教材 / 试读本 / 考点梳理 / 自测题 / 答案与解析）必须使用 `templates/materials/BOOK_PAGE.html` 生成，带左侧固定目录 + 右侧笔记批注栏两个侧边栏**，并与 `index.html` 共用同目录 `reader.css`、`reader.js`；图片放同版本 `assets/`。缺任一侧栏不得交付；样章同样适用。
+- 正文体例（强制）：**目录 → 参考书目与文献导读 → 知识概览（含思维导图）→ 主体（重组教材；教材原图优先，ChemDraw 必要时用于结构式/反应式）→ 章末复习（小结/术语表/概念清单/本章略去内容与深入阅读/思考题/自测与解析；答案 `<details class="answer">` 折叠）**；元信息（来源标记、学习目的、考试信息、使用说明、详细版本说明）不写进教材正文开头。完整规范见 `references/teaching.md` §11。
+- 双栏阅读页（强制）：每个 HTML 内容页（教材 / 试读本 / 考点梳理 / 自测题 / 答案与解析）都必须用 `templates/materials/BOOK_PAGE.html` 生成，带左侧固定目录 + 右侧笔记批注栏两个侧边栏，并与 `index.html` 共用同目录 `reader.css`、`reader.js`；Index 用 `templates/materials/INDEX.html`（无侧边栏）。版式、笔记功能与交付前 §11.4 交互回归清单见 `references/teaching.md` §11.4；缺任一侧栏不得交付，样章同样适用。
 - `MANIFEST.md` 登记路径、课程、版本、来源、生成日期、Skill 版本。
 - 生成物引用课程/知识节点，不复制成第二份课程正文。
 
@@ -206,7 +209,8 @@ My_Learning_Workspace/
 8. 每门课开始前单独确认学习目的（应试/科研/兴趣/项目/工作）；不把一门课的目标套用到另一门课。
 9. 课程目录与人类可读文件标题使用 `<NN>-<课程名>-<YYYY-MM-DD>`；技术 ID 另行保留。
 10. 所有生成物归档到 `04_Generated_Materials/<NN>-<课程名>-<YYYY-MM-DD>/<vNN>/`；旧版本不覆盖、不散落。
-11. 教材按教材体例：目录 → 知识概览 → 参考书目 → 主体（重组教材，含图示与出处）→ 总结与自测；来源标记、学习目的、考试信息等元信息集中在阅读包 Index 页（`HTML/index.html`）。
+11. 教材按教材体例（细则见 `references/teaching.md` §11）：目录 → 参考书目与文献导读 → 知识概览（含思维导图）→ 主体（重组教材，含图示与出处；教材原图优先）→ 章末复习（小结/术语表/概念清单/本章略去内容与深入阅读/思考题/自测与解析，答案 `<details class="answer">` 折叠）；来源标记、学习目的、考试信息等元信息集中在阅读包 Index 页（`HTML/index.html`）。
+12. 每本书的每个 HTML 内容页都必须用 `templates/materials/BOOK_PAGE.html` 生成，带左侧固定目录与右侧笔记批注栏两个侧边栏，正文只读、笔记可导出；交付前按 `references/teaching.md` §11.4 交互回归，缺任一侧栏不得交付。
 
 ## 已知限制
 
@@ -226,9 +230,10 @@ My_Learning_Workspace/
 - `references/data-model.md`：字段、ID、证据门、生成物归档
 - `references/course-brief.md`：建课需求访谈协议与 `COURSE_BRIEF` 期望确认单
 - `references/diagnosis.md`：建课前现有水平评估与教学诊断
+- `references/teaching.md`：教学模式、教材体例、深度基线、插图与双栏 HTML 阅读页规范
 - `references/source-intake.md`：教材/课程材料/论文/笔记/Zotero/Obsidian/OneDrive 接入
 - `workflows/`：具体任务步骤（含 `sample-chapter.md` 样章与阅读风格确认）
-- `templates/`：可复制模板
+- `templates/`：可复制模板（`templates/materials/`：`INDEX.html`、`BOOK_PAGE.html`、`reader.css`、`reader.js`、`bundle.css`）
 - `examples/minimal-workspace/`：全虚构示例
 - `CHANGELOG.md`：版本记录
 

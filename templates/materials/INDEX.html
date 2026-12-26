@@ -9,7 +9,7 @@
   - 版式自上而下：课程名称 → 参考教材 → 知识图谱 → 最新文档（按章节分组：每章 教材/考点梳理 + 自测题 + 答案与解析）
     → 旧版本（列表）→ 学习目的 → 来源标记等杂物（考试信息 / 使用说明）
   - 最新文档每组下方写“该章知识总结”（核心考点），不要写“目录→…→自测”这类文档结构说明；入口链接与本章教材排在一起
-  - 主题参数：修改下面 :root 中的颜色变量即可为不同课程 / 不同教材换色（与 reader.css 中的变量同名覆盖）
+  - 主题参数：修改下面 :root 中的颜色变量即可为不同课程 / 不同教材换色（与 reader.css 中的变量同名覆盖；默认蓝色）
   - 占位符：{{FILE_TITLE}} {{LATEST_VERSION}} {{COURSE_TITLE}} {{COURSE_SUBTITLE}} {{TEXTBOOK_ROWS}}
             {{MAP_IMG}} {{MAP_CAPTION}} {{LATEST_GROUPS}} {{OLD_VERSION_ITEMS}} {{PURPOSE_ITEMS}}
             {{SOURCE_MARK_ROWS}} {{EXAM_NOTE}} {{USAGE_NOTE}}
@@ -23,16 +23,21 @@
           <a class="doc-link" href="..._CH-05_答案与解析_v5.html">答案与解析</a>
         </div>
       </div>
-  - 内容页（教材 / 自测题 / 答案与解析）与本页共用同目录 reader.css；图片放同版本 ../assets/
+  - 内容页（教材 / 试读本 / 考点梳理 / 自测题 / 答案与解析）**必须**使用 templates/materials/BOOK_PAGE.html
+    生成（每本书的内容页都必须带左侧固定目录 + 右侧笔记批注栏两个侧边栏），并与本页共用同目录 reader.css、reader.js；
+    图片放同版本 ../assets/。Index 入口页本身不需要这两个侧边栏。
+  - 书籍内容页正文顺序（强制）：目录 → 参考书目与文献导读 → 知识概览（含思维导图）→ 主体 → 章末复习
+    （小结/Review、术语表、概念清单、本章略去内容与深入阅读、思考题、自测与解析；答案用 <details class="answer"> 折叠）。
+    版式、双侧边栏结构与交付前交互回归清单以 references/teaching.md §11 为准。
 -->
 <link rel="stylesheet" href="reader.css">
 <style>
   :root {
-    /* 主题参数（按课程/教材修改）：主色、强调色、浅底色、链接线色 */
-    --accent: #0f766e;
-    --accent-ink: #065f46;
-    --accent-soft: #ecfdf5;
-    --accent-line: rgba(15, 118, 110, .35);
+    /* 主题参数（按课程/教材修改；默认蓝色）：主色、强调色、浅底色、链接线色 */
+    --accent: #1d5fa8;
+    --accent-ink: #16467c;
+    --accent-soft: #eaf2fb;
+    --accent-line: rgba(29, 95, 168, .35);
   }
   .hero { padding: 1.2rem 0 1.4rem; border-bottom: 1px solid var(--line); }
   .hero h1 { border: 0; padding: 0; margin: .3rem 0 .5rem; font-size: 2.1rem; }

@@ -32,25 +32,16 @@
 
 ### 0.1 现有水平评估（硬门，紧接学习目的确认之后）
 
-- **触发顺序**：确认课程名/学科与学习目的之后立即进行；必须在生成 `SYLLABUS.md`、`LEARNING_PLAN.md`、章节 `OUTLINE.md`、知识节点和任何文稿之前完成。**不得先生成教材再补诊断。**
-- **水平评估的局限（必须向用户说明并写入报告）**：评估只基于有限抽样（少量关键前置与入口概念）、单次表现与特定条件，必然**片面、暂定、有局限性**；未覆盖不等于未掌握，单次诊断只作 `provisional`；因此评估后必须生成《现有水平评估报告》交用户**确认、修改与补充**，确认后的基线才用于建课。
-- **先读个人档案，只确认缺口（必做）**：
-  - 读 `00_Learner/PROFILE.md`（教育背景、已学课程、学科基础表、关键陈述 CL-*、科研/实践经历）、`00_Learner/VALIDATION_REPORT.md`（推断/纠正/诊断记录）、`00_Learner/PREFERENCES.md`、`00_Learner/KNOWLEDGE_OVERVIEW.md` 与 `01_Knowledge/INDEX.md` 相关学科节点。
-  - 对话中先复述档案**已明确记录**的本课程相关基础（如已记录化学/有机课程与水平），**不重复询问**；仅将档案中 `inferred`/低置信/待验证的项列为确认项，以及本课程需要但档案**未提及**的相关学科/课程（如已记录化学但生物/生化未提及）列为补问项。
-  - 不得把“档案没提”当成“没学过”，也不得把“档案提过”当成已验证掌握（自述仅作线索）。
-- 按 `references/diagnosis.md` §2.1 执行：
-  1. **自述盘点（只补缺口，2–3 题）**：复述档案已有相关基础后，只问档案未提及/不确定的相关课程与水平、最熟/没底、担心点，以及未记录的文献/实验经历；自述只作定位线索，不算掌握证据。
-  2. **实际诊断测评（5–10 题，闭卷，15–25 分钟，可拆 2 轮）**：覆盖 2–4 个关键前置 + 1–2 个课程入口核心概念；以解释题（为什么/用自己的话）与应用/判断为主，避免全是选择题；记录闭卷/限时/提示条件。尚未读教材目录时，可从课程名/目的与候选教材目录（只读目录，不整本读）反推诊断范围；待读目录后如发现遗漏关键前置，可在步骤 4 补 1–3 个探针。
-  3. **评分与归因**：逐题记录对/部分/错/未答、错误类型（概念/步骤/粗心/前置缺/题意误解）、条件；区分“不会”与“没读懂题”；原始记录写入 `Assessments/DIAGNOSTIC_TEST.md`。
-  4. **生成《现有水平评估报告》并请用户确认/修改/补充**：
-     - 按 `templates/course/BASELINE_ASSESSMENT_REPORT.md` 写 `02_Courses/<course>/Assessments/BASELINE_ASSESSMENT_REPORT.md`（`status: draft`）：评估概况、**局限性与不确定性**、自述 vs 实测对照、分项结果（暂定）、已具备/生疏/缺口/未评估、建议起点与课程调整草案、待用户确认修改补充项。
-     - 对话中展示报告摘要（含明确局限声明）并告知文件位置，请用户**确认、修改或补充**；用户反馈后更新报告第 7 节，必要时补 1–3 个探针或重评相关项，再次提交确认；循环直到用户明确确认。
-     - 用户确认后：报告 `status: confirmed` 并填 `confirmed` 日期；`COURSE_INFO.baseline_status: confirmed`、`baseline_confirmed: YYYY-MM-DD`；追加 `update.log.md`。用户拒绝评估或确认报告：报告/测试记 `declined` 与原因，按保守默认（补齐前置、全量覆盖、较低起点）设计并在 `COURSE_BRIEF.md` 标注；不得编造水平或声称已完成评估。
-- 落盘与回写（用户确认报告后）：
-  - `02_Courses/<course>/Assessments/DIAGNOSTIC_TEST.md`（原始记录：档案对照、题目、作答、评分、证据）与 `02_Courses/<course>/Assessments/BASELINE_ASSESSMENT_REPORT.md`（确认后的最终基线结论与用户修改/补充）；
-  - **回写个人档案**：把新确认的课程/学科基础、水平自述、文献/实验经历与用户补充/纠正写入 `00_Learner/PROFILE.md`（教育背景 / 学科基础表 / 关键陈述表新增 CL-ID）；推断/待验证/用户纠正/诊断记录写入 `00_Learner/VALIDATION_REPORT.md`；`KNOWLEDGE_OVERVIEW.md` 如级别变化同步更新；不得只留在课程评估文件里；
-  - 结果摘要写入 `COURSE_BRIEF.md`（“现有基础与起点 / 现有水平评估结论”，注明报告已确认及用户补充）、`LEARNING_PLAN.md`（基线评估与起点调整）、`SYLLABUS.md`（跳过/压缩/补前置/会话数）；
-  - 有证据才更新相关节点 `mastery.evidence`（单次诊断只标 `provisional`；Level 3/4 需 ≥2 条独立证据）。
+- **触发顺序**：确认课程名/学科与学习目的之后立即进行；必须在生成 `SYLLABUS.md`、`LEARNING_PLAN.md`、章节 `OUTLINE.md`、知识节点和任何文稿之前完成。**不得先生成教材再补诊断。** 完整协议见 `references/diagnosis.md` §2.1。
+- **评估局限**：评估只基于有限抽样、单次表现与特定条件，必然**片面、暂定、有局限性**；未覆盖不等于未掌握，单次诊断只作 `provisional`。评估后必须生成《现有水平评估报告》交用户**确认/修改/补充**，确认后的基线才用于建课。
+- **必须按 `references/diagnosis.md` §2.1 完成**：
+  1. **先读个人档案，只补缺口**：读取 `00_Learner/PROFILE.md`（教育背景、已学课程、学科基础、关键陈述 CL-*、科研/实践经历）、`VALIDATION_REPORT.md`、`PREFERENCES.md`、`KNOWLEDGE_OVERVIEW.md` 与相关节点；复述档案已明确的相关基础（不重复问），只确认档案未提及/不确定的相关课程与水平、担心点与未记录的文献/实验经历。
+  2. **闭卷诊断测评**：5–10 题（15–25 分钟，可拆 2 轮），覆盖 2–4 个关键前置 + 1–2 个入口核心概念，解释题+应用题为主，记录条件与评分归因（含错误类型）；原始记录写入 `Assessments/DIAGNOSTIC_TEST.md`。
+  3. **生成《现有水平评估报告》并确认**：按 `templates/course/BASELINE_ASSESSMENT_REPORT.md` 写 `Assessments/BASELINE_ASSESSMENT_REPORT.md`（`status: draft`；`COURSE_INFO.baseline_status: in_review`），含局限性、暂定结论、已具备/生疏/缺口/未评估、建议起点与课程调整草案；交用户确认/修改/补充，必要时补 1–3 个探针或重评，循环至明确确认；确认后报告 `status: confirmed`、`COURSE_INFO.baseline_status: confirmed`、`baseline_confirmed: YYYY-MM-DD`；拒绝则记 `declined` 并在后续 0.5 生成的 `COURSE_BRIEF.md` 标注保守假设。
+- **确认后落盘与回写**：
+  - `Assessments/DIAGNOSTIC_TEST.md` 保存原始记录；`Assessments/BASELINE_ASSESSMENT_REPORT.md` 保存确认版与用户修改/补充；
+  - 回写 `00_Learner/PROFILE.md`（教育背景 / 学科基础表 / 关键陈述新增 CL-ID）与 `VALIDATION_REPORT.md`（推断/待验证/用户纠正/诊断记录），必要时同步 `KNOWLEDGE_OVERVIEW.md`；节点 `mastery.evidence` 仅在有证据时更新（单次诊断仅 `provisional`）；
+  - 评估结论在 0.5 生成 `COURSE_BRIEF.md`、步骤 5 生成 `LEARNING_PLAN.md` / `SYLLABUS.md` 时写入对应章节（不在 0.1 提前创建这些文件）；追加 `update.log.md`。
 - **硬门**：报告未经用户确认/修改/补充（`baseline_status` 不是 `confirmed` 或 `declined`）前，不得进入步骤 5/6 生成课程文件与知识节点，不得生成样章或任何文稿。
 
 ### 0.2 课程目录/文件标题命名
@@ -72,17 +63,14 @@
 ### 0.4 建课需求深度访谈（硬规则）
 
 - 在完成 0.1 现有水平评估并确认《现有水平评估报告》后，**必须**按 `references/course-brief.md` 完成多维度建课需求访谈；不得只问 3–4 个选择题就进入建课或生成文稿。
-- 至少覆盖 **7 个维度**：课程定位与动机、范围与深度、现有基础与起点、时间预算与节奏、产出物与使用场景、阅读风格与体例偏好、硬约束与个性化；累计有效回答 **不少于 12 题**，其中 **开放题不少于 5 题**；分 2–3 轮进行（每轮 4–6 题，单轮不超 6 题）。
-- **开放题优先**：先让用户用自己的话描述动机、期望与喜欢的读感（如“学成后能独立做什么”“希望读起来像什么”“不喜欢什么写法”），再用选项题收敛；选项必须允许用户自定义/补充。
-- 若平台提供结构化选项提问工具（常见单次 1–4 题、每题 2–4 选项），它只用于封闭维度收敛，**不得**据此截断访谈；开放题与个性化追问用普通对话分批提出。
-- 维度 C（现有基础与起点）直接引用 0.1 的评估结论与自述盘点，不重复问基础自评；只补问主观感受、约束与期望。
-- 访谈中发现教材偏好/范围变化时，回到 0.3 调整选书；用户说“你定”时按保守默认值填入并标 `inferred` + 用户授权。
+- 维度覆盖（7 个维度）、题量（累计≥12 题、开放题≥5）、轮次（2–3 轮、每轮 4–6 题）、开放题优先与选项收敛规则、平台选项工具容量限制，均以 `references/course-brief.md` 为准。
+- 维度 C（现有基础与起点）直接引用已确认评估报告，不重复问基础自评；访谈中教材偏好/范围变化时回到 0.3 调整选书；用户说“你定”按保守默认并标 `inferred` + 授权。
 - 每门课单独访谈，不沿用其他课程的目的、范围或阅读偏好。
 
 ### 0.5 生成《课程期望与目的确认单》并确认（硬门）
 
-1. 按 `templates/course/COURSE_BRIEF.md` 生成 `02_Courses/<course>/COURSE_BRIEF.md`：汇总用户对这门课的期望与目的（学习目的与动机、范围与深度、现有基础与已确认的《现有水平评估报告》结论/用户修改补充/起点调整、时间与节奏、产出物与阅读偏好、硬约束与个性化、推断/待确认项）。
-2. 在对话中展示结构化摘要（不必贴全文）并告知文件位置，明确请用户**确认或直接修改**；用户修改后更新文件、在“用户确认与修改记录”追加一行，再次展示修改要点，循环直到用户明确确认。
+1. 按 `templates/course/COURSE_BRIEF.md` 生成 `02_Courses/<course>/COURSE_BRIEF.md`，内容须覆盖 `references/course-brief.md` §5 的全部条目（学习目的与动机、范围与深度、已确认评估报告结论/用户补充/起点调整、时间与节奏、产出物与阅读偏好、硬约束与个性化、推断/待确认项）。
+2. 按 `references/course-brief.md` §6 在对话中展示结构化摘要，请用户**确认或直接修改**；用户修改后更新文件并追加“用户确认与修改记录”，循环至用户明确确认。
 3. 用户确认后：`COURSE_BRIEF.status: confirmed` 并填 `confirmed` 日期；同步 `COURSE_INFO.md` 的 `learning_purpose`、`exam_scope`、`exam_format`、`target`、`baseline_status`，设 `brief_status: confirmed`；追加 `update.log.md`。若用户修改了目的/范围，检查 0.1 评估是否需补充探针。
 4. **硬门**：`COURSE_BRIEF.status: confirmed`（或用户明确授权）之前，**不得**进入第 2 步及之后（校验来源、生成 `SYLLABUS.md`/`LEARNING_PLAN.md`/章节 `OUTLINE.md`/知识节点或任何文稿）。
 
@@ -184,7 +172,7 @@
 - 可以按大纲开始第一章。
 - 每个章节能追溯到来源。
 - 没有重复节点。
-- 用户确认了目标/顺序/起点；若要生成文稿，样章已确认（`sample_status: confirmed`）后才开始正式生成。
+- 用户确认了目标/顺序/起点；若要生成文稿，样章已确认（`sample_status: confirmed`）或已记录书面豁免（`sample_status: waived`）后才开始正式生成。
 - 没有修改任何源资料。
 
 ## 失败处理
@@ -193,7 +181,7 @@
 |---|---|
 | 来源缺失/不可读 | 报告；用可用来源；不创建 |
 | 目录读不到 | 请用户给目录/页码；不编造 |
-| 用户拒绝现有水平评估 / 拒绝确认报告 | 先精简为 5 题核心探针并说明报告需确认；仍拒绝则在 `DIAGNOSTIC_TEST.md` / `BASELINE_ASSESSMENT_REPORT.md` 记 `declined` 与原因，按保守默认（补前置、全量覆盖、较低起点）设计并在 `COURSE_BRIEF.md` 标注；不得编造水平或声称已完成 |
+| 用户拒绝现有水平评估 / 拒绝确认报告 | 先精简为 5 题核心探针并说明报告需确认；仍拒绝则在 `DIAGNOSTIC_TEST.md` / `BASELINE_ASSESSMENT_REPORT.md` 记 `declined` 与原因，按保守默认（补前置、全量覆盖、较低起点）设计并在后续 `COURSE_BRIEF.md` 标注；不得编造水平或声称已完成 |
 | 用户修改 / 补充 / 质疑水平评估报告 | 接受纠正并写入报告第 7 节；必要时补 1–3 个探针或重评相关项，更新结论后再次确认；同步回写 `PROFILE.md` / `VALIDATION_REPORT.md`；不争辩、不把初评当定论 |
 | 档案与用户回答冲突 | 以用户为准；更新 `PROFILE.md` 对应学科基础/陈述，在 `VALIDATION_REPORT.md`“用户已纠正”记一行并记日志；不静默覆盖 |
 | 档案已有相关基础 | 对话中复述即可，不重复问“学过哪些相关课程”；只补问档案未提及/不确定的相关学科与水平（如化学已记录、生物未提及） |

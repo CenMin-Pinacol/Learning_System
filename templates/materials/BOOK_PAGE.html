@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{PAGE_TITLE}}｜{{BOOK_TITLE}}</title>
+<!--
+  learning-system 书籍内容页模板（每本书的每个 HTML 内容页必须使用本模板）
+  =====================================================================
+  适用范围：教材 / 试读本 / 考点梳理 / 自测题 / 答案与解析 等所有“书籍内容页”。
+  入口页 index.html 使用 templates/materials/INDEX.html（不需要这两个侧边栏）。
+
+  必带结构（缺一不可）：
+    1. 左侧固定目录侧边栏 #toc-sidebar：
+       - 由 reader.js 从正文 h2/h3 自动生成（跳过 <details> 内标题及“目录/版本说明”）；
+       - 随页面滚动高亮当前小节；一级条目（H2）加粗大字号，二级（H3）细字缩进；
+       - 正文仍须自带可点击的“目录”锚点列表（供打印/复制/无 JS）。
+    2. 中间正文 #article：
+       - 必须设置 contenteditable="false"、aria-readonly="true"、spellcheck="false"（正文只读，防误改）；
+       - reader.js 会额外拦截 beforeinput / paste / drop；选择/高亮/批注不受影响；
+       - 正文顺序：目录 → 参考书目与文献导读 → 知识概览（含思维导图）→ 主体 → 章末复习
+         （小结/Review、术语表、概念清单、本章略去内容与深入阅读、思考题、自测与解析等）；
+       - 思考题/习题/自测题答案用 <details class="answer"><summary>…</summary> … </details> 折叠（默认收起）。
+    3. 右侧笔记批注栏 #notes-sidebar：
+       - 高亮 5 色（黄/蓝/绿/粉/紫，input[name="highlight-color"]）；
+       - 划词高亮 + 批注；同一高亮下可继续追加多条带时间批注（批注线程）；
+       - 支持跨列表项/段落分段高亮、刷新后等 MathJax 排版完成再恢复、删除只解包不多行；
+       - 本地 localStorage 保存（learning-system-notes-v1:<path>）+ 导出 Markdown；窄屏“笔记栏”抽屉；打印隐藏侧栏。
+
+  占位符（生成器/Agent 复制本模板后替换）：
+    {{PAGE_TITLE}}   本页标题（如：第 5 章 连锁聚合反应 / CH-05 自测题 / CH-05 答案与解析）
+    {{BOOK_TITLE}}   课程/书名标题（如：有机化学（Organic Chemistry））
+    {{CONTENT}}      由 Markdown 转换后的正文 HTML（含目录、参考书目与文献导读、知识概览+思维导图、主体、章末复习、<details> 答案、<figure><img src="../assets/...">）
+    {{EXTRA_HEAD}}   可选：本页额外 <style>/<script>（默认留空）；不要移除 reader.css / reader.js / MathJax
+    {{FOOTER_NOTE}}  可选：页脚额外说明（来源/版权/样章边界等）；留空则仅显示默认页脚说明
+
+  同目录依赖（与 index.html 放在同一个 HTML/ 下）：
+    READER_CSS  -> reader.css（从 templates/materials/reader.css 复制；可按课程修改 :root 主题变量）
+    READER_JS   -> reader.js（从 templates/materials/reader.js 复制；无外部依赖）
+    assets/     -> ../assets/（图片：教材插图/SVG；HTML 中引用路径为 ../assets/...）
+  交付前必须按 references/quality-gates.md / references/teaching.md 的交互回归清单用无头浏览器测试：
+    左目录生成与层级、details 默认收起/展开、图片加载、5 色高亮、跨列表/跨段批注、批注线程与时间、
+    刷新恢复、删除不多行、正文只读、导出 Markdown、返回 Index 链接。
+-->
+<link rel="stylesheet" href="reader.css">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] } };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+{{EXTRA_HEAD}}
+</head>
+<body class="reading-page">
+<div class="reading-shell">
+  <aside class="sidebar toc-sidebar" id="toc-sidebar" aria-label="目录">
+    <div class="sidebar-title">目录</div>
+    <p class="toc-note">随滚动高亮当前小节；加粗大字为章/大节，细字缩进为小节。</p>
+    <nav id="toc-nav"></nav>
+  </aside>
+
+  <main class="content-column">
+    <div class="topbar">
+      <a href="index.html">← 返回 Index</a>
+      <span>{{BOOK_TITLE}} · {{PAGE_TITLE}} · 正文只读</span>
+      <button id="notes-toggle" class="notes-toggle" type="button">笔记栏</button>
+    </div>
+    <article id="article" contenteditable="false" aria-readonly="true" spellcheck="false">
+{{CONTENT}}
+    </article>
+    <footer>{{FOOTER_NOTE}}本页由 learning-system 生成，用于个人学习阅读；内容以教材 / 课程资料与老师通知为准。</footer>
+  </main>
+
+  <aside class="sidebar notes-sidebar" id="notes-sidebar" aria-label="笔记与批注">
+    <div class="sidebar-title">笔记与批注 <button id="notes-close" class="sidebar-close" type="button" title="收起">×</button></div>
+    <p class="notes-hint">正文只读。在正文中选择文字（可跨列表项/段落）→ 选颜色 → 写批注（可选）→“高亮并添加批注”；点击正文高亮或右侧卡片可在对应高亮下继续追加批注（每条含时间）。笔记保存在本浏览器，可导出 Markdown。</p>
+    <div class="color-picker" role="radiogroup" aria-label="高亮颜色">
+      <span class="cp-label">高亮颜色</span>
+      <label><input type="radio" name="highlight-color" value="yellow" checked><span class="color-swatch swatch-yellow"></span>黄</label>
+      <label><input type="radio" name="highlight-color" value="blue"><span class="color-swatch swatch-blue"></span>蓝</label>
+      <label><input type="radio" name="highlight-color" value="green"><span class="color-swatch swatch-green"></span>绿</label>
+      <label><input type="radio" name="highlight-color" value="pink"><span class="color-swatch swatch-pink"></span>粉</label>
+      <label><input type="radio" name="highlight-color" value="purple"><span class="color-swatch swatch-purple"></span>紫</label>
+    </div>
+    <textarea id="note-input" placeholder="输入批注（可选）…"></textarea>
+    <div class="notes-actions">
+      <button id="btn-highlight" class="btn primary" type="button">高亮并添加批注</button>
+      <button id="btn-add-note" class="btn" type="button">仅添加笔记</button>
+    </div>
+    <div class="notes-toolbar">
+      <span id="notes-count">0 处高亮/笔记</span>
+      <button id="btn-export" class="btn small" type="button">导出 Markdown</button>
+      <button id="btn-clear" class="btn small danger" type="button">清空</button>
+    </div>
+    <div id="notes-status" class="notes-status"></div>
+    <div id="notes-list"></div>
+  </aside>
+</div>
+<script src="reader.js"></script>
+</body>
+</html>

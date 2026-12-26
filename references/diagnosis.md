@@ -40,17 +40,17 @@
    - 用户时间紧：可压缩为 5 题核心探针，但不能完全跳过。
 3. **评分与归因**：逐题记录「题目 / 用户作答 / 评分（对/部分/错/未作答）/ 错误类型（概念/步骤/粗心/前置缺/题意误解）/ 条件」；区分“不会”与“没读懂题”；原始记录写入 `Assessments/DIAGNOSTIC_TEST.md`。
 4. **生成《现有水平评估报告》（草案）并请用户确认、修改、补充**：
-   - 按 `templates/course/BASELINE_ASSESSMENT_REPORT.md` 写 `02_Courses/<course>/Assessments/BASELINE_ASSESSMENT_REPORT.md`（`status: draft`）：评估概况、**局限性与不确定性**、自述 vs 实测对照、分项结果（暂定）、已具备/生疏/缺口/未评估、建议起点与课程调整草案、待用户确认修改补充项。
+   - 按 `templates/course/BASELINE_ASSESSMENT_REPORT.md` 写 `02_Courses/<course>/Assessments/BASELINE_ASSESSMENT_REPORT.md`（`status: draft`；`COURSE_INFO.baseline_status: in_review`）：评估概况、**局限性与不确定性**、自述 vs 实测对照、分项结果（暂定）、已具备/生疏/缺口/未评估、建议起点与课程调整草案、待用户确认修改补充项。
    - 在对话中展示报告摘要（含明确的局限声明）并告知文件位置，请用户**确认、修改或补充**；重点问：“哪些结论不符合你的实际？我漏问了什么背景/经历？你希望更正/补充什么？”
    - 用户提出修改/补充（如补充某门课程/经历、指出题意理解差异、否认某项结论）→ 更新报告（在第 7 节记一行），必要时补 1–3 个诊断探针或重评相关项；调整结论后再次提交确认；循环直到用户明确确认。不要与用户争辩。
    - 用户明确确认后：报告 `status: confirmed`、填 `confirmed` 日期；`COURSE_INFO.baseline_status: confirmed`、`baseline_confirmed: YYYY-MM-DD`；追加 `05_System_Logs/update.log.md`。
-   - 用户拒绝评估或拒绝确认报告：报告/测试记 `declined` 与原因，按保守默认（补齐前置、全量覆盖、较低起点）设计并在 `COURSE_BRIEF.md` 标注；不得编造水平或声称已完成评估。
+   - 用户拒绝评估或拒绝确认报告：报告/测试记 `declined` 与原因，按保守默认（补齐前置、全量覆盖、较低起点）设计并在后续 0.5 生成的 `COURSE_BRIEF.md` 中标注；不得编造水平或声称已完成评估。
 5. **确认后落盘与回写**：
    - 原始题目/作答/评分/证据保存在 `Assessments/DIAGNOSTIC_TEST.md`；确认后的最终基线结论、用户修改/补充保存在 `Assessments/BASELINE_ASSESSMENT_REPORT.md`。
-   - 结果摘要写入 `COURSE_BRIEF.md`“现有基础与起点 / 现有水平评估结论”（注明报告已确认及用户补充）、`LEARNING_PLAN.md`“基线评估与起点调整”、`SYLLABUS.md`（跳过/压缩/补前置/预计会话调整）。
+   - 在 0.5 生成 `COURSE_BRIEF.md` 时，将评估结论、用户修改/补充与起点调整写入“现有基础与起点 / 现有水平评估结论”；在步骤 5 生成 `LEARNING_PLAN.md`“基线评估与起点调整”与 `SYLLABUS.md`（跳过/压缩/补前置/预计会话调整）时写入同一最终基线。不在 0.1 提前创建这些文件。
    - **回写个人档案**：把本次新确认的课程/学科基础、水平自述、文献/实验经历与用户补充/纠正写入 `00_Learner/PROFILE.md`（教育背景 / 学科基础表 / 关键陈述表新增 CL-ID）；推断项、待验证假设、用户纠正与诊断记录写入 `00_Learner/VALIDATION_REPORT.md`；`00_Learner/KNOWLEDGE_OVERVIEW.md` 如级别变化同步更新；不得只留在课程评估文件里。
    - 相关节点 `mastery.evidence`（有证据才更新；单次诊断只标 `provisional`，Level 3/4 仍需 ≥2 条独立证据）。
-   - 报告确认/修改后若结论有变化，同步更新 `COURSE_BRIEF.md`、`LEARNING_PLAN.md`、`SYLLABUS.md` 的起点与调整项。
+   - 报告确认/修改后若结论有变化，后续更新 `COURSE_BRIEF.md`、`LEARNING_PLAN.md`、`SYLLABUS.md` 时同步。
 6. **硬门**：报告未经用户确认/修改/补充（`baseline_status` 不是 `confirmed` 或 `declined`）前，不得生成 `SYLLABUS.md`、`LEARNING_PLAN.md`、章节 `OUTLINE.md`、知识节点、样章或任何正式文稿。**不得先生成教材再补诊断。**
 
 ### 2.2 水平评估与建课深度访谈的联系与区别
@@ -139,7 +139,7 @@
 
 ## 7. 诊断后的教学与课程决策
 
-- **建课前基线评估报告确认后的结论才可作为最终基线**：跳过/压缩已掌握内容、补齐前置（或加 1 次基础地图）、调整起点/深度/预计会话；写入 `COURSE_BRIEF.md`、`LEARNING_PLAN.md`、`SYLLABUS.md` 后，才能生成课程文件与文稿。
+- **建课前基线评估报告确认后的结论才可作为最终基线**：跳过/压缩已掌握内容、补齐前置（或加 1 次基础地图）、调整起点/深度/预计会话；在 0.5 生成 `COURSE_BRIEF.md`、步骤 5 生成 `LEARNING_PLAN.md` / `SYLLABUS.md` 时写入对应字段/小节，之后才能生成样章与正式文稿。
 - 用户对报告的修改/补充优先于 Agent 初评结论；调整后同步更新报告、档案与课程设计。
 - 前置缺口 → 先补前置，或把当前目标拆小；不要硬讲。
 - 前置具备但生疏 → 用 5–10 分钟复习，再进入新内容。
@@ -150,7 +150,7 @@
 
 ## 8. 失败处理
 
-- 用户拒绝评估或拒绝确认报告：先说明目的并精简为 5 题核心探针；仍拒绝则在 `DIAGNOSTIC_TEST.md` / 报告记 `declined`、用户原因与“未评估”风险，按保守默认（补齐前置、全量覆盖、较低起点）设计，并在 `COURSE_BRIEF.md` 标注；不得编造水平或声称已完成评估。
+- 用户拒绝评估或拒绝确认报告：先说明目的并精简为 5 题核心探针；仍拒绝则在 `DIAGNOSTIC_TEST.md` / 报告记 `declined`、用户原因与“未评估”风险，按保守默认（补齐前置、全量覆盖、较低起点）设计，并在后续 `COURSE_BRIEF.md` 标注；不得编造水平或声称已完成评估。
 - 用户时间不够：拆成 2 次（先 3 题前置 + 后 2–4 题入口）或先做 5 题核心探针；报告未确认前不生成课程文件与正式文稿。
 - 用户想先建课/先看教材再评估：说明顺序不能倒置（评估通常 15–25 分钟），先完成评估并确认报告再建课/出文稿。
 - 用户修改/补充/质疑报告：接受纠正并写入报告第 7 节；必要时补 1–3 个探针或重评相关项，更新结论后再提交确认；不争辩，不把评估当定论。

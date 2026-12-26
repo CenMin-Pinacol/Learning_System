@@ -87,22 +87,24 @@
 
 **前置门（强制）：正式生成前必须先完成本课程样章确认**
 
-- 检查 `COURSE_INFO.md`：`brief_status: confirmed`、`baseline_status: confirmed | declined` 且 `sample_status: confirmed`（或 `waived` 已记录）；读 `02_Courses/<course>/SAMPLE_REVIEW.md` 的“最终确认的体例要点”。
+- 检查 `COURSE_INFO.md`：`brief_status: confirmed`、`baseline_status: confirmed | declined` 且 `sample_status: confirmed | waived`；读 `02_Courses/<course>/SAMPLE_REVIEW.md` 的“最终确认的体例要点”。
 - 若 `baseline_status` 为 `pending` / `in_review`：先回到 `workflows/course-setup.md` 步骤 0.1 完成现有水平评估并请用户确认/修改/补充《现有水平评估报告》（`Assessments/BASELINE_ASSESSMENT_REPORT.md`）；不得跳过评估或未确认的报告直接生成课程文稿。
 - 未做样章或样章未确认 → **不要**生成本节任何正式文稿，先执行 `workflows/sample-chapter.md`：样章大纲（每章简介 + 章节间联系）+ 中间 1–2 章试读本 + 总结稿 → 用户阅读 → 不满意按反馈迭代新版本 → 用户明确确认。
 - 每门课分别确认；不得沿用其他课程样章结论；确认前不得生成正式全量文稿。
 - 样章占用课程版本序列（如 `v1`、`v2`…），正式文稿另起尚未使用的新版本号（不复用、不覆盖样章版本）；已确认的试读本内容可沿用为正式版本对应章节。
 - 正式文稿必须沿用 `COURSE_BRIEF.md` 的阅读偏好与 `SAMPLE_REVIEW.md` 已确认的体例要点（文风、详略、推导、图示、术语、来源标注、总结形态、自测风格）。
 
-教材按教材体例：**目录（超链接）→ 知识概览 → 参考书目 → 主体（重组教材，含图示与出处）→ 总结与自测指引**。来源标记说明、学习目的、考试信息、使用说明等元信息放阅读包 `HTML/index.html`，不在教材正文开头重复。
+教材体例按 `references/teaching.md` §11 执行（正文顺序为目录 → 参考书目与文献导读 → 知识概览（含思维导图）→ 主体 → 章末复习；章末含本章略去内容与深入阅读、思考题/自测与 `<details class="answer">` 折叠答案；深度/科研课程执行 §11.2 深度教材基线与 7 问自查）。来源标记说明、学习目的、考试信息、使用说明等元信息放阅读包 `HTML/index.html`，不在教材正文开头重复。
 
 1. 先检查 `04_Generated_Materials/<NN>-<课程名>-<YYYY-MM-DD>/` 下已有的 `vN/`。
 2. 新建下一个版本文件夹（如 `v5/`），不要覆盖旧版本；同一版本内按类型建 `HTML/`、`assets/`。
-3. 文件统一命名 `<file_title>[_<章节|范围>]_<用途>_v<NN>`（用途：`教材` / `考点梳理` / `自测题` / `答案与解析`；样章用途为 `样章大纲` / `试读本` / `总结稿`），如 `01-高分子导论-2026-12-13_CH-05_教材_v5.md`；重点章节每章独立一份教材、自测题、答案与解析；HTML 同名放 `HTML/`。
-4. `HTML/index.html` 作为全部子教材的入口（模板 `templates/materials/INDEX.html`）：自上而下 课程名称 → 参考教材 → 知识图谱 → 最新文档（按章节分组：章节标题 + 该章知识总结 + 教材/自测题/答案入口排在一起）→ 旧版本（列表）→ 学习目的 → 来源标记等杂物；入口下方写知识总结而非文档结构说明；主题色等参数用 CSS 变量（`templates/materials/reader.css`）。
-5. 更新 `04_Generated_Materials/MANIFEST.md`：路径、版本、来源、日期、Skill 版本。
-6. 不要把生成物放在 `04_Generated_Materials/` 根目录、`02_Courses/` 或 `work/`。
-7. （可选）用户要求“打包成一个文件”时，生成**全课程合订本** `<file_title>_全课程合订_v<NN>.html` 放同版本 `HTML/`：保留分章文件与 `index.html` 不变；每章教材（或考点梳理）后紧跟该章自测题，每题答案用 `<details>` 折叠在题后；CSS（`reader.css` + `templates/materials/bundle.css`）、图片、MathJax 全部内嵌，跳转用页内锚点（章节前缀避免重名）；末尾附录（学习目的、来源标记等）；登记 MANIFEST。
+3. 文件统一命名 `<file_title>[_<章节|范围>]_<用途>_v<NN>`（用途：`教材` / `考点梳理` / `自测题` / `答案与解析`；样章用途为 `样章大纲` / `试读本` / `总结稿`），如 `01-高分子导论-2026-12-13_CH-05_教材_v5.md`；重点章节每章独立一份教材、自测题、答案与解析；每份 Markdown 同名生成 HTML 放 `HTML/`。
+4. **HTML 内容页必须双栏**：每个内容页（教材 / 试读本 / 考点梳理 / 自测题 / 答案与解析）一律按 `references/teaching.md` §11.4 用 `templates/materials/BOOK_PAGE.html` 生成（左侧固定目录 + 右侧笔记批注栏 + 正文只读；与 `index.html` 共用同目录 `reader.css`、`reader.js`；图片放同版本 `assets/`，页面引用 `../assets/...`）；不得改约定 ID 或移除脚本。缺任一侧栏不得交付。
+5. `HTML/index.html` 作为全部子教材的入口（模板 `templates/materials/INDEX.html`）：自上而下 课程名称 → 参考教材 → 知识图谱 → 最新文档（按章节分组：章节标题 + 该章知识总结 + 教材/自测题/答案入口排在一起）→ 旧版本（列表）→ 学习目的 → 来源标记等杂物；入口下方写知识总结而非文档结构说明；主题色等参数用 CSS 变量（默认蓝色）。Index 本身不需要侧边栏，但每个入口必须指向同版本双栏内容页。
+6. **交付前交互回归（强制）**：按 `references/teaching.md` §11.4 用无头浏览器/自动化验证其清单全部通过（目录、答案折叠、图片、高亮/批注/刷新恢复/删除、正文只读、导出、返回 Index 等；详见 §11.4）。测试失败不得交付。
+7. 更新 `04_Generated_Materials/MANIFEST.md`：路径、版本、来源、日期、Skill 版本。
+8. 不要把生成物放在 `04_Generated_Materials/` 根目录、`02_Courses/` 或 `work/`。
+9. （可选）用户要求“打包成一个文件”时，生成**全课程合订本** `<file_title>_全课程合订_v<NN>.html` 放同版本 `HTML/`：保留分章文件与 `index.html` 不变；每章教材（或考点梳理）后紧跟该章自测题，每题答案用 `<details>` 折叠在题后；CSS（`reader.css` + `templates/materials/bundle.css`）、图片、MathJax 全部内嵌，跳转用页内锚点（章节前缀避免重名）；末尾附录（学习目的、来源标记等）；登记 MANIFEST。合订本不替代分章双栏内容页。
 
 ## 退出标准
 
@@ -123,4 +125,5 @@
 | 来源冲突 | 保留双方；标 `disputed`；不静默选一个 |
 | 上下文太长 | 只读索引/相关节点；说明省略 |
 | 用户要生成教材/阅读包但本课程未做样章 | 先转 `workflows/sample-chapter.md`；未确认样章前不生成正式全量文稿 |
+| HTML 内容页缺左目录或右笔记侧边栏 / 交互回归失败 | 按 `templates/materials/BOOK_PAGE.html` 重建或缺项修复，重跑 `references/teaching.md` §11.4 回归；未通过不得交付 |
 | 用户说“不要记录” | 不写文件；不追加日志 |
